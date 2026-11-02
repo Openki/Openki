@@ -5,45 +5,46 @@
 # ─────────────────────────────────────────────
 FROM geoffreybooth/meteor-base:3.5.2 AS builder
 
-# Copy the full source into the image
 WORKDIR /app
-COPY . .
-
+# Copy only dependencies in a separate layer for faster builds
+COPY package.json package-lock.json ./
 # Install Meteor packages
-RUN meteor npm ci
-
-# Build the production bundle
-# Output goes to /build as a standard Node app
-RUN meteor build --directory /build --server-only --allow-superuser
+RUN --mount=type=cache,target=/root/.npm \
+meteor npm ci
+# Copy the full source to build
+COPY . .
+RUN meteor build --directory /build --server-only
 
 
 # ─────────────────────────────────────────────
-# Stage 2 – Runtime
-# Lean Node image that just runs the bundle.
+# Stage 2 – Dependencies
+# Installs the production dependencies in a separate stage from the runtime stage
+# to exclude build tools from the runtime and reduce potential vulnerabilities.
 # ─────────────────────────────────────────────
-FROM node:24-slim AS runtime
-
-# Required by Meteor bundles
-ENV PORT=3000 \
-  NODE_ENV=production
-
-# Fibers / native modules need a build toolchain
-RUN apt-get update && apt-get install -y --no-install-recommends \
-  python3 make g++ \
-  && rm -rf /var/lib/apt/lists/*
+FROM node:24-trixie-slim AS deps
 
 WORKDIR /app
-
 # Copy the compiled bundle from the builder stage
 COPY --from=builder --chown=node:node /build/bundle .
-
-# Switch to non-root before installing/running anything app-related
 USER node
+WORKDIR /app/programs/server
+RUN --mount=type=cache,target=/root/.npm \
+npm install --omit=dev
 
 
-# Install server-side npm dependencies that Meteor bundled
-RUN cd programs/server && npm install --omit=dev
+# ─────────────────────────────────────────────
+# Stage 3 – Runtime
+# Lean Node image that just runs the bundle.
+# ─────────────────────────────────────────────
+FROM node:24-trixie-slim AS runtime
 
+USER node
+# Required by Meteor bundles
+ENV PORT=3000 \
+NODE_ENV=production
+
+WORKDIR /app
+# Copy the built app into runtime stage
+COPY --from=deps --chown=node:node /app /app
 EXPOSE 3000
-
-CMD ["node", "main.js"]
+CMD ["main.js"]
