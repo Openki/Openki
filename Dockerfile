@@ -9,8 +9,7 @@ WORKDIR /app
 # Copy only dependencies in a separate layer for faster builds
 COPY package.json package-lock.json ./
 # Install Meteor packages
-RUN --mount=type=cache,target=/root/.npm \
-meteor npm ci
+RUN meteor npm ci
 # Copy the full source to build
 COPY . .
 RUN meteor build --directory /build --server-only
@@ -28,8 +27,7 @@ WORKDIR /app
 COPY --from=builder --chown=node:node /build/bundle .
 USER node
 WORKDIR /app/programs/server
-RUN --mount=type=cache,target=/root/.npm \
-npm install --omit=dev
+RUN npm install --omit=dev
 
 
 # ─────────────────────────────────────────────
