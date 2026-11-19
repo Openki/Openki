@@ -479,6 +479,8 @@
             "onJoin": true,
             /* Receive a notification when a user reserves a seat at an event of the group */
             "onRsvp": true,
+            /* Receive a notification when a user posts a comment in the group discussion */
+            "onComment": true,
           },
         },
         "permissions": [],

@@ -14,7 +14,10 @@ import { getSiteName } from "/imports/utils/getSiteName";
 import { Model as NotificationModel } from "../notification";
 import { Comment, Props } from "/imports/emails/notifications/Comment";
 import { Events } from "/imports/api/events/events";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
+import { loadRoles } from "/imports/api/regions/loadRoles";
+import { RoleEntity } from "/imports/utils/PublicSettings";
+import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 export const ModelName = "Comment";
 
@@ -55,7 +58,18 @@ export async function record(commentId: string) {
       }
     }
   } else {
-    recipients.push(...group.membersWithRole(SystemRoles.Team).map((m) => m.user));
+    let roles: RoleEntity[] | undefined;
+    if (group.region) {
+      roles = await loadRoles(group.region);
+    }
+    if (!roles) {
+      throw new Meteor.Error(`Roles could not be loaded for region ${group.region}`);
+    }
+    const rolesWithNotificationOn = roles
+      .filter((r) => r.behavior.notifications?.onComment)
+      .map((r) => predefinedRole(r.id));
+
+    recipients.push(...group.membersWithRole(...rolesWithNotificationOn).map((m) => m.user));
 
     // All participants in the thread are notified.
     const threadId = comment.parentId;
@@ -95,9 +109,13 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
   let group: GroupModel | undefined;
   let commenter: UserModel | undefined;
   let commenterName: string | undefined;
+  let roles: RoleEntity[] | undefined;
 
   if (comment) {
     group = await Groups.findOneAsync(comment.groupId);
+    if (group?.region) {
+      roles = await loadRoles(group.region);
+    }
     if (comment.userId) {
       commenter = await Users.findOneAsync(comment.userId);
     }
@@ -113,7 +131,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
       }
     },
 
-    async vars(locale, _actualRecipient, unsubToken) {
+    async vars(locale, actualRecipient, unsubToken) {
       const t = i18next.getFixedT(locale);
       const campaign = "commentNotify";
 
@@ -123,6 +141,17 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
       if (!group) {
         throw new Error("Group does not exist (0.o)");
       }
+      if (!roles) {
+        throw new Error("Roles could not be loaded (0.o)");
+      }
+
+      const { roleShort } = getRoleDisplay(i18next, roles);
+
+      const userNotificationRoles = roles
+        .filter((r) => r.behavior.notifications?.onComment)
+        .map((r) => predefinedRole(r.id))
+        .filter((r) => group.userHasRole(actualRecipient._id, r))
+        .map((r) => roleShort(r));
 
       const subjectvars = {
         GROUP: truncate(group.name, { length: 10 }),
@@ -176,6 +205,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
         customEmailLogo: emailLogo,
         unsubscribe: { type: "automatedNotifications", token: unsubToken },
         campaign,
+        userNotificationRoles,
       };
     },
     template: (props) => <Comment {...props} />,

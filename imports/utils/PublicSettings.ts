@@ -128,6 +128,12 @@ export const RoleEntityPattern = {
        * @default false
        */
       onRsvp: Match.Maybe(Boolean),
+
+      /**
+       * Get an notification if a user posts a comment in the group discussion
+       * @default false
+       */
+      onComment: Match.Maybe(Boolean),
     }),
   },
 

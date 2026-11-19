@@ -4,6 +4,7 @@ import { UserModel } from "/imports/api/users/users";
 import { useTranslation } from "react-i18next";
 import { Footer } from "./components/Footer";
 import { Props as UnsubscribeLinkProps } from "./components/UnsubscribeLink";
+import { getFragmentsWithKeys } from "/imports/ui/lib/getFragmentsWithKeys";
 
 export interface Props {
   username: string;
@@ -14,6 +15,7 @@ export interface Props {
   commenter: UserModel | undefined;
   commenterLink: string;
   commenterName: string | undefined;
+  userNotificationRoles: string[];
   customSiteName: string;
   unsubscribe: Omit<UnsubscribeLinkProps, "lng">;
   campaign: string;
@@ -28,6 +30,7 @@ export function Comment({
   commenter,
   commenterLink,
   commenterName,
+  userNotificationRoles,
   customSiteName,
   unsubscribe,
   campaign,
@@ -83,7 +86,10 @@ export function Comment({
         receiveNote={
           comment.notifyAll
             ? t("notification.event.mail.notice", { GROUP: group })
-            : t("email.base.receiveNote.groupRole", { GROUP: group, ROLES: "Team" })
+            : t("email.base.receiveNote.groupRole", {
+                GROUP: group,
+                ROLES: userNotificationRoles.join(", "),
+              })
         }
         unsubscribe={unsubscribe}
         campaign={campaign}

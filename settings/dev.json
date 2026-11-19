@@ -221,7 +221,7 @@
           "preset": true,
           "editable": false,
           "hasChat": true,
-          "notifications": { "onJoin": true, "onRsvp": true }
+          "notifications": { "onJoin": true, "onRsvp": true, "onComment": true }
         },
         "permissions": []
       }
