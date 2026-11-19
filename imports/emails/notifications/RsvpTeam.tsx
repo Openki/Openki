@@ -52,12 +52,10 @@ export function RsvpTeam({
         </td>
       </tr>
       <Footer
-        receiveNote={
-          t("email.base.receiveNote.groupRole", {
-            GROUP: group,
-            ROLES: userNotificationRoles.join(", "),
-          }),
-        }
+        receiveNote={t("email.base.receiveNote.groupRole", {
+          GROUP: group,
+          ROLES: userNotificationRoles.join(", "),
+        })}
         unsubscribe={unsubscribe}
         spamPrevention
         campaign={campaign}

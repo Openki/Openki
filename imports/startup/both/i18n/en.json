@@ -540,7 +540,7 @@
   "group.roleChats.sendMessage": "Send message",
   "group.roleChats.showParticipants": "Show participants",
   "group.roleChats.tabTitle": "{ROLE} chat",
-  "group.roles.firstSteps.allMembersInformed": "All members of the coordination team will be informed.",
+  "group.roles.firstSteps.allMembersInformed": "{ROLES} will be informed.",
   "group.roles.firstSteps.guide": "Further info",
   "group.roles.firstSteps.guideLink": "How to organize my first {SITENAME} group?",
   "group.roles.firstSteps.ifQuestions": "Please write questions concerning the group in the discussion below.",
