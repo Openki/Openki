@@ -116,6 +116,13 @@ export const RoleEntityPattern = {
      */
     hasChat: Match.Maybe(Boolean),
 
+    subscription: Match.Maybe({
+      /**
+       * This role is given on rsvp to a event.
+       */
+      onRsvp: Match.Maybe(Boolean),
+    }),
+
     notifications: Match.Maybe({
       /**
        * Get an notification if a user subscribe to the group

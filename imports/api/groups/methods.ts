@@ -32,7 +32,7 @@ import { OrganizationPromoters } from "/imports/utils/update-methods";
 import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
-import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
+import { isPredefined, isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
 import { canAddToTeam, canRemoveFromTeam, canSubscribeToTeam } from "./lib/teamPermissions";
 import { predefinedRole, Role, RoleType, SystemRoles } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
@@ -607,6 +607,30 @@ export const subscribeToRole = ServerMethod(
     }
   },
 );
+
+/**
+ * Subscribe the given user to all roles of the group that are marked with
+ * `behavior.subscription.onRsvp`. This is called when a user rsvps to an event
+ * of the group.
+ */
+export async function subscribeOnRsvp(group: GroupModel, userId: string) {
+  const regionRoles = await loadRoles(group.region);
+
+  // Only predefined roles are backed by a region role entity carrying the onRsvp behavior
+  const onRsvpRoles = group.roles.filter(
+    (groupRole) =>
+      isPredefined(groupRole) &&
+      regionRoles.find((regionRole) => regionRole.id === groupRole.id)?.behavior?.subscription
+        ?.onRsvp,
+  );
+
+  for (const role of onRsvpRoles) {
+    if (!group.userHasRole(userId, role)) {
+      await subscribeToRole(group._id, role);
+    }
+  }
+}
+
 export const unsubscribeFromRole = ServerMethod(
   "group.unsubscribeFromRole",
   async (groupId: string, role: Role) => {
