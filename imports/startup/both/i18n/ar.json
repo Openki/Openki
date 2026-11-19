@@ -131,7 +131,7 @@
   "email.base.greeting": "مرحبا {USER}",
   "email.base.postscript": "مع أطيب التحيات، فريق {SITE} الخاص بك",
   "email.base.profileLink": "زيارة ملفك الشخصي",
-  "email.base.receiveNote.groupTeam": "تتلقى هذه الرسالة لأنك عضو في فريق الدورة {GROUP}.",
+  "email.base.receiveNote.groupRole": "تتلقى هذه الرسالة لأنك عضو في فريق الدورة {GROUP}.",
   "email.base.spamPrevention": "للتأكد من أن رسائل البريد الإلكتروني الخاصة بنا لا ينتهي بها المطاف في مجلد الرسائل غير المرغوب فيها، أضف {MAIL} إلى جهات الاتصال الخاصة بك.",
   "email.base.unexpected": "إذا كنت لا تعرف سبب تلقي هذه الرسالة الإلكترونية، تجاهلها أو أرسل لنا رسالة إلى: {REPORTEMAIL}",
   "email.base.unsubscribeLink.automatedNotifications": "ألغ الاشتراك في جميع الإشعارات التلقائية الأخرى.",

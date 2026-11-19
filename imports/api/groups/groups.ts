@@ -192,8 +192,10 @@ export class Group {
   /**
    * Get list of members with a specific role.
    */
-  membersWithRole(this: GroupModel, role: GroupRoleRef) {
-    return this.members.filter((m) => m.roles.some((r) => isSameRole(r, role)));
+  membersWithRole(this: GroupModel, ...roles: GroupRoleRef[]) {
+    return this.members.filter((m) =>
+      m.roles.some((r) => roles.some((role) => isSameRole(r, role))),
+    );
   }
 
   /**

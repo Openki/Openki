@@ -50,7 +50,7 @@ export function RsvpTeam({
         </td>
       </tr>
       <Footer
-        receiveNote={t("email.base.receiveNote.groupTeam", { GROUP: group })}
+        receiveNote={t("email.base.receiveNote.groupRole", { GROUP: group, ROLES: "Team" })}
         unsubscribe={unsubscribe}
         spamPrevention
         campaign={campaign}

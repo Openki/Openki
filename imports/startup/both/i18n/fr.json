@@ -170,7 +170,7 @@
   "email.base.greeting.anoym": "Salut",
   "email.base.postscript": "Cordialement, l'équipe {SITE}",
   "email.base.profileLink": "Voir ton profil",
-  "email.base.receiveNote.groupTeam": "Tu reçois ce message parce que tu es dans l'équipe de {GROUP}.",
+  "email.base.receiveNote.groupRole": "Tu reçois ce message parce que tu es dans l'équipe de {GROUP}.",
   "email.base.receiveNote.otherRecipients": "{OTHERRECIPIENTS} ont également reçu cet e-mail.",
   "email.base.spamPrevention": "Pour t'assurer que nos e-mails ne tombent pas dans tes SPAM, ajoute {MAIL} dans tes contacts.",
   "email.base.unexpected": "Si tu ignores pourquoi tu reçois cet email, tu peux l'ignorer ou nous envoyez une notification à : {REPORTEMAIL}",

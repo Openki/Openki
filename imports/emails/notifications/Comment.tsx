@@ -83,7 +83,7 @@ export function Comment({
         receiveNote={
           comment.notifyAll
             ? t("notification.event.mail.notice", { GROUP: group })
-            : t("email.base.receiveNote.groupTeam", { GROUP: group })
+            : t("email.base.receiveNote.groupRole", { GROUP: group, ROLES: "Team" })
         }
         unsubscribe={unsubscribe}
         campaign={campaign}

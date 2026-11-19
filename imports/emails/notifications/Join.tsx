@@ -13,7 +13,8 @@ export interface Props {
     role: string;
     count: number;
   }[];
-  otherRecipients: string;
+  userNotificationRoles: string[];
+  otherRecipients: string[];
   username: string;
   unsubscribe: Omit<UnsubscribeLinkProps, "lng">;
   campaign: string;
@@ -25,6 +26,7 @@ export function Join({
   roleIntroduction,
   message,
   roleCounts,
+  userNotificationRoles,
   otherRecipients,
   username,
   unsubscribe,
@@ -64,14 +66,21 @@ export function Join({
         </td>
       </tr>
       <Footer
-        receiveNote={getFragmentsWithKeys(t("email.base.receiveNote.groupTeam", { GROUP: group }))}
+        receiveNote={getFragmentsWithKeys(
+          t("email.base.receiveNote.groupRole", {
+            GROUP: group,
+            ROLES: userNotificationRoles.join(", "),
+          }),
+        )}
         unsubscribe={unsubscribe}
         spamPrevention
         campaign={campaign}
         lng={lng}
       >
         {!!otherRecipients.length &&
-          t("email.base.receiveNote.otherRecipients", { OTHERRECIPIENTS: otherRecipients })}
+          t("email.base.receiveNote.otherRecipients", {
+          OTHERRECIPIENTS: otherRecipients.join(", "),
+        })}
       </Footer>
     </>
   );

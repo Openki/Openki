@@ -109,6 +109,14 @@ export const RoleEntityPattern = {
      * @default true
      */
     editable: Match.Maybe(Boolean),
+
+    notifications: Match.Maybe({
+      /**
+       * Get an notification if a user subscribe to the group
+       * @default false
+       */
+      onJoin: Match.Maybe(Boolean),
+    }),
   },
 
   permissions: [StringEnum()] satisfies [Match.Pattern],
@@ -642,10 +650,15 @@ const defaults = {
   defaultRoles: [
     {
       id: "team",
-      icon: "fa-solid fa-bullhorn",
-      proposal: false,
-      preset: true,
-      editable: false,
+      presentation: {
+        icon: "fa-solid fa-bullhorn",
+        proposal: false,
+      },
+      behavior: {
+        preset: true,
+        editable: false,
+      },
+      permissions: [],
     },
   ],
   footerLinks: [] as { link: string; key?: string; title_key?: string; text?: string }[],
@@ -675,9 +688,10 @@ publicSettings.feature.socialMediaButtons =
   rawPublicSettings.feature.socialMediaButtons ?? defaults.feature.socialMediaButtons;
 
 publicSettings.defaultRoles =
+  // set default value for undefined props
   // oxlint-disable-next-line no-map-spread
-  rawPublicSettings.defaultRoles.map(
-    (role: RoleEntity) => merge(RoleEntityDefault, role) ?? defaults.defaultRoles,
+  (rawPublicSettings.defaultRoles ?? defaults.defaultRoles).map((role: RoleEntity) =>
+    merge(RoleEntityDefault, role),
   );
 
 if (

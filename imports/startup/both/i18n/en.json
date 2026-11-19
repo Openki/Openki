@@ -206,7 +206,7 @@
   "email.base.greeting.anoym": "Hi",
   "email.base.postscript": "Kind regards, your {SITE} team",
   "email.base.profileLink": "Visit your profile",
-  "email.base.receiveNote.groupTeam": "You receive this message because you're on the team of {GROUP}.",
+  "email.base.receiveNote.groupRole": "You receive this message because you are {ROLES} in {GROUP}.",
   "email.base.receiveNote.otherRecipients": "{OTHERRECIPIENTS} received this email as well.",
   "email.base.spamPrevention": "To make sure our emails do not enter in your SPAM folder, please add {MAIL} to your contacts.",
   "email.base.unexpected": "If you don't know why you got this e-mail, ignore it or send us a notification to: {REPORTEMAIL}",
