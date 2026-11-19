@@ -44,7 +44,7 @@ export const regions: {
       preset: boolean;
       editable: boolean;
       hasChat?: boolean;
-      notifications?: { onJoin?: boolean };
+      notifications?: { onJoin?: boolean; onRsvp?: boolean };
     };
     permissions: string[];
   }[];
@@ -289,6 +289,7 @@ export const regions: {
           preset: true,
           editable: false,
           hasChat: true,
+          notifications: { onJoin: true, onRsvp: true },
         },
         permissions: [],
       },

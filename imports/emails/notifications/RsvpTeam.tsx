@@ -10,6 +10,7 @@ export interface Props {
   newParticipant: JSX.Element;
   companionsOfNewParticipant: number;
   participantsCount: number;
+  userNotificationRoles: string[];
   username: string;
   unsubscribe: Omit<UnsubscribeLinkProps, "lng">;
   campaign: string;
@@ -22,6 +23,7 @@ export function RsvpTeam({
   newParticipant,
   companionsOfNewParticipant,
   participantsCount,
+  userNotificationRoles,
   username,
   unsubscribe,
   campaign,
@@ -50,7 +52,12 @@ export function RsvpTeam({
         </td>
       </tr>
       <Footer
-        receiveNote={t("email.base.receiveNote.groupRole", { GROUP: group, ROLES: "Team" })}
+        receiveNote={
+          t("email.base.receiveNote.groupRole", {
+            GROUP: group,
+            ROLES: userNotificationRoles.join(", "),
+          }),
+        }
         unsubscribe={unsubscribe}
         spamPrevention
         campaign={campaign}

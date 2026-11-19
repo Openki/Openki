@@ -470,6 +470,16 @@
           "preset": true,
           "editable": false,
           "hasChat": true,
+          /*
+           * Receive notifications for this role.
+           * Default: false
+           */
+          "notifications": {
+            /* Receive a notification when a user joins the group */
+            "onJoin": true,
+            /* Receive a notification when a user reserves a seat at an event of the group */
+            "onRsvp": true,
+          },
         },
         "permissions": [],
       },

@@ -122,6 +122,12 @@ export const RoleEntityPattern = {
        * @default false
        */
       onJoin: Match.Maybe(Boolean),
+
+      /**
+       * Get an notification if a user rsvp to an event of the group
+       * @default false
+       */
+      onRsvp: Match.Maybe(Boolean),
     }),
   },
 

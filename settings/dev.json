@@ -220,7 +220,8 @@
         "behavior": {
           "preset": true,
           "editable": false,
-          "hasChat": true
+          "hasChat": true,
+          "notifications": { "onJoin": true, "onRsvp": true }
         },
         "permissions": []
       }
