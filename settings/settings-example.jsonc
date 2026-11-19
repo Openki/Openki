@@ -425,6 +425,11 @@
            * Default: true
            */
           "editable": false,
+          /*
+           * All members of this role have a chat together.
+           * Default: false
+           */
+          "hasChat": false,
         },
         /*
          * Permissions granted to the members of this role.
@@ -464,6 +469,7 @@
         "behavior": {
           "preset": true,
           "editable": false,
+          "hasChat": true,
         },
         "permissions": [],
       },

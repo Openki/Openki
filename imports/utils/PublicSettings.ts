@@ -110,6 +110,12 @@ export const RoleEntityPattern = {
      */
     editable: Match.Maybe(Boolean),
 
+    /**
+     * All member of this role as a chat together.
+     * @default false
+     */
+    hasChat: Match.Maybe(Boolean),
+
     notifications: Match.Maybe({
       /**
        * Get an notification if a user subscribe to the group
@@ -657,6 +663,7 @@ const defaults = {
       behavior: {
         preset: true,
         editable: false,
+        hasChat: true,
       },
       permissions: [],
     },

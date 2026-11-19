@@ -288,6 +288,7 @@ export const regions: {
         behavior: {
           preset: true,
           editable: false,
+          hasChat: true,
         },
         permissions: [],
       },
@@ -633,6 +634,7 @@ export const regions: {
         behavior: {
           preset: false,
           editable: true,
+          hasChat: true,
         },
         permissions: [],
       },

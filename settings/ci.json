@@ -77,7 +77,8 @@
         },
         "behavior": {
           "preset": true,
-          "editable": false
+          "editable": false,
+          "hasChat": true
         },
         "permissions": []
       }

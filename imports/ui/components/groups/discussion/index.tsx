@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useDetails } from "/imports/api/groups/publications";
 import { type GroupRole, type GroupModel } from "/imports/api/groups/groups";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { predefinedRole, SystemRoles } from "/imports/api/groups/lib/Role";
 
 import { GeneralGroupDiscussion } from "/imports/ui/components/groups/discussion/general-group-discussion";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
@@ -21,9 +21,12 @@ export interface Props {
 }
 
 function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
+  const [isRegionRolesLoading, regionRoles] = useRegionRoles(group?.region);
+
   const user = useUser();
 
   if (
+    isRegionRolesLoading() ||
     !group ||
     // Only available for signed in users
     !user
@@ -31,7 +34,9 @@ function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
     return [];
   }
 
-  const rolesWithChatEnabled: GroupRole[] = [SystemRoles.Team];
+  const rolesWithChatEnabled: GroupRole[] = regionRoles
+    .filter((r) => r.behavior.hasChat)
+    .map((r) => predefinedRole(r.id));
 
   const availableRoleChats = group.roles.filter((groupRole) =>
     rolesWithChatEnabled.some(
