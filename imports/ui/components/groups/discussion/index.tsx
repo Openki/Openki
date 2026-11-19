@@ -41,7 +41,7 @@ function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
   const availableRoleChats = group.roles.filter((groupRole) =>
     rolesWithChatEnabled.some(
       (role) =>
-        // The chat needs to be enabledfor the specific role
+        // The chat needs to be enabled for the specific role
         isSameRole(groupRole, role) &&
         // The user needs the specific role, unless they have the team role and should have access to all role chats.
         (group.userHasRole(user._id, role) || group.userHasRole(user._id, SystemRoles.Team)),

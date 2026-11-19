@@ -137,10 +137,9 @@ export function Subscribed({ role, group, showFirstSteps, onToggle }: Props) {
             "Please write questions concerning the group in the discussion below.",
           )}
           <br />
-          {t(
-            "group.roles.firstSteps.allMembersInformed",
-            "All members of the coordination team will be informed.",
-          )}
+          {t("group.roles.firstSteps.allMembersInformed", "{ROLES} will be informed.", {
+            ROLES: roles.filter((r) => r.behavior.notifications?.onComment).join(", "),
+          })}
           <div className="text-end mt-1">
             {showFirstSteps && (
               <button type="button" className="btn btn-cancel" onClick={handleRoleUnsubscribeClick}>
