@@ -23,7 +23,7 @@ export function RoleIcon({
         return null;
       }
 
-      return <i className={cx(regionRole.icon, "fa-fw", className)} />;
+      return <i className={cx(regionRole.presentation.icon, "fa-fw", className)} />;
     }
 
     case RoleType.Custom:

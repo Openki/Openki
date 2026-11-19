@@ -136,7 +136,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
 
       const groupRoles: GroupRole[] = notDisabledRoles
         // add all not editable but preset predefined roles
-        .filter((r) => r.preset && !r.editable)
+        .filter((r) => r.behavior.preset && !r.behavior.editable)
         .map((r) => predefinedRole(r.id));
 
       groupRoles.push(
@@ -214,7 +214,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
         if (!regionRole) {
           // not exists anymore in the settings
           return true;
-        } else if (!regionRole.editable) {
+        } else if (!regionRole.behavior?.editable) {
           // or it's not allowed to be removed
           return true;
         }
@@ -236,7 +236,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
               case RoleType.Predefined:
                 // allow predefined roles that are editable
                 return regionRoles.some(
-                  (regionRole) => regionRole.id === role.id && regionRole.editable,
+                  (regionRole) => regionRole.id === role.id && regionRole.behavior.editable,
                 );
 
               case RoleType.Custom:
