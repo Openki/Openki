@@ -33,7 +33,7 @@ import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
 import { isPredefined, isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
-import { canAddToTeam, canRemoveFromTeam, canSubscribeToTeam } from "./lib/teamPermissions";
+import { canAddToRole, canRemoveFromRole, canSubscribeToTeam } from "./lib/teamPermissions";
 import { predefinedRole, Role, RoleType, SystemRoles } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";
@@ -711,11 +711,12 @@ export const updateMemberMessage = ServerMethod(
   },
 );
 
-export const addMemberToTeam = ServerMethod(
-  "groups.addMemberToTeam",
-  async (groupId: string, userId: string) => {
+export const addMemberToRole = ServerMethod(
+  "groups.addMemberToRole",
+  async (groupId: string, userId: string, role: Role) => {
     check(groupId, NotEmptyString());
     check(userId, NotEmptyString());
+    check(role, RolePattern);
 
     const operator = await Meteor.userAsync();
     if (!operator) {
@@ -724,13 +725,21 @@ export const addMemberToTeam = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    if (!canAddToTeam(operator, group, userId)) {
-      throw new ValidationError([], `Cannot subscribe to team role.`);
+    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+
+    if (!groupRole) {
+      throw new ValidationError([], `No ${role.type} role ${role.id}`);
+    }
+
+    const regionRoles = await loadRoles(group.region);
+
+    if (!canAddToRole(regionRoles, operator, group, role, userId)) {
+      throw new ValidationError([], `Cannot subscribe to role.`);
     }
 
     await Groups.updateAsync(
       { _id: group._id, "members.user": userId },
-      { $addToSet: { "members.$.roles": SystemRoles.Team } },
+      { $addToSet: { "members.$.roles": role } },
     );
 
     // Update member related calculated fields
@@ -738,15 +747,26 @@ export const addMemberToTeam = ServerMethod(
     await editorsDenormalizer.updateEditors(group._id);
 
     await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
-    await historyDenormalizer.afterSubscribeToRole(group._id, operator._id, SystemRoles.Team.id);
+
+    switch (groupRole.type) {
+      case RoleType.Predefined:
+        await historyDenormalizer.afterSubscribeToRole(group._id, userId, groupRole.id);
+        break;
+      case RoleType.Custom:
+        await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, groupRole.label);
+        break;
+      default:
+        throw new Error("Unexpected value for groupRole.type");
+    }
   },
 );
 
-export const removeMemberFromTeam = ServerMethod(
-  "groups.removeMemberFromTeam",
-  async (groupId: string, userId: string) => {
+export const removeMemberFromRole = ServerMethod(
+  "groups.removeMemberFromRole",
+  async (groupId: string, userId: string, role: Role) => {
     check(groupId, NotEmptyString());
     check(userId, NotEmptyString());
+    check(role, RolePattern);
 
     const operator = await Meteor.userAsync();
     if (!operator) {
@@ -755,13 +775,21 @@ export const removeMemberFromTeam = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    if (!canRemoveFromTeam(operator, group, userId)) {
-      throw new ValidationError([], `Cannot unsubscribe from team role.`);
+    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+
+    if (!groupRole) {
+      throw new ValidationError([], `No ${role.type} role ${role.id}`);
+    }
+
+    const regionRoles = await loadRoles(group.region);
+
+    if (!canRemoveFromRole(regionRoles, operator, group, role, userId)) {
+      throw new ValidationError([], `Cannot unsubscribe from role.`);
     }
 
     await Groups.updateAsync(
       { _id: group._id, "members.user": userId },
-      { $pull: { "members.$.roles": SystemRoles.Team } },
+      { $pull: { "members.$.roles": role } },
     );
 
     // Housekeeping: Remove members that have no role left
@@ -772,7 +800,17 @@ export const removeMemberFromTeam = ServerMethod(
     await editorsDenormalizer.updateEditors(group._id);
 
     await timeLastEditDenormalizer.afterUnsubscribeFromRole(group._id);
-    await historyDenormalizer.afterUnsubscribeFromRole(group._id, userId, SystemRoles.Team.id);
+
+    switch (groupRole.type) {
+      case RoleType.Predefined:
+        await historyDenormalizer.afterSubscribeToRole(group._id, userId, groupRole.id);
+        break;
+      case RoleType.Custom:
+        await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, groupRole.label);
+        break;
+      default:
+        throw new Error("Unexpected value for groupRole.type");
+    }
   },
 );
 

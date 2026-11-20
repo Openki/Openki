@@ -434,7 +434,7 @@
         /*
          * Permissions granted to the members of this role.
          */
-        "permissions": [],
+        "permissions": {},
       },
       {
         "id": "mentor",
@@ -446,7 +446,7 @@
           "preset": false,
           "editable": true,
         },
-        "permissions": [],
+        "permissions": {},
       },
       {
         "id": "host",
@@ -458,7 +458,7 @@
           "preset": false,
           "editable": true,
         },
-        "permissions": [],
+        "permissions": {},
       },
       {
         "id": "team",
@@ -483,7 +483,7 @@
             "onComment": true,
           },
         },
-        "permissions": [],
+        "permissions": { "assignRoles": ["team"] },
       },
     ],
 

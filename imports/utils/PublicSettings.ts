@@ -144,7 +144,13 @@ export const RoleEntityPattern = {
     }),
   },
 
-  permissions: [StringEnum()] satisfies [Match.Pattern],
+  permissions: {
+    /**
+     * Members of this role can assign other users to those roles.
+     * For all custom roles use "CustomRole".
+     */
+    assignRoles: Match.Optional([String]),
+  },
 };
 
 export type RoleEntity = Type<typeof RoleEntityPattern>;
@@ -157,7 +163,7 @@ export const RoleEntityDefault = {
     preset: false,
     editable: true,
   },
-  permissions: [],
+  permissions: {},
 };
 
 /** See `settings-example.jsonc` for full documentation */
@@ -684,7 +690,7 @@ const defaults = {
         editable: false,
         hasChat: true,
       },
-      permissions: [],
+      permissions: {},
     },
   ],
   footerLinks: [] as { link: string; key?: string; title_key?: string; text?: string }[],

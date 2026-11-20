@@ -179,7 +179,7 @@
           "editable": false,
           "subscription": { "onRsvp": true }
         },
-        "permissions": []
+        "permissions": {}
       },
       {
         "id": "mentor",
@@ -191,7 +191,7 @@
           "preset": false,
           "editable": true
         },
-        "permissions": []
+        "permissions": {}
       },
       {
         "id": "host",
@@ -203,7 +203,7 @@
           "preset": false,
           "editable": true
         },
-        "permissions": []
+        "permissions": {}
       },
       {
         "id": "team",
@@ -217,7 +217,7 @@
           "hasChat": true,
           "notifications": { "onJoin": true, "onRsvp": true, "onComment": true }
         },
-        "permissions": []
+        "permissions": { "assignRoles": ["team"] }
       }
     ],
     "footerLinks": [

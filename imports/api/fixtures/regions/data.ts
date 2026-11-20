@@ -47,7 +47,7 @@ export const regions: {
       subscription?: { onRsvp?: boolean };
       notifications?: { onJoin?: boolean; onRsvp?: boolean; onComment?: boolean };
     };
-    permissions: string[];
+    permissions: { assignRoles?: string[] };
   }[];
   allowUserCustomRoleCreation: boolean;
 }[] = [
@@ -255,7 +255,7 @@ export const regions: {
           editable: false,
           subscription: { onRsvp: true },
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "mentor",
@@ -267,7 +267,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "host",
@@ -279,7 +279,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "team",
@@ -293,7 +293,7 @@ export const regions: {
           hasChat: true,
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
-        permissions: [],
+        permissions: { assignRoles: ["team"] },
       },
       {
         id: "facilitator",
@@ -362,7 +362,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "builder",
@@ -431,7 +431,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "researcher",
@@ -500,7 +500,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "editor",
@@ -569,7 +569,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "organizer",
@@ -639,7 +639,7 @@ export const regions: {
           editable: true,
           hasChat: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "developer",
@@ -708,7 +708,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "tester",
@@ -777,7 +777,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "producer",
@@ -846,7 +846,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "moderator",
@@ -915,7 +915,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "planner",
@@ -984,7 +984,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "curator",
@@ -1053,7 +1053,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "cook",
@@ -1122,7 +1122,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "designer",
@@ -1191,7 +1191,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "technician",
@@ -1260,7 +1260,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "guide",
@@ -1329,7 +1329,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
       {
         id: "archivist",
@@ -1398,7 +1398,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: [],
+        permissions: {},
       },
     ],
     allowUserCustomRoleCreation: true,

@@ -26,7 +26,7 @@ export async function update() {
           preset: currentRole.preset,
           editable: currentRole.editable,
         },
-        permissions: [],
+        permissions: {},
       };
     });
 

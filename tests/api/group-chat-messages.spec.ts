@@ -114,7 +114,10 @@ describe("GroupChatMessages", () => {
       const userId = "52d13ca83a"; // Group member "Etha Eis"
 
       // Ensure user is not part of the team
-      cy.callMethodAndIgnoreErrors("groups.removeMemberFromTeam", groupId, userId);
+      cy.callMethodAndIgnoreErrors("groups.removeMemberFromRole", groupId, userId, {
+        id: "team",
+        type: "predefined",
+      });
 
       // Should not allow sending messages when there is only one team member.
       cy.expectCallMethodThrowsError(methodName, {
@@ -124,7 +127,10 @@ describe("GroupChatMessages", () => {
       });
 
       // Make group member "Etha Eis" into a team member
-      cy.callMethodAsync("groups.addMemberToTeam", groupId, userId);
+      cy.callMethodAsync("groups.addMemberToRole", groupId, userId, {
+        id: "team",
+        type: "predefined",
+      });
 
       // Now we can send messages as expected because there are two team members
       cy.callMethodAsync(methodName, {
