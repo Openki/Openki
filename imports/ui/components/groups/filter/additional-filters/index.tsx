@@ -12,6 +12,44 @@ import { RoleEntity } from "/imports/utils/PublicSettings";
 
 import "./styles.scss";
 
+export interface RolesFilterProps {
+  regionId: string;
+  needsRole: string[];
+  onNeedsRoleClick: (role: string) => void;
+  onNeedsRoleMouseOver: (role: string) => void;
+  onNeedsRoleMouseOut: (role: string) => void;
+}
+
+function RolesFilter({
+  regionId,
+  needsRole,
+  onNeedsRoleClick,
+  onNeedsRoleMouseOver,
+  onNeedsRoleMouseOut,
+}: RolesFilterProps) {
+  const { t } = useTranslation();
+  const [isLoadingRoles, regionRoles] = useRegionRoles(regionId);
+
+  const filterableRoles = regionRoles.filter((role) => role.presentation.filter !== false);
+
+  if (isLoadingRoles() || filterableRoles.length === 0) {
+    return null;
+  }
+
+  return (
+    <div aria-labelledby="filter-group-roles" className="col-md-3 filter-component" role="group">
+      <h4 className="filter-component-header" id="find-filter-groups">{t("find.filter.groupRoles", "Roles")}</h4>
+      <RolesButton
+        regionRoles={filterableRoles}
+        needsRole={needsRole}
+        onNeedsRoleClick={onNeedsRoleClick}
+        onNeedsRoleMouseOver={onNeedsRoleMouseOver}
+        onNeedsRoleMouseOut={onNeedsRoleMouseOut}
+      />
+    </div>
+  );
+}
+
 interface RolesButtonProps {
   regionRoles: RoleEntity[];
   needsRole: string[];
@@ -67,9 +105,6 @@ export interface Props {
 export function AdditionalFilters(props: Props) {
   const { t } = useTranslation();
   const currentRegionId = useCurrentRegionId();
-  const [isLoadingRoles, regionRoles] = useRegionRoles(currentRegionId);
-
-  const filterableRoles = regionRoles.filter((role) => role.presentation.filter !== false);
 
   return (
     <>
@@ -79,23 +114,14 @@ export function AdditionalFilters(props: Props) {
         We need a better UI to filter by roles and until we fix this properly, we hide the
         role-based filtering when "All regions is selected".
       */}
-      {!!currentRegionId && (isLoadingRoles() || filterableRoles.length > 0) && (
-        <div
-          aria-labelledby="filter-group-roles"
-          className="col-md-3 filter-component"
-          role="group"
-        >
-          <h4 className="filter-component-header" id="find-filter-groups">
-            {t("find.filter.groupRoles", "Roles")}
-          </h4>
-          <RolesButton
-            regionRoles={filterableRoles}
-            needsRole={props.needsRole}
-            onNeedsRoleClick={props.onNeedsRoleClick}
-            onNeedsRoleMouseOver={props.onNeedsRoleMouseOver}
-            onNeedsRoleMouseOut={props.onNeedsRoleMouseOut}
-          />
-        </div>
+      {!!currentRegionId && (
+        <RolesFilter
+          regionId={currentRegionId}
+          needsRole={props.needsRole}
+          onNeedsRoleClick={props.onNeedsRoleClick}
+          onNeedsRoleMouseOver={props.onNeedsRoleMouseOver}
+          onNeedsRoleMouseOut={props.onNeedsRoleMouseOut}
+        />
       )}
       <div className="col-md-3 filter-component">
         <h4 className="filter-component-header">{t("find.filter.categories", "Categories")}</h4>
