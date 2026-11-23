@@ -354,6 +354,11 @@
            */
           "proposal": false,
           /*
+           * The role appears in the filter on the search view. Show all filters -> Roles -> Looking for a ...
+           * Default: true
+           */
+          "filter": false,
+          /*
            * Each role can have custom translations.
            * You only need to include the keys you want to change.
            * If a key is not defined in your overrides, the default translation from
@@ -441,6 +446,7 @@
         "presentation": {
           "icon": "fa-solid fa-graduation-cap",
           "proposal": true,
+          "filter": true,
         },
         "behavior": {
           "preset": false,
@@ -453,6 +459,7 @@
         "presentation": {
           "icon": "fa-solid fa-house",
           "proposal": true,
+          "filter": true,
         },
         "behavior": {
           "preset": false,
@@ -465,6 +472,7 @@
         "presentation": {
           "icon": "fa-solid fa-bullhorn",
           "proposal": false,
+          "filter": true,
         },
         "behavior": {
           "preset": true,

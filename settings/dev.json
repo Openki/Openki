@@ -179,7 +179,8 @@
         "id": "participant",
         "presentation": {
           "icon": "fa-solid fa-thumbs-up",
-          "proposal": false
+          "proposal": false,
+          "filter": false
         },
         "behavior": {
           "preset": true,
@@ -192,7 +193,8 @@
         "id": "mentor",
         "presentation": {
           "icon": "fa-solid fa-graduation-cap",
-          "proposal": true
+          "proposal": true,
+          "filter": true
         },
         "behavior": {
           "preset": false,
@@ -204,7 +206,8 @@
         "id": "host",
         "presentation": {
           "icon": "fa-solid fa-house",
-          "proposal": true
+          "proposal": true,
+          "filter": true
         },
         "behavior": {
           "preset": false,
@@ -216,7 +219,8 @@
         "id": "team",
         "presentation": {
           "icon": "fa-solid fa-bullhorn",
-          "proposal": false
+          "proposal": false,
+          "filter": true
         },
         "behavior": {
           "preset": true,

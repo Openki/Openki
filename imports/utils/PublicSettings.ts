@@ -21,6 +21,12 @@ export const RoleEntityPattern = {
     proposal: Match.Maybe(Boolean),
 
     /**
+     * The role appears in the filter on the search view. Show all filters -> Roles -> Looking for a ...
+     * @default true
+     */
+    filter: Match.Maybe(Boolean),
+
+    /**
      * Each role can have custom translations.
      * You only need to include the keys you want to change.
      * If a key is not defined in your overrides, the default translation from
@@ -158,6 +164,7 @@ export type RoleEntity = Type<typeof RoleEntityPattern>;
 export const RoleEntityDefault = {
   presentation: {
     proposal: true,
+    filter: true,
   },
   behavior: {
     preset: false,

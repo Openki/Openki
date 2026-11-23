@@ -1,3 +1,5 @@
+import { RoleEntity } from "/imports/utils/PublicSettings";
+
 export const regions: {
   _id: string;
   name: string;
@@ -32,23 +34,7 @@ export const regions: {
     maxZoom: number;
     attribution: string;
   };
-  roles?: {
-    id: string;
-    presentation: {
-      icon: string;
-      proposal: boolean;
-      /** UI strings in the same format as `RoleEntity["presentation"]["translations"]` */
-      translations?: Record<string, Record<string, string>>;
-    };
-    behavior: {
-      preset: boolean;
-      editable: boolean;
-      hasChat?: boolean;
-      subscription?: { onRsvp?: boolean };
-      notifications?: { onJoin?: boolean; onRsvp?: boolean; onComment?: boolean };
-    };
-    permissions: { assignRoles?: string[] };
-  }[];
+  roles?: RoleEntity[];
   allowUserCustomRoleCreation: boolean;
 }[] = [
   {
@@ -249,6 +235,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-thumbs-up",
           proposal: false,
+          filter: false,
         },
         behavior: {
           preset: true,
@@ -262,6 +249,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-graduation-cap",
           proposal: true,
+          filter: true,
         },
         behavior: {
           preset: false,
@@ -274,6 +262,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-house",
           proposal: true,
+          filter: true,
         },
         behavior: {
           preset: false,
@@ -286,6 +275,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-bullhorn",
           proposal: false,
+          filter: true,
         },
         behavior: {
           preset: true,
@@ -300,6 +290,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-chalkboard-user",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "facilitator",
@@ -369,6 +360,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-hammer",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "builder",
@@ -438,6 +430,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-microscope",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "researcher",
@@ -507,6 +500,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-pen-to-square",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "editor",
@@ -576,6 +570,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-sitemap",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "organizer",
@@ -646,6 +641,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-code",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "developer",
@@ -715,6 +711,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-vial",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "tester",
@@ -784,6 +781,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-clapperboard",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "producer",
@@ -853,6 +851,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-shield-halved",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "moderator",
@@ -922,6 +921,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-calendar-days",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "planner",
@@ -991,6 +991,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-vault",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "curator",
@@ -1060,6 +1061,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-utensils",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "cook",
@@ -1129,6 +1131,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-palette",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "designer",
@@ -1198,6 +1201,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-screwdriver-wrench",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "technician",
@@ -1267,6 +1271,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-compass",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "guide",
@@ -1336,6 +1341,7 @@ export const regions: {
         presentation: {
           icon: "fa-solid fa-box-archive",
           proposal: true,
+          filter: true,
           translations: {
             short: {
               en: "archivist",

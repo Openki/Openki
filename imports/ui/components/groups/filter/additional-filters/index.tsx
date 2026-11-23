@@ -4,53 +4,53 @@ import { useCurrentRegionId } from "/imports/ui/hooks/useCurrentRegion";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { cx } from "/imports/utils/cx";
-import { predefinedRole, SystemRoles } from "/imports/api/groups/lib/Role";
+import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 import { FilterCategories } from "/imports/ui/components/filter-categories";
 import { RoleIcon } from "/imports/ui/components/RoleIcon";
+import { RoleEntity } from "/imports/utils/PublicSettings";
 
 import "./styles.scss";
 
 interface RolesButtonProps {
+  regionRoles: RoleEntity[];
   needsRole: string[];
   onNeedsRoleClick: (role: string) => void;
   onNeedsRoleMouseOver: (role: string) => void;
   onNeedsRoleMouseOut: (role: string) => void;
-  currentRegionId: string;
 }
 
-function RolesButton(props: RolesButtonProps) {
-  const [isLoading, regionRoles] = useRegionRoles(props.currentRegionId);
+function RolesButton({
+  regionRoles,
+  needsRole,
+  onNeedsRoleMouseOver,
+  onNeedsRoleMouseOut,
+  onNeedsRoleClick,
+}: RolesButtonProps) {
   const { roleNeeded } = useRoleDisplay(regionRoles);
-
-  if (isLoading()) {
-    return null;
-  }
 
   return (
     <div className="d-flex flex-column gap-1">
-      {regionRoles
-        .filter((role) => role.id !== SystemRoles.Participant.id)
-        .map((regionRole) => {
-          const role = predefinedRole(regionRole.id);
-          const active = props.needsRole?.includes(role.id);
-          return (
-            <button
-              key={role.id}
-              className={cx("filter-group-role", active && "active")}
-              type="button"
-              onMouseOver={() => props.onNeedsRoleMouseOver(role.id)}
-              onMouseOut={() => props.onNeedsRoleMouseOut(role.id)}
-              onClick={() => props.onNeedsRoleClick(role.id)}
-            >
-              <span className="filter-group-role-icon me-2 px-2 py-1 d-inline-block">
-                <RoleIcon role={role} regionRoles={regionRoles} />
-              </span>
-              {roleNeeded(role)}
-              {active && <i className="ms-1 fa-solid fa-check" />}
-            </button>
-          );
-        })}
+      {regionRoles.map((regionRole) => {
+        const role = predefinedRole(regionRole.id);
+        const active = needsRole?.includes(role.id);
+        return (
+          <button
+            key={role.id}
+            className={cx("filter-group-role", active && "active")}
+            type="button"
+            onMouseOver={() => onNeedsRoleMouseOver(role.id)}
+            onMouseOut={() => onNeedsRoleMouseOut(role.id)}
+            onClick={() => onNeedsRoleClick(role.id)}
+          >
+            <span className="filter-group-role-icon me-2 px-2 py-1 d-inline-block">
+              <RoleIcon role={role} regionRoles={regionRoles} />
+            </span>
+            {roleNeeded(role)}
+            {active && <i className="ms-1 fa-solid fa-check" />}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -67,6 +67,9 @@ export interface Props {
 export function AdditionalFilters(props: Props) {
   const { t } = useTranslation();
   const currentRegionId = useCurrentRegionId();
+  const [isLoadingRoles, regionRoles] = useRegionRoles(currentRegionId);
+
+  const filterableRoles = regionRoles.filter((role) => role.presentation.filter !== false);
 
   return (
     <>
@@ -76,9 +79,9 @@ export function AdditionalFilters(props: Props) {
         We need a better UI to filter by roles and until we fix this properly, we hide the
         role-based filtering when "All regions is selected".
       */}
-      {!!currentRegionId && (
+      {!!currentRegionId && (isLoadingRoles() || filterableRoles.length > 0) && (
         <div
-          aria-labelledby="find-filter-groups"
+          aria-labelledby="filter-group-roles"
           className="col-md-3 filter-component"
           role="group"
         >
@@ -86,7 +89,7 @@ export function AdditionalFilters(props: Props) {
             {t("find.filter.groupRoles", "Roles")}
           </h4>
           <RolesButton
-            currentRegionId={currentRegionId}
+            regionRoles={filterableRoles}
             needsRole={props.needsRole}
             onNeedsRoleClick={props.onNeedsRoleClick}
             onNeedsRoleMouseOver={props.onNeedsRoleMouseOver}
