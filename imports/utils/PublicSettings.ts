@@ -117,7 +117,7 @@ export const RoleEntityPattern = {
     editable: Match.Maybe(Boolean),
 
     /**
-     * All member of this role as a chat together.
+     * All member of this role have a chat together.
      * @default false
      */
     hasChat: Match.Maybe(Boolean),
