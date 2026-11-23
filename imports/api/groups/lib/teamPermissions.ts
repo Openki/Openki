@@ -52,7 +52,7 @@ type PermissionArgs =
 
 export function hasPermission(
   regionRoles: RoleEntity[],
-  group: GroupModel,
+  group: Pick<GroupModel, "members">,
   user: UserModel | null,
   ...args: PermissionArgs
 ) {
