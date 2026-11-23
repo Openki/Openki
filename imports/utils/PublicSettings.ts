@@ -152,6 +152,12 @@ export const RoleEntityPattern = {
 
   permissions: {
     /**
+     * Member of this role can delete other users posts.
+     * @default false
+     */
+    moderateDiscussion: Match.Maybe(Boolean),
+
+    /**
      * Members of this role can assign other users to those roles.
      * For all custom roles use "CustomRole".
      */

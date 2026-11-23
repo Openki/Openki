@@ -283,7 +283,7 @@ export const regions: {
           hasChat: true,
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
-        permissions: { assignRoles: ["team"] },
+        permissions: { moderateDiscussion: true, assignRoles: ["team"] },
       },
       {
         id: "facilitator",
@@ -914,7 +914,7 @@ export const regions: {
           preset: false,
           editable: true,
         },
-        permissions: {},
+        permissions: { moderateDiscussion: true },
       },
       {
         id: "planner",

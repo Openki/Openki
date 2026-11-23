@@ -439,7 +439,20 @@
         /*
          * Permissions granted to the members of this role.
          */
-        "permissions": {},
+        "permissions": {
+          /*
+           * Members of this role can delete posts of other users in the
+           * group discussion.
+           * Default: false
+           */
+          "moderateDiscussion": true,
+
+          /*
+           * Members of this role can assign other users to those roles.
+           * For all custom roles use "CustomRole".
+           */
+          "assignRoles": [],
+        },
       },
       {
         "id": "mentor",
@@ -491,7 +504,7 @@
             "onComment": true,
           },
         },
-        "permissions": { "assignRoles": ["team"] },
+        "permissions": { "moderateDiscussion": true, "assignRoles": ["team"] },
       },
     ],
 

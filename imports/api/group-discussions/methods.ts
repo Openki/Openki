@@ -11,6 +11,7 @@ import { ServerMethod } from "/imports/utils/ServerMethod";
 import { HtmlString, Type, UnsafeString } from "/imports/utils/CustomChecks";
 import { Events } from "../events/events";
 import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { loadRoles } from "/imports/api/regions/loadRoles";
 
 const sanitizeComment = (comment: { title?: string | undefined; text: UnsafeString }) => {
   const saneTitle = StringTools.sanitizeSingleline(comment.title, 200);
@@ -151,7 +152,8 @@ export const deleteComment = ServerMethod(
       throw new Meteor.Error(401, "delete not permitted");
     }
 
-    if (!GroupDiscussionUtils.canDeletePost(user, group, comment)) {
+    const regionRoles = await loadRoles(group.region);
+    if (!GroupDiscussionUtils.canDeletePost(user, regionRoles, group, comment)) {
       throw new Meteor.Error(401, "delete not permitted");
     }
 
