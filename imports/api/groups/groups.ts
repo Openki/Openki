@@ -18,7 +18,7 @@ import { NotEmptyString, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue } from "/imports/utils/getLocalizedValue";
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
 import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
-import { RoleType } from "/imports/api/groups/lib/Role";
+import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
 
 export const GroupPredefinedRolePattern = {
   id: NotEmptyString(),
@@ -383,11 +383,11 @@ export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> 
     }
 
     if (missingRoles.length > 0) {
-      find["members.roles"] = { $nin: missingRoles };
+      find["members.roles"] = { $nin: missingRoles.map(predefinedRole) };
     }
 
     if (mustHaveRoles.length > 0) {
-      find.roles = { $all: mustHaveRoles };
+      find["roles"] = { $all: mustHaveRoles.map(predefinedRole) };
     }
 
     if (filter.internal !== undefined) {
