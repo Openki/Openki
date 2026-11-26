@@ -47,7 +47,7 @@ export function Add({ organizations, onClick }: Props) {
         <i className="fa-solid fa-plus fa-fw fw-light" />
         {t("groups.organizationList.addText", "Link organization")}
       </button>
-      <ul className="dropdown-menu dialog-dropdown">
+      <ul className="dropdown-menu dropdown-menu-end dialog-dropdown">
         <li className="dropdown-header">
           {t("groups.organizationList.add.addOrganization", "Add organization")}
           <button type="button" className="btn-close" aria-label={t("_button.close")} />

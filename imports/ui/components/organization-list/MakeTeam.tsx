@@ -22,8 +22,8 @@ export function MakeTeam({ organizationId, confirmHint, onClick }: Props) {
 
   if (!isExpanded) {
     return (
-      <a
-        href="#"
+      <button
+        type="button"
         className="btn btn-success"
         onClick={(e) => {
           e.stopPropagation();
@@ -32,7 +32,7 @@ export function MakeTeam({ organizationId, confirmHint, onClick }: Props) {
       >
         <i className="fa-solid fa-bullhorn fa-fw" />{" "}
         {t("group.organizationList.addOrgText", "Give editing rights")}
-      </a>
+      </button>
     );
   }
 

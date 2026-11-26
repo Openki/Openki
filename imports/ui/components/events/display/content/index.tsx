@@ -37,7 +37,7 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
           // hide organization where are from the region set
           (
             region?.defaultTeamOrganizations?.includes(organizationId) &&
-            // when user ist not member of the organization or a admin
+            // when user ist not member of the organization or a editor
             !user?.canPromoteWith(organizationId) &&
             !event.editableBy(user)
           )

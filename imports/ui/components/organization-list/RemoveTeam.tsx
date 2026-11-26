@@ -21,8 +21,8 @@ export function RemoveTeam({ organizationId, onClick }: Props) {
 
   if (!isExpanded) {
     return (
-      <a
-        href="#"
+      <button
+        type="button"
         className="btn btn-danger"
         onClick={(e) => {
           e.stopPropagation();
@@ -31,7 +31,7 @@ export function RemoveTeam({ organizationId, onClick }: Props) {
       >
         <i className="fa-solid fa-xmark fa-fw" />
         {t("group.organizationList.removeTeam.removeOrgText")}
-      </a>
+      </button>
     );
   }
 
