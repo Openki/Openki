@@ -21,7 +21,7 @@
     "@jimp/plugin-resize": "1.6.0",
     "@popperjs/core": "2.11.8",
     "@swc/helpers": "0.5.24",
-    "bootstrap": "5.3.8",
+    "bootstrap": "5.3.9",
     "bootstrap-datepicker": "1.10.1",
     "deepmerge": "4.3.1",
     "es-toolkit": "1.53.2",
