@@ -11,6 +11,7 @@ import { UserModel } from "/imports/api/users/users";
 function Tools({
   organizationId,
   isTeam,
+  makeTeamConfirmHint,
   user,
   userIsEditor,
   onRemove,
@@ -19,6 +20,7 @@ function Tools({
 }: {
   organizationId: string;
   isTeam?: boolean | undefined;
+  makeTeamConfirmHint: string;
   user: UserModel | undefined;
   userIsEditor: boolean;
   onRemove: (organizationId: string) => void;
@@ -40,7 +42,11 @@ function Tools({
               onClick={() => onRemoveTeam(organizationId)}
             />
           ) : (
-            <MakeTeam organizationId={organizationId} onClick={() => onMakeTeam(organizationId)} />
+            <MakeTeam
+              organizationId={organizationId}
+              confirmHint={makeTeamConfirmHint}
+              onClick={() => onMakeTeam(organizationId)}
+            />
           )}
         </li>
       )}
@@ -49,11 +55,12 @@ function Tools({
 }
 
 export interface Props {
+  organizationsToAdd: string[];
   organizations: { id: string; readonly?: boolean | undefined }[];
   teamOrganizations: { id: string; readonly?: boolean | undefined }[];
-  organizationsToAdd: string[];
   user: UserModel | undefined;
   userIsEditor: boolean;
+  makeTeamConfirmHint: string;
   teamTooltip: string;
   onAdd: (organizationId: string) => void;
   onRemove: (organizationId: string) => void;
@@ -62,11 +69,12 @@ export interface Props {
 }
 
 export function OrganizationList({
+  organizationsToAdd,
   organizations,
   teamOrganizations,
-  organizationsToAdd,
   user,
   userIsEditor,
+  makeTeamConfirmHint,
   teamTooltip,
   onAdd,
   onRemove,
@@ -93,6 +101,7 @@ export function OrganizationList({
                   isTeam
                   user={user}
                   userIsEditor={userIsEditor}
+                  makeTeamConfirmHint={makeTeamConfirmHint}
                   onRemove={() => onRemove(id)}
                   onRemoveTeam={() => onRemoveTeam(id)}
                   onMakeTeam={() => onMakeTeam(id)}
@@ -105,7 +114,7 @@ export function OrganizationList({
 
       {(!!organizationsToAdd?.length || organizations.length > 0) && (
         <>
-          <div className={cx("tag", organizations.length > 0 && "ms-4")}>
+          <div className={cx("tag", teamOrganizations.length > 0 && "ms-4")}>
             {t("group.organizationList.featuredBy", "Featured by:")}
           </div>
           {organizations.map(({ id, readonly }) => {
@@ -118,6 +127,7 @@ export function OrganizationList({
                   isReadonly={readonly}
                   user={user}
                   userIsEditor={userIsEditor}
+                  makeTeamConfirmHint={makeTeamConfirmHint}
                   onRemove={() => onRemove(id)}
                   onRemoveTeam={() => onRemoveTeam(id)}
                   onMakeTeam={() => onMakeTeam(id)}
@@ -139,6 +149,7 @@ export function OrganizationTagAddon({
   organizationId,
   isTeam,
   isReadonly,
+  makeTeamConfirmHint,
   user,
   userIsEditor,
   onRemove,
@@ -148,6 +159,7 @@ export function OrganizationTagAddon({
   organizationId: string;
   isTeam?: boolean | undefined;
   isReadonly?: boolean | undefined;
+  makeTeamConfirmHint: string;
   user: UserModel | undefined;
   userIsEditor: boolean;
   onRemove: () => void;
@@ -181,6 +193,7 @@ export function OrganizationTagAddon({
         <Tools
           organizationId={organizationId}
           isTeam={isTeam}
+          makeTeamConfirmHint={makeTeamConfirmHint}
           user={user}
           userIsEditor={userIsEditor}
           onRemove={onRemove}

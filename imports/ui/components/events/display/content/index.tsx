@@ -63,9 +63,6 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
     <OrganizationList
       user={user ?? undefined}
       userIsEditor={event.editableBy(user)}
-      teamTooltip={t("group.organizationList.title.organizedBy", {
-        GROUP: event.title,
-      })}
       organizationsToAdd={organizationsToAdd}
       onAdd={async (id) => {
         try {
@@ -85,7 +82,10 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
           );
         }
       }}
-      teamOrganizations={teamOrganizations}
+      makeTeamConfirmHint={t(
+        "event.organizationList.confirmOrgNotes",
+        "All members of the organization will be able to edit the event.",
+      )}
       onMakeTeam={async (id) => {
         try {
           await EventsMethods.editing(event._id, id, true);
@@ -93,6 +93,10 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
           Alert.serverError(err, t("group.organizationList.makeTeam.membersCanEditGroup.error"));
         }
       }}
+      teamOrganizations={teamOrganizations}
+      teamTooltip={t("group.organizationList.title.organizedBy", {
+        GROUP: event.title,
+      })}
       onRemoveTeam={async (id) => {
         try {
           await EventsMethods.editing(event._id, id, false);

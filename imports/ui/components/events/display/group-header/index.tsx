@@ -59,7 +59,7 @@ export function EventGroupHeader(props: Props) {
       )}
       <h2 className="m-0 pb-2 fw-bold">{props.title}</h2>
       {!!props.categories && <GroupCategories categories={props.categories} />}
-      {!!props.group && <OrganizationList group={props.group} />}
+      {!!props.group && <GroupOrganizationList group={props.group} />}
       <Tag region={props.regionId} />
     </div>
   );
