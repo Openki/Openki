@@ -124,6 +124,11 @@ export const RoleEntityPattern = {
 
     subscription: Match.Maybe({
       /**
+       * This role is given to a user when they propose a new group.
+       * @default false
+       */
+      onPropose: Match.Maybe(Boolean),
+      /**
        * This role is given to a user on rsvp to a event.
        * @default false
        */
@@ -132,19 +137,19 @@ export const RoleEntityPattern = {
 
     notifications: Match.Maybe({
       /**
-       * Get an notification if a user subscribe to the group
+       * Get an notification if a user subscribe to the group.
        * @default false
        */
       onJoin: Match.Maybe(Boolean),
 
       /**
-       * Get an notification if a user rsvp to an event of the group
+       * Get an notification if a user rsvp to an event of the group.
        * @default false
        */
       onRsvp: Match.Maybe(Boolean),
 
       /**
-       * Get an notification if a user posts a comment in the group discussion
+       * Get an notification if a user posts a comment in the group discussion.
        * @default false
        */
       onComment: Match.Maybe(Boolean),
@@ -709,6 +714,7 @@ const defaults = {
         preset: true,
         editable: false,
         hasChat: true,
+        subscription: { onPropose: true },
       },
       permissions: {},
     },

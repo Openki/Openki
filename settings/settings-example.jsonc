@@ -438,10 +438,33 @@
 
           "subscription": {
             /**
+             * This role is given to a user when they propose a new group.
+             * Default: false
+             */
+            "onPropose": true,
+            /**
              * This role is given to a user on rsvp to a event.
              * Default: false
              */
             "onRsvp": true,
+          },
+
+          "notifications": {
+            /**
+             * Get an notification if a user subscribe to the group.
+             * Default: false
+             */
+            "onJoin": false,
+            /**
+             * Get an notification if a user rsvp to an event of the group.
+             * Default: false
+             */
+            "onRsvp": false,
+            /**
+             * Get an notification if a user posts a comment in the group discussion.
+             * Default: false
+             */
+            "onComment": true,
           },
         },
         /*
@@ -504,16 +527,12 @@
           "preset": true,
           "editable": false,
           "hasChat": true,
-          /*
-           * Receive notifications for this role.
-           * Default: false
-           */
+          "subscription": {
+            "onPropose": true,
+          },
           "notifications": {
-            /* Receive a notification when a user joins the group */
             "onJoin": true,
-            /* Receive a notification when a user reserves a seat at an event of the group */
             "onRsvp": true,
-            /* Receive a notification when a user posts a comment in the group discussion */
             "onComment": true,
           },
         },

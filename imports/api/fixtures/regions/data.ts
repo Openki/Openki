@@ -240,7 +240,7 @@ export const regions: {
         behavior: {
           preset: true,
           editable: false,
-          subscription: { onRsvp: true },
+          subscription: { onPropose: true, onRsvp: true },
         },
         permissions: {},
       },
@@ -281,6 +281,7 @@ export const regions: {
           preset: true,
           editable: false,
           hasChat: true,
+          subscription: { onPropose: true },
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
         permissions: { moderateDiscussion: true, notifyAllMembers: true, assignRoles: ["team"] },

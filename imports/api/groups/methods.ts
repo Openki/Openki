@@ -34,7 +34,7 @@ import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
 import { isPredefined, isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
 import { canAddToRole, canRemoveFromRole, canSubscribeToTeam } from "./lib/teamPermissions";
-import { predefinedRole, Role, RoleType, SystemRoles } from "/imports/api/groups/lib/Role";
+import { predefinedRole, Role, RoleType } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";
 
@@ -180,8 +180,9 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
           user: user._id,
           roles: uniqBy(
             [
-              SystemRoles.Participant,
-              SystemRoles.Team,
+              ...regionRoles
+                .filter((r) => r.behavior.subscription?.onPropose)
+                .map((r) => predefinedRole(r.id)),
               ...(changes.subs || []).map(predefinedRole),
             ],
             (role) => role.id,

@@ -43,7 +43,7 @@
         "behavior": {
           "preset": true,
           "editable": false,
-          "subscription": { "onRsvp": true }
+          "subscription": { "onPropose": true, "onRsvp": true }
         },
         "permissions": {}
       },
@@ -84,6 +84,7 @@
           "preset": true,
           "editable": false,
           "hasChat": true,
+          "subscription": { "onPropose": true },
           "notifications": { "onJoin": true, "onRsvp": true, "onComment": true }
         },
         "permissions": {
