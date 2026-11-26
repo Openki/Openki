@@ -1,33 +1,46 @@
 import { useTranslation } from "react-i18next";
-import { useUser } from "/imports/ui/hooks/react-meteor-data";
-
-import { EventModel } from "/imports/api/events/events";
-import { useDetails as useRegionDetails } from "/imports/api/regions/publications";
 
 import { OrganizationTag } from "../../../organizations/tag";
 import { Add } from "./Add";
 import { Remove } from "./Remove";
 import { RemoveTeam } from "./RemoveTeam";
 import { MakeTeam } from "./MakeTeam";
-import { difference } from "es-toolkit";
 import { cx } from "/imports/utils/cx";
+import { UserModel } from "/imports/api/users/users";
 
-function Tools({ organizationId, event }: { organizationId: string; event: EventModel }) {
-  const user = useUser();
-
+function Tools({
+  organizationId,
+  isTeam,
+  user,
+  userIsEditor,
+  onRemove,
+  onRemoveTeam,
+  onMakeTeam,
+}: {
+  organizationId: string;
+  isTeam?: boolean | undefined;
+  user: UserModel | undefined;
+  userIsEditor: boolean;
+  onRemove: (organizationId: string) => void;
+  onRemoveTeam: (organizationId: string) => void;
+  onMakeTeam: (organizationId: string) => void;
+}) {
   return (
     <>
-      {(!!user?.canPromoteWith(organizationId) || event.editableBy(user)) && (
+      {(!!user?.canPromoteWith(organizationId) || userIsEditor) && (
         <li className="dialog-dropdown-btn">
-          <Remove event={event} organizationId={organizationId} />
+          <Remove organizationId={organizationId} onClick={() => onRemove(organizationId)} />
         </li>
       )}
-      {event.editableBy(user) && (
+      {userIsEditor && (
         <li className="dialog-dropdown-btn">
-          {event.teamOrganizations.includes(organizationId) ? (
-            <RemoveTeam event={event} organizationId={organizationId} />
+          {isTeam ? (
+            <RemoveTeam
+              organizationId={organizationId}
+              onClick={() => onRemoveTeam(organizationId)}
+            />
           ) : (
-            <MakeTeam event={event} organizationId={organizationId} />
+            <MakeTeam organizationId={organizationId} onClick={() => onMakeTeam(organizationId)} />
           )}
         </li>
       )}
@@ -36,143 +49,145 @@ function Tools({ organizationId, event }: { organizationId: string; event: Event
 }
 
 export interface Props {
-  event: EventModel;
+  organizations: { id: string; readonly?: boolean | undefined }[];
+  teamOrganizations: { id: string; readonly?: boolean | undefined }[];
+  organizationsToAdd: string[];
+  user: UserModel | undefined;
+  userIsEditor: boolean;
+  teamTooltip: string;
+  onAdd: (organizationId: string) => void;
+  onRemove: (organizationId: string) => void;
+  onMakeTeam: (organizationId: string) => void;
+  onRemoveTeam: (organizationId: string) => void;
 }
 
-export function OrganizationList({ event }: Props) {
+export function OrganizationList({
+  organizations,
+  teamOrganizations,
+  organizationsToAdd,
+  user,
+  userIsEditor,
+  teamTooltip,
+  onAdd,
+  onRemove,
+  onMakeTeam,
+  onRemoveTeam,
+}: Props) {
   const { t } = useTranslation();
-  const user = useUser();
-
-  const [isRegionLoading, region] = useRegionDetails(event.region);
-
-  if (isRegionLoading()) {
-    return null;
-  }
-
-  const organizations =
-    event.allOrganizations?.filter(
-      (organizationId) =>
-        !(
-          // hide organization where are from the region set
-          region?.defaultTeamOrganizations?.includes(organizationId) &&
-          // when user ist not member of the organization or a admin
-          !user?.canPromoteWith(organizationId) &&
-          !event.editableBy(user)
-        ),
-    ) || [];
-
-  const supportedBy = organizations.filter((o) => event.editors.includes(o));
-  const featuredBy = organizations.filter((o) => !event.editors.includes(o));
-  const organizationsToAdd = user && difference(user.organizations, event.allOrganizations || []);
 
   return (
     <div className="tag-group multiline">
-      {supportedBy.length > 0 && (
+      {teamOrganizations.length > 0 && (
         <>
           <div className="tag">{t("group.organizationList.supportedBy", "Supported by:")}</div>
-          {supportedBy.map((organizationId) => {
-            // Organization can be adopted from the group, these cannot be removed
-            const ownOrganization = event.organizations.includes(organizationId);
+          {teamOrganizations.map(({ id, readonly }) => {
             return (
-              <div key={organizationId} className="tag-group-addon-unit">
-                <OrganizationTag organizationId={organizationId} isTeam />
-
+              <div key={id} className="tag-group-addon-unit">
+                <OrganizationTag organizationId={id} isTeam />
                 <div className="tag organization-tag addon">
-                  <i
-                    className="fa-solid fa-bullhorn fa-fw"
-                    title={t("group.organizationList.title.organizedBy", {
-                      GROUP: event.title,
-                    })}
-                  />
+                  <i className="fa-solid fa-bullhorn fa-fw" data-bs-title={teamTooltip} />
                 </div>
-
-                {ownOrganization &&
-                  (!!user?.canPromoteWith(organizationId) || event.editableBy(user)) && (
-                    <div className="btn-group tag-btn organization-tag-btn addon align-top">
-                      <button
-                        type="button"
-                        className="dropdown-toggle"
-                        aria-expanded="false"
-                        aria-haspopup="true"
-                        data-bs-toggle="dropdown"
-                        aria-label={t("_button.open")}
-                      />
-                      <ul className="dropdown-menu dialog-dropdown">
-                        <li className="dropdown-header">
-                          {t(
-                            "group.organizationList.dropdownTitle.editOrganization",
-                            "Edit organization",
-                          )}
-                          <button
-                            type="button"
-                            className="btn-close"
-                            aria-label={t("_button.close")}
-                          />
-                        </li>
-                        <li>
-                          <hr className="dropdown-divider" />
-                        </li>
-                        <Tools organizationId={organizationId} event={event} />
-                      </ul>
-                    </div>
-                  )}
+                <OrganizationTagAddon
+                  organizationId={id}
+                  isReadonly={readonly}
+                  isTeam
+                  user={user}
+                  userIsEditor={userIsEditor}
+                  onRemove={() => onRemove(id)}
+                  onRemoveTeam={() => onRemoveTeam(id)}
+                  onMakeTeam={() => onMakeTeam(id)}
+                />
               </div>
             );
           })}
         </>
       )}
 
-      {(!!organizationsToAdd?.length || featuredBy.length > 0) && (
+      {(!!organizationsToAdd?.length || organizations.length > 0) && (
         <>
-          <div className={cx("tag", supportedBy.length > 0 && "ms-4")}>
+          <div className={cx("tag", organizations.length > 0 && "ms-4")}>
             {t("group.organizationList.featuredBy", "Featured by:")}
           </div>
-          {featuredBy.map((organizationId) => {
-            // Organization can be adopted from the group, these cannot be removed
-            const ownOrganization = event.organizations.includes(organizationId);
+          {organizations.map(({ id, readonly }) => {
             return (
-              <div key={organizationId} className="tag-group-addon-unit">
-                <OrganizationTag organizationId={organizationId} />
+              <div key={id} className="tag-group-addon-unit">
+                <OrganizationTag organizationId={id} />
 
-                {ownOrganization &&
-                  (!!user?.canPromoteWith(organizationId) || event.editableBy(user)) && (
-                    <div className="btn-group tag-btn organization-tag-btn addon align-top">
-                      <button
-                        type="button"
-                        className="dropdown-toggle"
-                        aria-expanded="false"
-                        aria-haspopup="true"
-                        data-bs-toggle="dropdown"
-                        aria-label={t("_button.open")}
-                      />
-                      <ul className="dropdown-menu dialog-dropdown">
-                        <li className="dropdown-header">
-                          {t(
-                            "group.organizationList.dropdownTitle.editOrganization",
-                            "Edit organization",
-                          )}
-                          <button
-                            type="button"
-                            className="btn-close"
-                            aria-label={t("_button.close")}
-                          />
-                        </li>
-                        <li>
-                          <hr className="dropdown-divider" />
-                        </li>
-                        <Tools organizationId={organizationId} event={event} />
-                      </ul>
-                    </div>
-                  )}
+                <OrganizationTagAddon
+                  organizationId={id}
+                  isReadonly={readonly}
+                  user={user}
+                  userIsEditor={userIsEditor}
+                  onRemove={() => onRemove(id)}
+                  onRemoveTeam={() => onRemoveTeam(id)}
+                  onMakeTeam={() => onMakeTeam(id)}
+                />
               </div>
             );
           })}
 
           {!!organizationsToAdd?.length && (
-            <Add event={event} organizationsToAdd={organizationsToAdd} />
+            <Add onClick={onAdd} organizations={organizationsToAdd} />
           )}
         </>
       )}
+    </div>
+  );
+}
+
+export function OrganizationTagAddon({
+  organizationId,
+  isTeam,
+  isReadonly,
+  user,
+  userIsEditor,
+  onRemove,
+  onMakeTeam,
+  onRemoveTeam,
+}: {
+  organizationId: string;
+  isTeam?: boolean | undefined;
+  isReadonly?: boolean | undefined;
+  user: UserModel | undefined;
+  userIsEditor: boolean;
+  onRemove: () => void;
+  onMakeTeam: () => void;
+  onRemoveTeam: () => void;
+}) {
+  const { t } = useTranslation();
+
+  if (isReadonly || (!user?.canPromoteWith(organizationId) && !userIsEditor)) {
+    return null;
+  }
+
+  return (
+    <div className="btn-group tag-btn organization-tag-btn addon align-top">
+      <button
+        type="button"
+        className="dropdown-toggle"
+        aria-expanded="false"
+        aria-haspopup="true"
+        data-bs-toggle="dropdown"
+        aria-label={t("_button.open")}
+      />
+      <ul className="dropdown-menu dialog-dropdown">
+        <li className="dropdown-header">
+          {t("group.organizationList.dropdownTitle.editOrganization", "Edit organization")}
+          <button type="button" className="btn-close" aria-label={t("_button.close")} />
+        </li>
+        <li>
+          <hr className="dropdown-divider" />
+        </li>
+        <Tools
+          organizationId={organizationId}
+          isTeam={isTeam}
+          user={user}
+          userIsEditor={userIsEditor}
+          onRemove={onRemove}
+          onMakeTeam={onMakeTeam}
+          onRemoveTeam={onRemoveTeam}
+        />
+      </ul>
     </div>
   );
 }

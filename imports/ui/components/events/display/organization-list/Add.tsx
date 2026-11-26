@@ -1,21 +1,17 @@
 import { Router } from "meteor/iron:router";
 import { useTranslation } from "react-i18next";
 
-import * as Alert from "/imports/api/alerts/alert";
-import { EventModel } from "/imports/api/events/events";
 import { useDetails } from "/imports/api/organizations/publications";
-import * as EventsMethods from "/imports/api/events/methods";
 
 import { name } from "../../../../lib/organization-name-helpers";
 
 function OrganizationToAdd({
-  event,
   organizationId,
+  onClick,
 }: {
-  event: EventModel;
   organizationId: string;
+  onClick: () => void;
 }) {
-  const { t } = useTranslation();
   const [isLoading, organization] = useDetails(organizationId);
 
   if (isLoading()) {
@@ -24,18 +20,7 @@ function OrganizationToAdd({
 
   return (
     <li>
-      <button
-        className="btn btn-link"
-        type="button"
-        value={organizationId}
-        onClick={async () => {
-          try {
-            await EventsMethods.promote(event._id, organizationId, true);
-          } catch (err) {
-            Alert.serverError(err, t("groups.organizationList.organizationAdded.error"));
-          }
-        }}
-      >
+      <button className="btn btn-link" type="button" value={organizationId} onClick={onClick}>
         {name(organization)}
       </button>
     </li>
@@ -43,11 +28,11 @@ function OrganizationToAdd({
 }
 
 export interface Props {
-  event: EventModel;
-  organizationsToAdd: string[];
+  organizations: string[];
+  onClick: (organizationId: string) => void;
 }
 
-export function Add({ event, organizationsToAdd }: Props) {
+export function Add({ organizations, onClick }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -70,8 +55,12 @@ export function Add({ event, organizationsToAdd }: Props) {
         <li>
           <hr className="dropdown-divider" />
         </li>
-        {organizationsToAdd.map((organizationId) => (
-          <OrganizationToAdd key={organizationId} event={event} organizationId={organizationId} />
+        {organizations.map((organizationId) => (
+          <OrganizationToAdd
+            key={organizationId}
+            onClick={() => onClick(organizationId)}
+            organizationId={organizationId}
+          />
         ))}
         <li className="dialog-dropdown-btn">
           <a

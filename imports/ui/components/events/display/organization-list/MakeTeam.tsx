@@ -1,19 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import * as Alert from "/imports/api/alerts/alert";
-import { EventModel } from "/imports/api/events/events";
 import { useDetails } from "/imports/api/organizations/publications";
-import * as EventsMethods from "/imports/api/events/methods";
 
 import { name } from "../../../../lib/organization-name-helpers";
 
 export interface Props {
-  event: EventModel;
   organizationId: string;
+  onClick: () => void;
 }
 
-export function MakeTeam({ event, organizationId }: Props) {
+export function MakeTeam({ organizationId, onClick }: Props) {
   const { t } = useTranslation();
   const [isLoading, organization] = useDetails(organizationId);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -46,17 +43,7 @@ export function MakeTeam({ event, organizationId }: Props) {
         "event.organizationList.confirmOrgNotes",
         "All members of the organization will be able to edit the event.",
       )}
-      <button
-        type="button"
-        className="btn btn-success"
-        onClick={async () => {
-          try {
-            await EventsMethods.editing(event._id, organizationId, true);
-          } catch (err) {
-            Alert.serverError(err, t("group.organizationList.makeTeam.membersCanEditGroup.error"));
-          }
-        }}
-      >
+      <button type="button" className="btn btn-success" onClick={onClick}>
         {t("group.organizationList.makeTeam.confirmOrgButton")}
       </button>
     </div>

@@ -1,8 +1,13 @@
 import { useTranslation } from "react-i18next";
 import { Router } from "meteor/iron:router";
+import { useUser } from "/imports/ui/hooks/react-meteor-data";
+import { difference } from "es-toolkit";
 
+import * as Alert from "/imports/api/alerts/alert";
+import { useDetails as useRegionDetails } from "/imports/api/regions/publications";
 import { useDetails } from "/imports/api/groups/publications";
 import { EventModel } from "/imports/api/events/events";
+import * as EventsMethods from "/imports/api/events/methods";
 
 import { CustomFieldDisplay } from "../../../groups/CustomFieldDisplay";
 import { InternalIndicator } from "../../../internal-indicator";
@@ -14,6 +19,93 @@ import { OrganizationList } from "../organization-list";
 import { EventHeader } from "../header";
 
 import "./styles.scss";
+
+function EventOrganizationsList({ event }: { event: EventModel }) {
+  const user = useUser();
+  const { t } = useTranslation();
+
+  const [isRegionLoading, region] = useRegionDetails(event.region);
+
+  if (isRegionLoading()) {
+    return null;
+  }
+
+  const visibleOrganizations =
+    event.allOrganizations?.filter(
+      (organizationId) =>
+        !(
+          // hide organization where are from the region set
+          (
+            region?.defaultTeamOrganizations?.includes(organizationId) &&
+            // when user ist not member of the organization or a admin
+            !user?.canPromoteWith(organizationId) &&
+            !event.editableBy(user)
+          )
+        ),
+    ) || [];
+
+  function isTeam(id: string) {
+    return event.editors.includes(id);
+  }
+  function isReadonly(id: string) {
+    return !event.organizations.includes(id);
+  }
+
+  const organizations = visibleOrganizations
+    .filter((o) => !isTeam(o))
+    .map((o) => ({ id: o, readonly: isReadonly(o) }));
+  const teamOrganizations = visibleOrganizations
+    .filter(isTeam)
+    .map((o) => ({ id: o, readonly: isReadonly(o) }));
+  const organizationsToAdd = (user && difference(user.organizations, visibleOrganizations)) || [];
+
+  return (
+    <OrganizationList
+      user={user ?? undefined}
+      userIsEditor={event.editableBy(user)}
+      teamTooltip={t("group.organizationList.title.organizedBy", {
+        GROUP: event.title,
+      })}
+      organizationsToAdd={organizationsToAdd}
+      onAdd={async (id) => {
+        try {
+          await EventsMethods.promote(event._id, id, true);
+        } catch (err) {
+          Alert.serverError(err, t("groups.organizationList.organizationAdded.error"));
+        }
+      }}
+      organizations={organizations}
+      onRemove={async (id) => {
+        try {
+          await EventsMethods.promote(event._id, id, false);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t("group.organizationList.remove.organizationRemoved.error", "Removing failed"),
+          );
+        }
+      }}
+      teamOrganizations={teamOrganizations}
+      onMakeTeam={async (id) => {
+        try {
+          await EventsMethods.editing(event._id, id, true);
+        } catch (err) {
+          Alert.serverError(err, t("group.organizationList.makeTeam.membersCanEditGroup.error"));
+        }
+      }}
+      onRemoveTeam={async (id) => {
+        try {
+          await EventsMethods.editing(event._id, id, false);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t("group.organizationList.removeTeam.membersCanNoLongerEditGroup.error"),
+          );
+        }
+      }}
+    />
+  );
+}
 
 export function Content({ event }: { event: EventModel }) {
   const { t } = useTranslation();
@@ -37,7 +129,7 @@ export function Content({ event }: { event: EventModel }) {
               {!isLoading() && !group?.singleEvent && (
                 <>
                   <h3>{event.title}</h3>
-                  <OrganizationList event={event} />
+                  <EventOrganizationsList event={event} />
                 </>
               )}
 

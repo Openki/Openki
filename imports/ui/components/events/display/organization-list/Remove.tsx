@@ -1,19 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import * as Alert from "/imports/api/alerts/alert";
-import { EventModel } from "/imports/api/events/events";
 import { useDetails } from "/imports/api/organizations/publications";
-import * as EventsMethods from "/imports/api/events/methods";
 
 import { name } from "../../../../lib/organization-name-helpers";
 
 export interface Props {
-  event: EventModel;
   organizationId: string;
+  onClick: () => void;
 }
 
-export function Remove({ event, organizationId }: Props) {
+export function Remove({ organizationId, onClick }: Props) {
   const { t } = useTranslation();
   const [isLoading, organization] = useDetails(organizationId);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -42,20 +39,7 @@ export function Remove({ event, organizationId }: Props) {
       {t("group.organizationList.confirmRemoveText", {
         NAME: name(organization),
       })}
-      <button
-        type="button"
-        className="btn btn-danger"
-        onClick={async () => {
-          try {
-            await EventsMethods.promote(event._id, organizationId, false);
-          } catch (err) {
-            Alert.serverError(
-              err,
-              t("group.organizationList.remove.organizationRemoved.error", "Removing failed"),
-            );
-          }
-        }}
-      >
+      <button type="button" className="btn btn-danger" onClick={onClick}>
         {t("group.organizationList.remove.confirmRemoveButton")}
       </button>
     </div>
