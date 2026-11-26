@@ -170,6 +170,12 @@ export const RoleEntityPattern = {
     notifyAllMembers: Match.Maybe(Boolean),
 
     /**
+     * Have access to all role chats within a group.
+     * @default false
+     */
+    accessAllChats: Match.Maybe(Boolean),
+
+    /**
      * Members of this role can assign other users to those roles.
      * For all custom roles use "CustomRole".
      */
@@ -716,7 +722,9 @@ const defaults = {
         hasChat: true,
         subscription: { onPropose: true },
       },
-      permissions: {},
+      permissions: {
+        accessAllChats: true,
+      },
     },
   ],
   footerLinks: [] as { link: string; key?: string; title_key?: string; text?: string }[],

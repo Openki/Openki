@@ -17,8 +17,9 @@ import { FieldSort, FieldSortPattern } from "/imports/utils/sort-spec";
 import { NotEmptyString, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue } from "/imports/utils/getLocalizedValue";
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
-import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
+import { isSameRole } from "/imports/api/groups/lib/isRole";
 import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
+import { type RoleEntity } from "/imports/utils/PublicSettings";
 
 export const GroupPredefinedRolePattern = {
   id: NotEmptyString(),
@@ -203,10 +204,25 @@ export class Group {
    *
    * Participants include:
    * 1) All group members with the specific `role`
-   * 2) Group members with the team role, since they should be able to read and write in all chats.
+   * 2) Group members with a role that has the `accessAllChats` permission,
+   *    since they should be able to read and write in all chats.
    */
-  getGroupChatParticipants(this: GroupModel, role: GroupRoleRef): GroupMember[] {
-    return this.members.filter((m) => m.roles.some((r) => isSameRole(r, role) || isTeam(r)));
+  getGroupChatParticipants(
+    this: GroupModel,
+    regionRoles: RoleEntity[],
+    role: GroupRoleRef,
+  ): GroupMember[] {
+    const rolesThatCanAccessAllChats = regionRoles
+      .filter((regionRole) => regionRole.permissions?.accessAllChats)
+      .map((r) => predefinedRole(r.id));
+
+    return this.members.filter((m) =>
+      m.roles.some(
+        (r) =>
+          isSameRole(r, role) ||
+          rolesThatCanAccessAllChats.some((regionRole) => isSameRole(regionRole, r)),
+      ),
+    );
   }
 
   userHasRole(this: GroupModel, userId: string | undefined | null, role: GroupRoleRef) {

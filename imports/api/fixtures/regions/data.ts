@@ -284,7 +284,12 @@ export const regions: {
           subscription: { onPropose: true },
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
-        permissions: { moderateDiscussion: true, notifyAllMembers: true, assignRoles: ["team"] },
+        permissions: {
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
       },
       {
         id: "facilitator",

@@ -484,6 +484,11 @@
            */
           "notifyAllMembers": false,
           /*
+           * Have access to all role chats within a group.
+           * Default: false
+           */
+          "accessAllChats": false,
+          /*
            * Members of this role can assign other users to those roles.
            * For all custom roles use "CustomRole".
            */
@@ -539,6 +544,7 @@
         "permissions": {
           "moderateDiscussion": true,
           "notifyAllMembers": true,
+          "accessAllChats": true,
           "assignRoles": ["team"],
         },
       },

@@ -90,6 +90,7 @@
         "permissions": {
           "moderateDiscussion": true,
           "notifyAllMembers": true,
+          "accessAllChats": true,
           "assignRoles": ["team"]
         }
       }

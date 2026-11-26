@@ -7,6 +7,8 @@ import { Type } from "/imports/utils/CustomChecks";
 import { sanitizeHtml } from "/imports/utils/html-tools";
 import { ServerMethod } from "/imports/utils/ServerMethod";
 import { Notification } from "/imports/startup/both/emails/notification";
+import { loadRoles } from "/imports/api/regions/loadRoles";
+import { isPredefined } from "/imports/api/groups/lib/isRole";
 
 function sanitizeMessage(rawMessage: { content: string; groupId: string; roleId: string }) {
   return {
@@ -50,7 +52,12 @@ export const sendGroupChatMessage = ServerMethod(
       throw new Meteor.Error(400, `Role with id "${message.roleId}" does not exist`);
     }
 
-    const groupRoleChatParticipants = group.getGroupChatParticipants(role);
+    const regionRoles = await loadRoles(group.region);
+    if (!isPredefined(role) || !regionRoles.find((r) => r.id === role.id)?.behavior.hasChat) {
+      throw new Meteor.Error(400, `Chat is not enabled for role with "${message.roleId}".`);
+    }
+
+    const groupRoleChatParticipants = group.getGroupChatParticipants(regionRoles, role);
 
     // Only allow sending messages when there are at least two participants.
     if (groupRoleChatParticipants.length < 2) {

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useDetails } from "/imports/api/groups/publications";
 import { type GroupRole, type GroupModel } from "/imports/api/groups/groups";
-import { predefinedRole, SystemRoles } from "/imports/api/groups/lib/Role";
+import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 import { GeneralGroupDiscussion } from "/imports/ui/components/groups/discussion/general-group-discussion";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
@@ -38,13 +38,19 @@ function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
     .filter((r) => r.behavior.hasChat)
     .map((r) => predefinedRole(r.id));
 
+  const rolesThatCanAccessAllChats = regionRoles
+    .filter((regionRole) => regionRole.permissions?.accessAllChats)
+    .map((r) => predefinedRole(r.id));
+
   const availableRoleChats = group.roles.filter((groupRole) =>
     rolesWithChatEnabled.some(
       (role) =>
         // The chat needs to be enabled for the specific role
         isSameRole(groupRole, role) &&
-        // The user needs the specific role, unless they have the team role and should have access to all role chats.
-        (group.userHasRole(user._id, role) || group.userHasRole(user._id, SystemRoles.Team)),
+        // The user needs the specific role,
+        (group.userHasRole(user._id, role) ||
+          // unless they have a role with the `accessAllChats` permission and should have access to all role chats within a group.
+          rolesThatCanAccessAllChats.some((regionRole) => group.userHasRole(user._id, regionRole))),
     ),
   );
   return availableRoleChats;
