@@ -445,7 +445,14 @@
            * group discussion.
            * Default: false
            */
-          "moderateDiscussion": true,
+          "moderateDiscussion": false,
+
+          /*
+           * Members of this role can send a message to all members of a group
+           * or to all participants in an event.
+           * Default: false
+           */
+          "notifyAllMembers": false,
 
           /*
            * Members of this role can assign other users to those roles.
@@ -504,7 +511,11 @@
             "onComment": true,
           },
         },
-        "permissions": { "moderateDiscussion": true, "assignRoles": ["team"] },
+        "permissions": {
+          "moderateDiscussion": true,
+          "notifyAllMembers": true,
+          "assignRoles": ["team"],
+        },
       },
     ],
 

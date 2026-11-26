@@ -29,3 +29,22 @@ export function canEditPost(user: { _id: string } | undefined | null, post: { us
   }
   return post.userId === user._id;
 }
+
+export function canNotifyAll(
+  user: UserModel | undefined | null,
+  regionRoles: RoleEntity[],
+  group: { members: GroupMember[]; teamOrganizations: string[] },
+) {
+  if (!user) {
+    return false;
+  }
+
+  return (
+    // Admins can notify all
+    user.hasPrivilege("admin") ||
+    // Roles with the `notifyAllMembers` permission can notify all members
+    hasPermission(regionRoles, group, user, "notifyAllMembers") ||
+    // is in a teamOrganization
+    user.organizations.some((organizationId) => group.teamOrganizations.includes(organizationId))
+  );
+}

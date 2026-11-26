@@ -158,6 +158,12 @@ export const RoleEntityPattern = {
     moderateDiscussion: Match.Maybe(Boolean),
 
     /**
+     * Send a message to all members of a group.
+     * @default false
+     */
+    notifyAllMembers: Match.Maybe(Boolean),
+
+    /**
      * Members of this role can assign other users to those roles.
      * For all custom roles use "CustomRole".
      */

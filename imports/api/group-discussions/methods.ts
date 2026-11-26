@@ -10,7 +10,6 @@ import * as HtmlTools from "/imports/utils/html-tools";
 import { ServerMethod } from "/imports/utils/ServerMethod";
 import { HtmlString, Type, UnsafeString } from "/imports/utils/CustomChecks";
 import { Events } from "../events/events";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 
 const sanitizeComment = (comment: { title?: string | undefined; text: UnsafeString }) => {
@@ -59,11 +58,10 @@ export const postComment = ServerMethod(
     const user = await Meteor.userAsync();
     if (user && !comment.anon) {
       saneComment.userId = user._id;
+
+      const regionRoles = await loadRoles(group.region);
       saneComment.notifyAll =
-        comment.notifyAll &&
-        (user.hasPrivilege("admin") ||
-          group.userHasRole(user._id, SystemRoles.Team) ||
-          user.organizations.some((g) => group?.teamOrganizations.includes(g)));
+        comment.notifyAll && GroupDiscussionUtils.canNotifyAll(user, regionRoles, group);
     }
 
     const now = new Date();

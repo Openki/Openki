@@ -228,7 +228,11 @@
           "hasChat": true,
           "notifications": { "onJoin": true, "onRsvp": true, "onComment": true }
         },
-        "permissions": { "moderateDiscussion": true, "assignRoles": ["team"] }
+        "permissions": {
+          "moderateDiscussion": true,
+          "notifyAllMembers": true,
+          "assignRoles": ["team"]
+        }
       }
     ],
     "footerLinks": [
