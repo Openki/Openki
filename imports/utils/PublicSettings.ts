@@ -715,25 +715,6 @@ const defaults = {
     calendar: true,
     customEntries: [] as { link: string; icon: string; key?: string; text?: string }[],
   },
-  defaultRoles: [
-    {
-      id: "team",
-      presentation: {
-        icon: "fa-solid fa-bullhorn",
-        proposal: false,
-      },
-      behavior: {
-        preset: true,
-        editable: false,
-        hasChat: true,
-        subscription: { onPropose: true },
-      },
-      permissions: {
-        editGroup: true,
-        accessAllChats: true,
-      },
-    },
-  ],
   footerLinks: [] as { link: string; key?: string; title_key?: string; text?: string }[],
   faqLink: "/info/faq",
   pricePolicyLink: {
@@ -763,9 +744,7 @@ publicSettings.feature.socialMediaButtons =
 publicSettings.defaultRoles =
   // set default value for undefined props
   // oxlint-disable-next-line no-map-spread
-  (rawPublicSettings.defaultRoles ?? defaults.defaultRoles).map((role: RoleEntity) =>
-    merge(RoleEntityDefault, role),
-  );
+  (rawPublicSettings.defaultRoles ?? []).map((role: RoleEntity) => merge(RoleEntityDefault, role));
 
 if (
   !publicSettings.defaultRoles?.some(
