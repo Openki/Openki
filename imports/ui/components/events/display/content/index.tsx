@@ -15,7 +15,7 @@ import { Display } from "../../../location/display";
 import { PricePolicy } from "../../../price-policy";
 import { Sharing } from "../../../sharing";
 import { VenueLink } from "../../../venues/link";
-import { OrganizationList } from "../organization-list";
+import { OrganizationList } from "../../../organization-list";
 import { EventHeader } from "../header";
 
 import "./styles.scss";

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import { OrganizationTag } from "../../../organizations/tag";
+import { OrganizationTag } from "../organizations/tag";
 import { Add } from "./Add";
 import { Remove } from "./Remove";
 import { RemoveTeam } from "./RemoveTeam";

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useDetails } from "/imports/api/organizations/publications";
 
-import { name } from "../../../../lib/organization-name-helpers";
+import { name } from "../../lib/organization-name-helpers";
 
 export interface Props {
   organizationId: string;
