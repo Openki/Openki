@@ -124,7 +124,8 @@ export const RoleEntityPattern = {
 
     subscription: Match.Maybe({
       /**
-       * This role is given on rsvp to a event.
+       * This role is given to a user on rsvp to a event.
+       * @default false
        */
       onRsvp: Match.Maybe(Boolean),
     }),

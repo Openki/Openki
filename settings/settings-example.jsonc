@@ -435,6 +435,14 @@
            * Default: false
            */
           "hasChat": false,
+
+          "subscription": {
+            /**
+             * This role is given to a user on rsvp to a event.
+             * Default: false
+             */
+            "onRsvp": true,
+          },
         },
         /*
          * Permissions granted to the members of this role.
@@ -446,14 +454,12 @@
            * Default: false
            */
           "moderateDiscussion": false,
-
           /*
            * Members of this role can send a message to all members of a group
            * or to all participants in an event.
            * Default: false
            */
           "notifyAllMembers": false,
-
           /*
            * Members of this role can assign other users to those roles.
            * For all custom roles use "CustomRole".
