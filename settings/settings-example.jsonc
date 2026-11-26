@@ -472,6 +472,12 @@
          */
         "permissions": {
           /*
+           * Members of this role can edit the group (name, description,
+           * and other fields).
+           * Default: false
+           */
+          "editGroup": false,
+          /*
            * Members of this role can delete posts of other users in the
            * group discussion.
            * Default: false
@@ -542,6 +548,7 @@
           },
         },
         "permissions": {
+          "editGroup": true,
           "moderateDiscussion": true,
           "notifyAllMembers": true,
           "accessAllChats": true,

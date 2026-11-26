@@ -285,6 +285,7 @@ export const regions: {
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
         permissions: {
+          editGroup: true,
           moderateDiscussion: true,
           notifyAllMembers: true,
           accessAllChats: true,

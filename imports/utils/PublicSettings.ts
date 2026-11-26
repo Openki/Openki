@@ -158,6 +158,12 @@ export const RoleEntityPattern = {
 
   permissions: {
     /**
+     * Member of this role can edit the group.
+     * @default false
+     */
+    editGroup: Match.Maybe(Boolean),
+
+    /**
      * Member of this role can delete other users posts.
      * @default false
      */
@@ -723,6 +729,7 @@ const defaults = {
         subscription: { onPropose: true },
       },
       permissions: {
+        editGroup: true,
         accessAllChats: true,
       },
     },
