@@ -77,7 +77,18 @@ export function Full({ group }: { group: GroupModel }) {
         {!group.members.some((m) => m.user === user?._id) && (
           <div className="fw-bold">
             {t("group.details.contributeAsRoles", "You can contribute as: {ROLES}", {
-              ROLES: groupRolesWithoutParticipant.map((r) => roleShort(r)).join(", "),
+              ROLES: reactJoin(
+                groupRolesWithoutParticipant.map((r) => (
+                  <span
+                    className="rounded-pill border border-1 px-2"
+                    key={r.id}
+                    style={{ borderColor: "lab(90.952 0 -0.0000119209)" }}
+                  >
+                    {roleShort(r)}
+                  </span>
+                )),
+                <> </>,
+              ),
             })}
           </div>
         )}
