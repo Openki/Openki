@@ -2,14 +2,15 @@ import { defineConfig } from "@meteorjs/rspack";
 import { DefinePlugin, type SwcLoaderJscConfig } from "@rspack/core";
 import { createRequire } from "node:module";
 
+import { parseBuildEnvVariables } from "./rspack/build-env.mts";
 import { I18nextExtractorPlugin } from "./rspack/i18next-extractor-plugin.mts";
 import i18nextConfig from "./i18next.config.mjs";
 import pkg from "./package.json" with { type: "json" };
 
 const require = createRequire(import.meta.filename);
-const isLocalhostSSLEnabled = process.env.OPENKI_LOCALHOST_SSL === "1";
 
 export default defineConfig((Meteor) => {
+  const parsedEnv = parseBuildEnvVariables(Meteor);
   const swcConfig = Meteor.extendSwcConfig({
     jsc: {
       transform: { react: { runtime: "automatic" } },
@@ -44,7 +45,9 @@ export default defineConfig((Meteor) => {
         new I18nextExtractorPlugin({ config: i18nextConfig, initial: false, quiet: true }),
       // Static compile-time variables. Boolean values allow dead-code elimination in production.
       new DefinePlugin({
-        isLocalhostSSLEnabled,
+        isLocalhostSSLEnabled: parsedEnv.isLocalhostSSLEnabled,
+        // Freeze the Version information to prevent modifications during runtime.
+        VERSION: `Object.freeze(${parsedEnv.VERSION})`,
       }),
     ],
     ...swcConfig,

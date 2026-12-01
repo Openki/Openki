@@ -10,22 +10,22 @@ branch=${branch_ini:-other_trigger}
 commit=$(git rev-parse HEAD)
 commitShort=$(git rev-parse --short HEAD)
 timestamp=$(git log -1 --date=short --pretty=format:%cd)
-pipeline_id=${CI_PIPELINE_ID:-unknown_pipeline_id}
 
-cat > server/version.js << EOF
-VERSION = {
-	basic: '$ver',
-	complete: '$completeVer',
-	branch: '$branch',
-	commit: '$commit',
-	commitShort: '$commitShort',
-	commitDate: '$timestamp',
-};
+cat > server/version.json << EOF
+{
+	"basic": "$ver",
+	"complete": "$completeVer",
+	"branch": "$branch",
+	"commit": "$commit",
+	"commitShort": "$commitShort",
+	"commitDate": "$timestamp"
+}
 EOF
 
-echo "✔ server/version.js updated: $completeVer ($branch)"
+echo "✔ server/version.json updated: $completeVer ($branch)"
 
 
+pipeline_id=${CI_PIPELINE_ID:-unknown_pipeline_id}
 IMAGE_TAG="${ver}_${branch}_${commitShort}_${pipeline_id}"
 CLEANED_TAG=$(echo "$IMAGE_TAG" | sed 's/[^a-zA-Z0-9._-]/-/g')
 echo "IMAGE_TAG=$CLEANED_TAG" >> build.env
