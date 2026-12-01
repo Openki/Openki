@@ -1,5 +1,4 @@
 import { useDateTimeFormat } from "/imports/ui/hooks/useDateTimeFormat";
-import { numberOf } from "/imports/api/events/lib/numberOf";
 
 import { GroupModel } from "/imports/api/groups/groups";
 
@@ -21,13 +20,6 @@ export function GroupCompactEvent({ event }: { event: NonNullable<GroupModel["ne
       >
         {dateToRelativeString(event?.startLocal)}
       </div>
-      {!event.noRsvp && (
-        <div className="truncate">
-          <i className="fa-solid fa-user fa-fw" />
-          &nbsp;
-          {numberOf(event.participants)}
-        </div>
-      )}
     </div>
   );
 }
