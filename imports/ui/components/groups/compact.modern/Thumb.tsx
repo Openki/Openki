@@ -40,6 +40,7 @@ export function Thumb({ group }: Props) {
             color: DododoYellowColor,
             top: "-10px",
             left: "calc(100% + -30px)",
+            filter: `drop-shadow(0 0 8px ${DododoYellowColor})`,
           }}
         >
           <HugeiconsIcon icon={IdeaIcon} size={90} />

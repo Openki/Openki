@@ -262,10 +262,10 @@ export function GroupDetailsPage({ edit, group, select }: Props) {
 
                     {canShare(group) && (
                       <div className="p-3 sharing-wrapper text-end ms-auto" id="share">
-                        <h4>
+                        <h5>
                           {t("sharing.title", "Invite your friends")}{" "}
                           <Sharing url={Router.url("showGroup", group)} />
-                        </h4>
+                        </h5>
                       </div>
                     )}
                   </div>
