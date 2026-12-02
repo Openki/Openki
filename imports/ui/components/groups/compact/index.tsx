@@ -21,6 +21,7 @@ import "./styles.scss";
 
 export interface Props {
   group: GroupModel;
+  currentOrganization?: string | undefined;
   organizationTagEvents?:
     | ((organizationId: string) => {
         onMouseOver: () => Promise<void>;
@@ -37,7 +38,12 @@ export interface Props {
     | undefined;
 }
 
-export function GroupCompact({ group, organizationTagEvents, categoryTagEvents }: Props) {
+export function GroupCompact({
+  group,
+  currentOrganization,
+  organizationTagEvents,
+  categoryTagEvents,
+}: Props) {
   const elementRef = useRef<HTMLDivElement>(null);
   const user = useUser();
 
@@ -131,12 +137,15 @@ export function GroupCompact({ group, organizationTagEvents, categoryTagEvents }
 
   const organizations = group.organizations.filter(
     (organizationId) =>
+      // hide
       !(
-        // hide organization where are from the region set
-        region?.defaultTeamOrganizations?.includes(organizationId) &&
-        // when user ist not member of the organization or a admin
-        !user?.canPromoteWith(organizationId) &&
-        !group.editableBy(user)
+        // organization where are from the region set
+        (region?.defaultTeamOrganizations?.includes(organizationId) &&
+          // when user ist not member of the organization or a admin
+          !user?.canPromoteWith(organizationId) &&
+          !group.editableBy(user)) ||
+        // or the group is shown in a context of the organization
+        currentOrganization === organizationId
       ),
   );
 

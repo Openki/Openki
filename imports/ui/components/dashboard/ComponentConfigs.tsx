@@ -39,7 +39,7 @@ const group: ListOfEntities<GroupModel> = {
         </div>
       )}
       <div style={{ inlineSize: "300px", minInlineSize: "300px" }}>
-        <GroupCompact group={entity} />
+        <GroupCompact group={entity} currentOrganization={params.organization} />
       </div>
     </Fragment>
   ),
@@ -64,9 +64,9 @@ const groupWithoutPropose: ListOfEntities<GroupModel> = {
   route: "search",
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
-  element: ({ entity }) => (
+  element: ({ entity, params }) => (
     <div key={entity._id} style={{ inlineSize: "300px", minInlineSize: "300px" }}>
-      <GroupCompact group={entity} />
+      <GroupCompact group={entity} currentOrganization={params.organization} />
     </div>
   ),
 };

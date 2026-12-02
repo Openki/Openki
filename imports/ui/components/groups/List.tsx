@@ -56,6 +56,7 @@ export function GroupList({
           <div className="col">
             <GroupCompact
               group={group}
+              currentOrganization={organization}
               organizationTagEvents={organizationTagEvents}
               categoryTagEvents={categoryTagEvents}
             />
