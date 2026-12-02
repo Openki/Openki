@@ -44,7 +44,11 @@ export function Full({ group }: { group: GroupModel }) {
     group.editors.includes(organization),
   );
 
-  const locationPreview = group.nextEvent?.venue?.name || group.nextEvent?.venue?.address;
+  // use short name if available, fallback to full name, fallback to address
+  const locationPreview =
+    (group.nextEvent?.venue && "short" in group.nextEvent.venue && group.nextEvent.venue.short) ||
+    group.nextEvent?.venue?.name ||
+    group.nextEvent?.venue?.address;
 
   const groupRoles = group.roles
     /* Show custom roles and predefined roles that exists in the region's roles */

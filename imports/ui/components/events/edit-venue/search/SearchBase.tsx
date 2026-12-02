@@ -34,6 +34,7 @@ function toEventVenue(venue: VenueEntity | EventVenueRef) {
       loc: venue.loc,
       level: venue.level,
       address: venue.address,
+      short: venue.short,
       editor: venue.editor,
       restrictedUse: venue.restrictedUse,
     },

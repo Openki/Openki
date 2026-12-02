@@ -106,6 +106,7 @@ export const EventVenuePattern = {
   loc: Match.Optional(GeodataPattern),
   level: Match.Optional(Match.Integer),
   address: Match.Optional(String),
+  short: Match.Optional(String),
   editor: Match.Optional(String),
   restrictedUse: Match.Optional(Boolean),
 };

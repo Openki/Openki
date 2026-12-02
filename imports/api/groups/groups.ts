@@ -122,9 +122,9 @@ export interface GroupEntity {
   editors: string[];
   /** (calculated) count of events still in the future for this group */
   futureEvents: number;
-  /** (calculated) next upcoming event object, only includes the _id and start field */
+  /** (calculated) next upcoming event object, a streamlined version with fewer fields */
   nextEvent: GroupNextEventRef | null;
-  /** (calculated) most recent event object, only includes the _id and start field */
+  /** (calculated) most recent event object, a streamlined version with fewer fields */
   lastEvent: GroupLastEventRef | null;
   /** (calculated) based to members.length, to support sorting by number of interested user over url params */
   interested: number;

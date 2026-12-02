@@ -33,7 +33,7 @@ export interface EventParticipant {
  */
 export type EventVenueRef = Pick<
   VenueEntity,
-  "_id" | "name" | "address" | "loc" | "level" | "editor" | "restrictedUse"
+  "_id" | "name" | "address" | "short" | "loc" | "level" | "editor" | "restrictedUse"
 >;
 
 /**
@@ -72,7 +72,7 @@ export interface EventEntity {
   endLocal: string;
   /**
    * Optional reference to a document in the Venues collection. If the `_id` field is set, the fields
-   * name, address, loc, level, editor and restrictedUse are filled from the venue document.
+   * name, address, short, loc, level, editor and restrictedUse are filled from the venue document.
    */
   venue?: EventVenue | EventVenueRef;
   /** (Where inside the building the event will take place) */
