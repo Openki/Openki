@@ -26,9 +26,12 @@ export interface GroupChatMessageEntity {
   updatedAt: Date;
 }
 
-class GroupChatMessagesCollection extends Mongo.Collection<GroupChatMessageEntity> {
-  constructor() {
-    super("GroupChatMessages");
+export class GroupChatMessagesCollection extends Mongo.Collection<GroupChatMessageEntity> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "GroupChatMessages") {
+    super(name);
 
     if (Meteor.isServer && runBackgroundTasks) {
       this.createIndex({ groupId: 1 });

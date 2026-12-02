@@ -295,8 +295,11 @@ export const FindParams = {
 const searchTermDelimiter = /\s+/;
 
 export class EventsCollection extends Mongo.Collection<EventEntity, EventModel> {
-  constructor() {
-    super("Events", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Events") {
+    super(name, {
       transform(event) {
         return assignIn(new OEvent(), event);
       },

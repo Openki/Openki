@@ -1,12 +1,13 @@
-import { EventEntity, Events } from "/imports/api/events/events";
+import { EventEntity, EventsCollection } from "/imports/api/events/events";
 import {
   GroupDiscussionEntity,
-  GroupDiscussions,
+  GroupDiscussionsCollection,
 } from "/imports/api/group-discussions/group-discussions";
 
 export async function update() {
   let updated = 0;
 
+  const Events = new EventsCollection("Events");
   for (const originalEvent of await Events.find().fetchAsync()) {
     const event = { ...originalEvent } as EventEntity & {
       courseId?: EventEntity["groupId"];
@@ -35,6 +36,7 @@ export async function update() {
     updated += await Events.updateAsync(event._id, event);
   }
 
+  const GroupDiscussions = new GroupDiscussionsCollection("GroupDiscussions");
   for (const originalGroupDiscussion of await GroupDiscussions.find().fetchAsync()) {
     const groupDiscussion = { ...originalGroupDiscussion } as GroupDiscussionEntity & {
       courseId?: GroupDiscussionEntity["groupId"];

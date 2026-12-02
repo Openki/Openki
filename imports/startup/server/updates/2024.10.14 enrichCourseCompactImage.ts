@@ -1,9 +1,10 @@
-import { Groups } from "/imports/api/groups/groups";
+import { GroupsCollection } from "/imports/api/groups/groups";
 import { Events } from "/imports/api/events/events";
 
 export async function update() {
   let updated = 0;
 
+  const Groups = new GroupsCollection("Courses");
   for (const group of await Groups.find({ image: { $exists: true } }).fetchAsync()) {
     updated += await Groups.updateAsync(
       { _id: group._id },

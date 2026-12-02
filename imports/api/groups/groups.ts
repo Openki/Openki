@@ -257,9 +257,12 @@ export const FindParams = {
 
 const searchTermDelimiter = /\s+/;
 
-class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
-  constructor() {
-    super("Groups", {
+export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Groups") {
+    super(name, {
       transform(group) {
         return assignIn(new Group(), group);
       },
