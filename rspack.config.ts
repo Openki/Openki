@@ -31,7 +31,7 @@ export default defineConfig((Meteor) => {
       };
 
   return {
-    // Enable verbose Rspack logging.
+    // Enable verbose Rspack logging
     // Uncomment if you need to debug something related to Rspack.
     // To debug Meteor SWC compilation, set `meteor.modern.verbose` in `package.json` to `true`.
     // stats: "detailed",
