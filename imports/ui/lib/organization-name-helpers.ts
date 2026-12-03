@@ -7,4 +7,3 @@ export function name(organization: OrganizationModel | undefined) {
   }
   return organization.name;
 }
-
