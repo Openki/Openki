@@ -18,6 +18,7 @@ import { GroupCompact } from "../groups/compact";
 import { EventCompact } from "../events/compact";
 import { EventCompact as EventCompactModern } from "../events/compact.modern";
 import { GroupCompact as GroupCompactModern } from "../groups/compact.modern";
+import { GroupCompactNoPanel } from "../groups/compact.modern.nopanel";
 import { EventsMap } from "../events/map";
 import { CompactPropose } from "../groups/CompactPropose";
 import { CompactPropose as CompactModernPropose } from "../groups/compact.modern.propose";
@@ -56,6 +57,21 @@ const groupModern: ListOfEntities<GroupModel> = {
         <CompactModernPropose organization={params.organization} />
       )}
       <GroupCompactModern group={entity} />
+    </Fragment>
+  ),
+};
+
+const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
+  route: "search",
+  filter: GroupCollection.Filtering,
+  find: Groups.useFindFilter,
+  element: ({ entity, index, params }) => (
+    <Fragment key={entity._id}>
+      {/* The seventh box should always be the propose one, after then every 21 */}
+      {PublicSettings.feature.proposeGroupBox && (index - 6) % 21 === 0 && (
+        <CompactModernPropose organization={params.organization} />
+      )}
+      <GroupCompactNoPanel group={entity} />
     </Fragment>
   ),
 };
@@ -169,6 +185,7 @@ const proposeQrCode: StaticComponent = {
 export const mapping = {
   group,
   groupModern,
+  groupModernWithoutPanel,
   groupWithoutPropose,
   event,
   eventModern,
