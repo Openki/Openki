@@ -6,7 +6,7 @@ export async function update() {
 
   let updated = 0;
 
-  const Groups = new GroupsCollection("Courses");
+  const Groups = new GroupsCollection("Groups");
   for (const originalGroup of await Groups.find({
     image: { $exists: true },
   }).fetchAsync()) {

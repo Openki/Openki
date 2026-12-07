@@ -33,7 +33,7 @@ export async function update() {
     updated += await Events.updateAsync(event._id, event);
   }
 
-  const Groups = new GroupsCollection("Courses");
+  const Groups = new GroupsCollection("Groups");
   for (const originalGroup of await Groups.find().fetchAsync()) {
     const group = { ...originalGroup } as GroupEntity & {
       groupOrganizers?: GroupEntity["teamOrganizations"];
