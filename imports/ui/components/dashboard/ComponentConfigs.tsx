@@ -17,13 +17,14 @@ import { Edit as EditModern } from "../groups/edit.modern";
 import { GroupCompact } from "../groups/compact";
 import { EventCompact } from "../events/compact";
 import { EventCompact as EventCompactModern } from "../events/compact.modern";
-import { GroupCompact as GroupCompactModern } from "../groups/compact.modern";
-import { GroupCompactNoPanel } from "../groups/compact.modern.nopanel";
+import { GroupCompact as GroupCompactModernPanel } from "../groups/compact.modern";
 import { EventsMap } from "../events/map";
 import { CompactPropose } from "../groups/CompactPropose";
-import { CompactPropose as CompactModernPropose } from "../groups/compact.modern.propose";
+import { CompactPropose as CompactModernProposePanel } from "../groups/compact.modern.propose";
 import { ListOfEntities, ComponentWithEntities, StaticComponent } from "./ComponentBaseTypes";
 import { Fragment } from "react";
+import { Thumb as GroupCompactModernPropose } from "/imports/ui/components/groups/compact.modern.propose/Thumb";
+import { Thumb as GroupCompactModern } from "/imports/ui/components/groups/compact.modern/Thumb";
 
 /* This file contains the entities that an admin can use to configure a dashboard. Look at the mapping at the end of the file. */
 
@@ -54,24 +55,9 @@ const groupModern: ListOfEntities<GroupModel> = {
     <Fragment key={entity._id}>
       {/* The seventh box should always be the propose one, after then every 21 */}
       {PublicSettings.feature.proposeGroupBox && (index - 6) % 21 === 0 && (
-        <CompactModernPropose organization={params.organization} />
+        <CompactModernProposePanel organization={params.organization} />
       )}
-      <GroupCompactModern group={entity} />
-    </Fragment>
-  ),
-};
-
-const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
-  route: "search",
-  filter: GroupCollection.Filtering,
-  find: Groups.useFindFilter,
-  element: ({ entity, index, params }) => (
-    <Fragment key={entity._id}>
-      {/* The seventh box should always be the propose one, after then every 21 */}
-      {PublicSettings.feature.proposeGroupBox && (index - 6) % 21 === 0 && (
-        <CompactModernPropose organization={params.organization} />
-      )}
-      <GroupCompactNoPanel group={entity} />
+      <GroupCompactModernPanel group={entity} />
     </Fragment>
   ),
 };
@@ -84,6 +70,34 @@ const groupWithoutPropose: ListOfEntities<GroupModel> = {
     <div key={entity._id} style={{ inlineSize: "300px", minInlineSize: "300px" }}>
       <GroupCompact group={entity} currentOrganization={params.organization} />
     </div>
+  ),
+};
+
+const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
+  route: "search",
+  filter: GroupCollection.Filtering,
+  find: Groups.useFindFilter,
+  element: ({ entity, index, params }) => (
+    <Fragment key={entity._id}>
+      {/* The seventh box should always be the propose one, after then every 21 */}
+      {PublicSettings.feature.proposeGroupBox && (index - 6) % 21 === 0 && (
+        <GroupCompactModernPropose organization={params.organization} />
+      )}
+      <a className="d-block" href={Router.path("showGroup", group)}>
+        <GroupCompactModern group={entity} size="sm" withArrow={false} withBorder />
+      </a>
+    </Fragment>
+  ),
+};
+
+const groupModernWithoutPanelAndPropose: ListOfEntities<GroupModel> = {
+  route: "search",
+  filter: GroupCollection.Filtering,
+  find: Groups.useFindFilter,
+  element: ({ entity }) => (
+    <a className="d-block" href={Router.path("showGroup", group)}>
+      <GroupCompactModern group={entity} size="sm" withArrow={false} withBorder />
+    </a>
   ),
 };
 
@@ -185,8 +199,9 @@ const proposeQrCode: StaticComponent = {
 export const mapping = {
   group,
   groupModern,
-  groupModernWithoutPanel,
   groupWithoutPropose,
+  groupModernWithoutPanel,
+  groupModernWithoutPanelAndPropose,
   event,
   eventModern,
   eventModernWithoutCategories,

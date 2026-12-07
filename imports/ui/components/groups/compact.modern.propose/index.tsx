@@ -12,7 +12,7 @@ export function CompactPropose({ organization, draggable }: Props) {
     <Panel
       id="propose"
       className="rounded-2 h-100"
-      thumb={<Thumb />}
+      thumb={<Thumb organization={organization} />}
       full={<Full organization={organization} />}
       draggable={draggable}
     />
