@@ -184,14 +184,7 @@
       "properties": {
         "entity": {
           "description": "The entity to show",
-          "enum": [
-            "group",
-            "groupWithoutPropose",
-            "event",
-            "organization",
-            "eventsMap",
-            "propose"
-          ]
+          "enum": ["group", "groupWithoutPropose", "event", "organization", "eventsMap", "propose"]
         },
         "title": {
           "description": "Title to display over the row. A translation key from i18next defined in code, a string or a localized value object",
