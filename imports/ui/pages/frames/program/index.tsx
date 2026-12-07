@@ -21,6 +21,7 @@ import {
   CalendarNavProgram,
   Props as CalendarNavData,
 } from "/imports/ui/components/calendar-nav/program";
+import { CssFromQuery } from "/imports/ui/lib/css-from-query";
 
 function getDays(start: moment.Moment, end: moment.Moment) {
   const days = [];
@@ -54,6 +55,12 @@ export function ProgramPage(props: Record<string, string>) {
   const date = moment(reactiveNow.get());
   const start = filter.get("start") || moment(date).startOf("week");
   const end = filter.get("end") || moment(start).add(1, "week");
+
+  const style = new CssFromQuery(props, [
+    ["itembg", "background-color", ".card-body"],
+    ["itemcolor", "color", ".card-body"],
+    ["itemfontweight", "font-weight", ".card-body"],
+  ]).getCssRules();
 
   function calcSelectedDays() {
     const days = getDays(start, end);
@@ -115,6 +122,7 @@ export function ProgramPage(props: Record<string, string>) {
   return (
     <>
       <MetaTags title={t("calendar.windowtitle", "Calendar")} />
+      <style>{style}</style>
 
       <AccountTasks />
       {Boolean(filter.get("control")) && <CalendarNavProgram {...calendarNavAttr()} />}
