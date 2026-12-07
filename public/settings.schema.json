@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://openki.net/settings.schema.json",
+  "$id": "https://dev.openki.net/settings.schema.json",
   "title": "Openki settings",
   "description": "Schema for the Openki settings file (Meteor.settings). All properties are optional; unspecified values fall back to the defaults documented in `settings/settings-example.jsonc`. Additional unknown properties are allowed and ignored.",
   "type": "object",
