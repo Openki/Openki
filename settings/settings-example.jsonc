@@ -6,6 +6,12 @@
 
 {
   /*
+   * JSON Schema for this file, gives autocompletion and validation in editors.
+   * It is served from the public/ folder and ignored by Meteor.
+   */
+  "$schema": "https://openki.net/settings.schema.json",
+
+  /*
    * User administrator accounts
    * Default: []
    */
