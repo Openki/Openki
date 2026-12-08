@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import { ScssVars } from "/imports/ui/lib/scss-vars";
 import { useViewportSize } from "/imports/ui/hooks/useViewportSize";
+import { cx } from "/imports/utils/cx";
 
 interface Size {
   mobile: number;
@@ -18,9 +19,10 @@ const sizes: Record<"md" | "sm", Size> = {
 export interface Props {
   organization: string | undefined;
   size?: keyof typeof sizes | undefined;
+  withBorder?: boolean | undefined;
 }
 
-export function Thumb({ organization, size = "md" }: Props) {
+export function Thumb({ organization, size = "md", withBorder = false }: Props) {
   const { t } = useTranslation();
   const viewport = useViewportSize();
   const isMobileScreen = viewport.width <= ScssVars.screenSM;
@@ -29,7 +31,10 @@ export function Thumb({ organization, size = "md" }: Props) {
   const [title, setTitle] = useState("");
 
   return (
-    <div className="card min-h-full" style={{ width, minWidth: width }}>
+    <div
+      className={cx("card min-h-full", !withBorder && "border-none")}
+      style={{ width, minWidth: width }}
+    >
       <div className="card-body d-flex align-items-center">
         <form
           onSubmit={(event) => {
