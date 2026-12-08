@@ -219,7 +219,7 @@
           "preset": true,
           "editable": false,
           "hasChat": true,
-          "subscription": { "onPropose": true },
+          "subscription": { "manual": "unless-occupied", "onPropose": true },
           "notifications": { "onJoin": true, "onRsvp": true, "onComment": true }
         },
         "permissions": {

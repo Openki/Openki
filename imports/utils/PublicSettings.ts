@@ -124,6 +124,19 @@ export const RoleEntityPattern = {
 
     subscription: Match.Maybe({
       /**
+       * This setting specifies when the role is displayed in the group so that the user can subscribe to it.
+       * @default "always"
+       */
+      manual: Match.Maybe(
+        StringEnum(
+          /* Manual subscription is always possible. */
+          "always",
+          /* Manual subscription is only possible if no one else has already subscribed. */
+          "unless-occupied",
+        ),
+      ),
+
+      /**
        * This role is given to a user when they propose a new group.
        * @default false
        */
@@ -201,6 +214,13 @@ export const RoleEntityDefault = {
   behavior: {
     preset: false,
     editable: true,
+    subscription: {
+      manual: "always" as NonNullable<
+        NonNullable<RoleEntity["behavior"]["subscription"]>["manual"]
+      >,
+      onPropose: false,
+      onRsvp: false,
+    },
   },
   permissions: {},
 };

@@ -281,7 +281,7 @@ export const regions: {
           preset: true,
           editable: false,
           hasChat: true,
-          subscription: { onPropose: true },
+          subscription: { onPropose: true, manual: "unless-occupied" },
           notifications: { onJoin: true, onRsvp: true, onComment: true },
         },
         permissions: {

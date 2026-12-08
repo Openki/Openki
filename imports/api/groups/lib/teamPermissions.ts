@@ -1,51 +1,109 @@
-import { GroupModel } from "/imports/api/groups/groups";
+import { GroupModel, GroupRole } from "/imports/api/groups/groups";
 import { hasRole } from "/imports/api/groups/lib/hasRole";
 import { isCustom, isPredefined } from "/imports/api/groups/lib/isRole";
-import { Role, SystemRoles } from "/imports/api/groups/lib/Role";
+import { Role, RoleType } from "/imports/api/groups/lib/Role";
 import { UserModel } from "/imports/api/users/users";
-import { RoleEntity } from "/imports/utils/PublicSettings";
+import { RoleEntity, RoleEntityDefault } from "/imports/utils/PublicSettings";
 
-export function isTeamRoleVisible(group: GroupModel, currentUser: UserModel | null) {
-  // If there are no team-members, anybody can join
-  if (!hasRole(group.members, SystemRoles.Team)) {
-    return true;
+/**
+ * Resolve the `behavior.subscription.manual` setting of a group role.
+ *
+ * Custom roles have no role entity and always default to "always".
+ */
+function manualSubscription(regionRoles: RoleEntity[], role: GroupRole) {
+  switch (role.type) {
+    case RoleType.Predefined:
+      return (
+        regionRoles.find((r) => r.id === role.id)?.behavior?.subscription?.manual ??
+        RoleEntityDefault.behavior.subscription.manual
+      );
+
+    case RoleType.Custom:
+      return "always";
+
+    default:
+      throw new Error("Unexpected value for role.type");
   }
-
-  if (!currentUser) {
-    return false;
-  }
-
-  // Visible when already subscribed
-  if (group.userHasRole(currentUser._id, SystemRoles.Team)) {
-    return true;
-  }
-
-  // Admins can subscribe to all roles
-  if (currentUser.hasPrivilege("admin")) {
-    return true;
-  }
-
-  return false;
 }
 
-export function canSubscribeToTeam(group: GroupModel, user: UserModel) {
+/**
+ * Check whether a role is displayed in the group so that the user can subscribe to it.
+ * Subscribed users always see the role, e.g. to be able to unsubscribe again.
+ */
+export function isManualSubscriptionVisible(
+  regionRoles: RoleEntity[],
+  group: GroupModel,
+  currentUser: UserModel | null | undefined,
+  role: GroupRole,
+) {
+  const manual = manualSubscription(regionRoles, role);
+
+  switch (manual) {
+    case "always":
+      return true;
+    case "unless-occupied":
+      // If the role is not occupied, anybody can subscribe
+      if (!hasRole(group.members, role)) {
+        return true;
+      }
+
+      if (!currentUser) {
+        return false;
+      }
+      // Visible when already subscribed
+      if (group.userHasRole(currentUser._id, role)) {
+        return true;
+      }
+
+      // Admins can subscribe to all roles
+      if (currentUser.hasPrivilege("admin")) {
+        return true;
+      }
+
+      return false;
+
+    default:
+      throw new Error(`Unexpected value for manual: ${manual}`);
+  }
+}
+
+/**
+ * Check whether a user is allowed to manually subscribe to a role,
+ * based on the resolved `manual` subscription setting.
+ */
+export function canManuallySubscribeToRole(
+  regionRoles: RoleEntity[],
+  group: GroupModel,
+  user: UserModel,
+  role: GroupRole,
+) {
   // Do not allow subscribing when already subscribed
-  if (group.userHasRole(user._id, SystemRoles.Team)) {
+  if (group.userHasRole(user._id, role)) {
     return false;
   }
 
-  // Admins can subscribe to all roles
-  if (user.hasPrivilege("admin")) {
-    return true;
-  }
+  const manual = manualSubscription(regionRoles, role);
 
-  // If there are no team-members, anybody can join
-  if (!hasRole(group.members, SystemRoles.Team)) {
-    return true;
-  }
+  switch (manual) {
+    case "always":
+      return true;
+    case "unless-occupied":
+      // Admins can subscribe to all roles
+      if (user.hasPrivilege("admin")) {
+        return true;
+      }
 
-  return false;
+      // If the role is not occupied, anybody can join
+      if (!hasRole(group.members, role)) {
+        return true;
+      }
+      return false;
+
+    default:
+      throw new Error(`Unexpected value for manual: ${manual}`);
+  }
 }
+
 type PermissionArgs =
   | [permission: "assignRoles", role: Role]
   | [permission: Exclude<keyof RoleEntity["permissions"], "assignRoles">];

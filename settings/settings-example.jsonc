@@ -426,7 +426,7 @@
           "preset": true,
           /*
            * The role can be edited (added/removed to the group) after a group has been created
-           * by the editors of a group. 
+           * by the editors of a group.
            * Default: true
            */
           "editable": false,
@@ -437,6 +437,15 @@
           "hasChat": false,
 
           "subscription": {
+            /**
+             * This setting specifies when the role is displayed in the group so that
+             * the user can subscribe to it.
+             * "always": Manual subscription is always possible.
+             * "unless-occupied": Manual subscription is only possible if no one else
+             *                    has already subscribed.
+             * Default: "always"
+             */
+            "manual": "always",
             /**
              * This role is given to a user when they propose a new group.
              * Default: false
@@ -540,6 +549,7 @@
           "editable": false,
           "hasChat": true,
           "subscription": {
+            "manual": "unless-occupied",
             "onPropose": true,
           },
           "notifications": {

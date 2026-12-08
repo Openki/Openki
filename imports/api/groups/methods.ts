@@ -32,8 +32,8 @@ import { OrganizationPromoters } from "/imports/utils/update-methods";
 import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
-import { isPredefined, isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
-import { canAddToRole, canRemoveFromRole, canSubscribeToTeam } from "./lib/teamPermissions";
+import { isPredefined, isSameRole } from "/imports/api/groups/lib/isRole";
+import { canAddToRole, canManuallySubscribeToRole, canRemoveFromRole } from "./lib/teamPermissions";
 import { predefinedRole, Role, RoleType } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";
@@ -522,6 +522,60 @@ export const editing = ServerMethod(
   },
 );
 
+/**
+ * For internal use only:
+ * Add a role to a member of the group, without any checks.
+ * Only use for manual subscriptions after `canManuallySubscribeToRole`
+ * or for automatic subscriptions (eg. `onRsvp`).
+ */
+async function addRoleToMember(
+  group: GroupModel,
+  userId: string,
+  role: GroupRole,
+  comment?: string | undefined,
+  notifyTeam?: boolean | undefined,
+) {
+  // Add the user as member if she's not listed yet
+  await Groups.updateAsync(
+    { _id: group._id, "members.user": { $ne: userId } },
+    { $addToSet: { members: { user: userId, roles: [] } } },
+  );
+
+  // Now that we're sure she's listed, add the role too
+  await Groups.updateAsync(
+    { _id: group._id, "members.user": userId },
+    { $addToSet: { "members.$.roles": { id: role.id, type: role.type } } },
+  );
+
+  if (comment) {
+    await Groups.updateAsync(
+      { _id: group._id, "members.user": userId },
+      { $set: { "members.$.comment": comment } },
+    );
+  }
+
+  // Update member related calculated fields
+  await interestedDenormalizer.afterSubscribeToRole(group._id);
+  await editorsDenormalizer.updateEditors(group._id);
+
+  await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
+  switch (role.type) {
+    case RoleType.Predefined:
+      await historyDenormalizer.afterSubscribeToRole(group._id, userId, role.id);
+      break;
+    case RoleType.Custom:
+      await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, role.label);
+      break;
+    default:
+      throw new Error("Unexpected value for role.type");
+  }
+
+  if (notifyTeam) {
+    // Send notification to team
+    await Notification.Join.record(group._id, userId, role, comment);
+  }
+}
+
 export const subscribeToRole = ServerMethod(
   "group.subscribeToRole",
   async (
@@ -548,64 +602,25 @@ export const subscribeToRole = ServerMethod(
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
     }
 
-    if (!isTeam(groupRole)) {
-      // Do not allow subscribing when already subscribed
-      if (group.userHasRole(user._id, role)) {
-        switch (groupRole.type) {
-          case RoleType.Predefined:
-            throw new ValidationError([], `Already subscribed as ${groupRole.id} (predefined).`);
-          case RoleType.Custom:
-            throw new ValidationError([], `Already subscribed as ${groupRole.label} (custom).`);
-          default:
-            throw new Error("Unexpected value for groupRole.type");
-        }
-      }
-    } else {
-      // The team role has special restrictions
-      if (!canSubscribeToTeam(group, user)) {
-        throw new ValidationError([], `Cannot subscribe to team role.`);
+    const regionRoles = await loadRoles(group.region);
+
+    // Do not allow subscribing when already subscribed
+    if (group.userHasRole(user._id, role)) {
+      switch (groupRole.type) {
+        case RoleType.Predefined:
+          throw new ValidationError([], `Already subscribed as ${groupRole.id} (predefined).`);
+        case RoleType.Custom:
+          throw new ValidationError([], `Already subscribed as ${groupRole.label} (custom).`);
+        default:
+          throw new Error("Unexpected value for groupRole.type");
       }
     }
 
-    // Add the user as member if she's not listed yet
-    await Groups.updateAsync(
-      { _id: group._id, "members.user": { $ne: user._id } },
-      { $addToSet: { members: { user: user._id, roles: [] } } },
-    );
-
-    // Now that we're sure she's listed, add the role too
-    await Groups.updateAsync(
-      { _id: group._id, "members.user": user._id },
-      { $addToSet: { "members.$.roles": { id: groupRole.id, type: groupRole.type } } },
-    );
-
-    if (comment) {
-      await Groups.updateAsync(
-        { _id: group._id, "members.user": user._id },
-        { $set: { "members.$.comment": comment } },
-      );
+    if (!canManuallySubscribeToRole(regionRoles, group, user, groupRole)) {
+      throw new ValidationError([], `Cannot subscribe to ${groupRole.type} role ${groupRole.id}.`);
     }
 
-    // Update member related calculated fields
-    await interestedDenormalizer.afterSubscribeToRole(group._id);
-    await editorsDenormalizer.updateEditors(group._id);
-
-    await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
-    switch (groupRole.type) {
-      case RoleType.Predefined:
-        await historyDenormalizer.afterSubscribeToRole(group._id, user._id, groupRole.id);
-        break;
-      case RoleType.Custom:
-        await historyDenormalizer.afterSubscribeToCustomRole(group._id, user._id, groupRole.label);
-        break;
-      default:
-        throw new Error("Unexpected value for groupRole.type");
-    }
-
-    if (notifyTeam) {
-      // Send notification to team
-      await Notification.Join.record(group._id, user._id, role, comment);
-    }
+    await addRoleToMember(group, user._id, groupRole, comment, notifyTeam);
   },
 );
 
@@ -627,7 +642,8 @@ export async function subscribeOnRsvp(group: GroupModel, userId: string) {
 
   for (const role of onRsvpRoles) {
     if (!group.userHasRole(userId, role)) {
-      await subscribeToRole(group._id, role);
+      // Automatic subscription on rsvp is not restricted by the `manual` setting
+      await addRoleToMember(group, userId, role);
     }
   }
 }
