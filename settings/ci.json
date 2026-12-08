@@ -1,5 +1,4 @@
 {
-  "$schema": "../public/settings.schema.json",
   "admins": ["greg", "Support", "FeeLing"],
   "testdata": true,
   "prng": "static",
