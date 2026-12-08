@@ -398,6 +398,8 @@ export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> 
         $or: [
           { name: { $regex: escapeRegExp(searchTerm), $options: "i" } },
           { description: { $regex: escapeRegExp(searchTerm), $options: "i" } },
+          /* find custom roles over the group search */
+          { "roles.label": { $regex: escapeRegExp(searchTerm), $options: "i" } },
         ],
       }));
 
