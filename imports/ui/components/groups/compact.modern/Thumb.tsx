@@ -27,9 +27,16 @@ export interface Props {
   withArrow?: boolean | undefined;
   withBorder?: boolean | undefined;
   size?: keyof typeof sizes | undefined;
+  iconPosition?: "corner" | "middle" | undefined;
 }
 
-export function Thumb({ group, withArrow = true, withBorder = false, size = "md" }: Props) {
+export function Thumb({
+  group,
+  withArrow = true,
+  withBorder = false,
+  size = "md",
+  iconPosition = "corner",
+}: Props) {
   const viewport = useViewportSize();
   const isMobileScreen = viewport.width <= ScssVars.screenSM;
   const { mobile, desktop, headerHeight } = sizes[size];
@@ -55,12 +62,15 @@ export function Thumb({ group, withArrow = true, withBorder = false, size = "md"
 
       {group.hasState("proposal") && (
         <span
-          className="position-absolute top-0 start-100 translate-middle"
+          className={cx(
+            "position-absolute z-1",
+            iconPosition === "middle"
+              ? "start-50 bottom-50 translate-middle-x"
+              : "top-0 start-100 translate-middle",
+          )}
           style={{
             opacity: 0.8,
             color: DododoYellowColor,
-            top: "-10px",
-            left: "calc(100% + -30px)",
             filter: `drop-shadow(0 0 8px ${DododoYellowColor})`,
           }}
         >

@@ -81,10 +81,16 @@ const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
     <Fragment key={entity._id}>
       {/* The seventh box should always be the propose one, after then every 21 */}
       {PublicSettings.feature.proposeGroupBox && (index - 6) % 21 === 0 && (
-        <GroupCompactModernPropose organization={params.organization} />
+        <GroupCompactModernPropose size="sm" organization={params.organization} />
       )}
-      <a className="d-block" href={Router.path("showGroup", group)}>
-        <GroupCompactModern group={entity} size="sm" withArrow={false} withBorder />
+      <a className="d-block" href={Router.path("showGroup", entity)}>
+        <GroupCompactModern
+          group={entity}
+          size="sm"
+          withArrow={false}
+          withBorder
+          iconPosition="middle"
+        />
       </a>
     </Fragment>
   ),
@@ -95,8 +101,14 @@ const groupModernWithoutPanelAndPropose: ListOfEntities<GroupModel> = {
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
   element: ({ entity }) => (
-    <a className="d-block" href={Router.path("showGroup", group)}>
-      <GroupCompactModern group={entity} size="sm" withArrow={false} withBorder />
+    <a className="d-block" href={Router.path("showGroup", entity)}>
+      <GroupCompactModern
+        group={entity}
+        size="sm"
+        withArrow={false}
+        withBorder
+        iconPosition="middle"
+      />
     </a>
   ),
 };
