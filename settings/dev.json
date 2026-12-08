@@ -141,7 +141,7 @@
     ],
     "organizationDashboardDefault": [
       {
-        "entity": "group",
+        "entity": "groupModern",
         "title": "dashboard.recentActivities.title",
         "query": ""
       },
@@ -151,17 +151,17 @@
         "query": "after=now&sort=start&canceled=0"
       },
       {
-        "entity": "group",
+        "entity": "groupModern",
         "title": "dashboard.newProposals.title",
         "query": "state=proposal&sort=-time_created"
       },
       {
-        "entity": "groupWithoutPropose",
+        "entity": "groupModernWithoutPropose",
         "title": "dashboard.lookingForMentors.title",
         "query": "needsRole=mentor&state=proposal,resting"
       },
       {
-        "entity": "groupWithoutPropose",
+        "entity": "groupModernWithoutPropose",
         "title": "dashboard.lookingForVenues.title",
         "query": "needsRole=host&state=proposal,resting"
       },

@@ -47,7 +47,18 @@ const group: ListOfEntities<GroupModel> = {
   ),
 };
 
-const groupModern: ListOfEntities<GroupModel> = {
+const groupWithoutPropose: ListOfEntities<GroupModel> = {
+  route: "search",
+  filter: GroupCollection.Filtering,
+  find: Groups.useFindFilter,
+  element: ({ entity, params }) => (
+    <div key={entity._id} style={{ inlineSize: "300px", minInlineSize: "300px" }}>
+      <GroupCompact group={entity} currentOrganization={params.organization} />
+    </div>
+  ),
+};
+
+const groupModernWithPanel: ListOfEntities<GroupModel> = {
   route: "search",
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
@@ -62,18 +73,14 @@ const groupModern: ListOfEntities<GroupModel> = {
   ),
 };
 
-const groupWithoutPropose: ListOfEntities<GroupModel> = {
+const groupModernWithoutProposeWithPanel: ListOfEntities<GroupModel> = {
   route: "search",
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
-  element: ({ entity, params }) => (
-    <div key={entity._id} style={{ inlineSize: "300px", minInlineSize: "300px" }}>
-      <GroupCompact group={entity} currentOrganization={params.organization} />
-    </div>
-  ),
+  element: ({ entity }) => <GroupCompactModernPanel group={entity} />,
 };
 
-const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
+const groupModern: ListOfEntities<GroupModel> = {
   route: "search",
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
@@ -96,7 +103,7 @@ const groupModernWithoutPanel: ListOfEntities<GroupModel> = {
   ),
 };
 
-const groupModernWithoutPanelAndPropose: ListOfEntities<GroupModel> = {
+const groupModernWithoutPropose: ListOfEntities<GroupModel> = {
   route: "search",
   filter: GroupCollection.Filtering,
   find: Groups.useFindFilter,
@@ -210,10 +217,11 @@ const proposeQrCode: StaticComponent = {
 
 export const mapping = {
   group,
-  groupModern,
   groupWithoutPropose,
-  groupModernWithoutPanel,
-  groupModernWithoutPanelAndPropose,
+  groupModern,
+  groupModernWithoutPropose,
+  groupModernWithPanel,
+  groupModernWithoutProposeWithPanel,
   event,
   eventModern,
   eventModernWithoutCategories,
