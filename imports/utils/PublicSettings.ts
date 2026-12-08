@@ -768,17 +768,6 @@ publicSettings.defaultRoles =
   // oxlint-disable-next-line no-map-spread
   (rawPublicSettings.defaultRoles ?? []).map((role: RoleEntity) => merge(RoleEntityDefault, role));
 
-if (
-  !publicSettings.defaultRoles?.some(
-    (role: PublicSettings["defaultRoles"][number]) => role.id === SystemRoles.Team.id,
-  )
-) {
-  throw new Error(
-    "The `team` role is missing in PublicSettings.defaultRoles, and is required by the system" +
-      JSON.stringify(publicSettings.defaultRoles),
-  );
-}
-
 /**
  * Get access to some settings from the `Meteor.settings.public` enriched with default values.
  */

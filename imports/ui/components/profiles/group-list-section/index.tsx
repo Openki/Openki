@@ -9,7 +9,7 @@ import { RoleEntity } from "/imports/utils/PublicSettings";
 import { isPredefined } from "/imports/api/groups/lib/isRole";
 import { ScssVars } from "/imports/ui/lib/scss-vars";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
-import { predefinedRole, SystemRoles } from "/imports/api/groups/lib/Role";
+import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 import { GroupList } from "/imports/ui/components/groups/List";
 import { LoadingPage } from "/imports/ui/pages/loading";
@@ -18,7 +18,9 @@ import { RoleIcon } from "/imports/ui/components/RoleIcon";
 import "./styles.scss";
 
 function showArchived(role: RoleEntity) {
-  return role.id === SystemRoles.Team.id;
+  // show only archived groups for roles with group edit permissions so this user has the option to
+  // unarchive the group
+  return role.permissions.editGroup;
 }
 
 export function GroupListSection({
