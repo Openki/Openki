@@ -4,12 +4,15 @@
 
 _Openki lets communities create, share, and discuss learning events in a fully customizable, multilingual environment._
 
-![Diagram of Openki’s community‑centric architecture (individuals, communities, event locations, calendars)](https://cloud.githubusercontent.com/assets/9354955/8768227/87a178c6-2e78-11e5-8ba8-a35c834ecda3.png){: width="590"}
+![Diagram of Openki’s community‑centric architecture (individuals, communities, event locations, calendars)](https://cloud.githubusercontent.com/assets/9354955/8768227/87a178c6-2e78-11e5-8ba8-a35c834ecda3.png){:width="590"}
 
 Openki is an interactive web platform that provides barrier‑free access to education for everyone, acting as a simple‑to‑use tool for local, self‑organized knowledge exchange. Beyond public permanent installations, Openki can power **unconferences, BarCamps, democratic schools, and participatory festivals**.  
-[ Read on...](https://about.openki.net "our blog")
+[Read on...](https://about.openki.net "our blog")
 
 <div align="right"> (★ Star us if you like the idea)</div>
+
+<!-- Only needed for deepwiki to index us -->
+<a href="https://deepwiki.com/openki/openki" rel="nofollow"></a>
 
 ## Try it!
 
