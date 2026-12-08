@@ -137,7 +137,8 @@ export const RoleEntityPattern = {
       ),
 
       /**
-       * This role is given to a user when they propose a new group.
+       * This role is given to a user when they propose a new group. 
+       * `behavior.preset` needs also be `true` to get this working. 
        * @default false
        */
       onPropose: Match.Maybe(Boolean),
@@ -197,7 +198,10 @@ export const RoleEntityPattern = {
     accessAllChats: Match.Maybe(Boolean),
 
     /**
-     * Members of this role can assign other users to those roles.
+     * Members of this role can assign other users to those roles. Use with caution: Depending on 
+     * the settings, users may be able to grant themselves additional permissions by assigning 
+     * themselves the role.
+     * 
      * For all custom roles use "CustomRole".
      */
     assignRoles: Match.Optional([String]),
