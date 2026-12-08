@@ -38,7 +38,9 @@ function RolesFilter({
 
   return (
     <div aria-labelledby="filter-group-roles" className="col-md-3 filter-component" role="group">
-      <h4 className="filter-component-header" id="find-filter-groups">{t("find.filter.groupRoles", "Roles")}</h4>
+      <h4 className="filter-component-header" id="find-filter-groups">
+        {t("find.filter.groupRoles", "Roles")}
+      </h4>
       <RolesButton
         regionRoles={filterableRoles}
         needsRole={needsRole}

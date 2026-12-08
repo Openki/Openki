@@ -3,6 +3,7 @@ import { Mongo } from "meteor/mongo";
 import { assignIn } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 import { Session } from "meteor/session";
+import merge from "deepmerge";
 
 import { UserModel } from "/imports/api/users/users";
 
@@ -159,22 +160,9 @@ export class RegionsCollection extends Mongo.Collection<RegionEntity, RegionMode
         const regionModel = assignIn(new Region(), regionEntity);
 
         if (regionModel.roles) {
-          regionModel.roles = regionModel.roles.map((role) => ({
-            // set default value for undefined props
-            ...role,
-            appearance: {
-              ...RoleEntityDefault.appearance,
-              ...role.appearance,
-            },
-            behavior: {
-              ...RoleEntityDefault.behavior,
-              ...role.behavior,
-            },
-            permissions: {
-              ...RoleEntityDefault.permissions,
-              ...role.permissions,
-            },
-          }));
+          // set default value for undefined props
+          // oxlint-disable-next-line no-map-spread
+          regionModel.roles = regionModel.roles.map((role) => merge(RoleEntityDefault, role));
         }
 
         return regionModel;

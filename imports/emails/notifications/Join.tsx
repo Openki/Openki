@@ -79,8 +79,8 @@ export function Join({
       >
         {!!otherRecipients.length &&
           t("email.base.receiveNote.otherRecipients", {
-          OTHERRECIPIENTS: otherRecipients.join(", "),
-        })}
+            OTHERRECIPIENTS: otherRecipients.join(", "),
+          })}
       </Footer>
     </>
   );

@@ -128,6 +128,7 @@ export const RoleEntityPattern = {
        * @default false
        */
       onPropose: Match.Maybe(Boolean),
+
       /**
        * This role is given to a user on rsvp to a event.
        * @default false
@@ -158,7 +159,7 @@ export const RoleEntityPattern = {
 
   permissions: {
     /**
-     * Members of this role can edit the group (name, description, and other fields), create events, 
+     * Members of this role can edit the group (name, description, and other fields), create events,
      * see detailed history (add/remove organizations) and send message to all participants from a event.
      * @default false
      */

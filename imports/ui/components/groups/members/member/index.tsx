@@ -16,6 +16,7 @@ import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { isCustom, isParticipant, isPredefined } from "/imports/api/groups/lib/isRole";
 import { canAddToRole, canRemoveFromRole } from "/imports/api/groups/lib/teamPermissions";
+import { RoleEntityDefault } from "/imports/utils/PublicSettings";
 
 import { ProfileLink } from "/imports/ui/components/profile-link";
 import { Contribution } from "../../../Contribution";
@@ -52,7 +53,10 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
   function isProposalRole(role: GroupRole) {
     switch (role.type) {
       case RoleType.Predefined:
-        return Boolean(regionRoles.find((r) => r.id === role.id)?.appearance.proposal);
+        return (
+          regionRoles.find((r) => r.id === role.id)?.appearance.proposal ??
+          RoleEntityDefault.appearance.proposal
+        );
 
       case RoleType.Custom:
         return true;

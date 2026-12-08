@@ -42,8 +42,7 @@ export function getRoleDisplay(i18n: typeof i18next, roles: RoleEntity[]) {
           //     integrating more and more standard roles into Openki.
           // (3) When no specific role is defined, fallback to a generic string.
 
-          const customTranslations = roles.find((r) => r.id === role.id)?.appearance
-            ?.translations;
+          const customTranslations = roles.find((r) => r.id === role.id)?.appearance?.translations;
 
           // (1) Check if a custom translation exists
           const translation = getLocalizedValue(i18n, customTranslations?.[key], variables);

@@ -8,7 +8,6 @@ import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 
-
 import "./styles.scss";
 
 export interface Props {
