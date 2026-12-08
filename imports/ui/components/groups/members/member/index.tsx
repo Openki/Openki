@@ -52,7 +52,7 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
   function isProposalRole(role: GroupRole) {
     switch (role.type) {
       case RoleType.Predefined:
-        return Boolean(regionRoles.find((r) => r.id === role.id)?.presentation.proposal);
+        return Boolean(regionRoles.find((r) => r.id === role.id)?.appearance.proposal);
 
       case RoleType.Custom:
         return true;

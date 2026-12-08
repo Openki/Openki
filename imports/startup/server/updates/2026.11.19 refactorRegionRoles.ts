@@ -17,7 +17,7 @@ export async function update() {
     ).map((currentRole) => {
       return {
         id: currentRole.id,
-        presentation: {
+        appearance: {
           icon: currentRole.icon,
           proposal: currentRole.proposal,
           translations: currentRole.translations,

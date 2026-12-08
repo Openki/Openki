@@ -170,7 +170,7 @@
     "defaultRoles": [
       {
         "id": "participant",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-thumbs-up",
           "proposal": false,
           "filter": true
@@ -184,7 +184,7 @@
       },
       {
         "id": "mentor",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-graduation-cap",
           "proposal": true,
           "filter": true
@@ -197,7 +197,7 @@
       },
       {
         "id": "host",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-house",
           "proposal": true,
           "filter": true
@@ -210,7 +210,7 @@
       },
       {
         "id": "team",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-bullhorn",
           "proposal": false,
           "filter": true

@@ -345,7 +345,7 @@
       {
         /* A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
         "id": "participant",
-        "presentation": {
+        "appearance": {
           /* Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
           "icon": "fa-solid fa-thumbs-up",
           /*
@@ -426,7 +426,7 @@
           "preset": true,
           /*
            * The role can be edited (added/removed to the group) after a group has been created
-           * by the editors of a group.
+           * by the editors of a group. 
            * Default: true
            */
           "editable": false,
@@ -473,7 +473,8 @@
         "permissions": {
           /*
            * Members of this role can edit the group (name, description,
-           * and other fields).
+           * and other fields), create events, see detailed history (add/remove organizations)
+           * and send message to all participants from a event.
            * Default: false
            */
           "editGroup": false,
@@ -498,12 +499,12 @@
            * Members of this role can assign other users to those roles.
            * For all custom roles use "CustomRole".
            */
-          "assignRoles": [],
+          "assignRoles": ["team"],
         },
       },
       {
         "id": "mentor",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-graduation-cap",
           "proposal": true,
           "filter": true,
@@ -516,7 +517,7 @@
       },
       {
         "id": "host",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-house",
           "proposal": true,
           "filter": true,
@@ -529,7 +530,7 @@
       },
       {
         "id": "team",
-        "presentation": {
+        "appearance": {
           "icon": "fa-solid fa-bullhorn",
           "proposal": false,
           "filter": true,

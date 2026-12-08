@@ -30,7 +30,7 @@ function RolesFilter({
   const { t } = useTranslation();
   const [isLoadingRoles, regionRoles] = useRegionRoles(regionId);
 
-  const filterableRoles = regionRoles.filter((role) => role.presentation.filter !== false);
+  const filterableRoles = regionRoles.filter((role) => role.appearance.filter !== false);
 
   if (isLoadingRoles() || filterableRoles.length === 0) {
     return null;

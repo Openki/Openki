@@ -16,17 +16,17 @@ export type Role =
 export function getRoleDisplay(i18n: typeof i18next, roles: RoleEntity[]) {
   function getTranslation(
     role: Role,
-    key: keyof NonNullable<RoleEntity["presentation"]["translations"]>,
+    key: keyof NonNullable<RoleEntity["appearance"]["translations"]>,
     variables?: Record<string, PrimitiveType> | undefined,
   ): string;
   function getTranslation(
     role: Role,
-    key: keyof NonNullable<RoleEntity["presentation"]["translations"]>,
+    key: keyof NonNullable<RoleEntity["appearance"]["translations"]>,
     variables?: Record<string, PrimitiveType | ReactElement> | undefined,
   ): string | ReactElement | (string | ReactElement)[];
   function getTranslation<T extends PrimitiveType | ReactElement>(
     role: Role,
-    key: keyof NonNullable<RoleEntity["presentation"]["translations"]>,
+    key: keyof NonNullable<RoleEntity["appearance"]["translations"]>,
     variables?: Record<string, T> | undefined,
   ) {
     let label: string | undefined;
@@ -42,7 +42,7 @@ export function getRoleDisplay(i18n: typeof i18next, roles: RoleEntity[]) {
           //     integrating more and more standard roles into Openki.
           // (3) When no specific role is defined, fallback to a generic string.
 
-          const customTranslations = roles.find((r) => r.id === role.id)?.presentation
+          const customTranslations = roles.find((r) => r.id === role.id)?.appearance
             ?.translations;
 
           // (1) Check if a custom translation exists

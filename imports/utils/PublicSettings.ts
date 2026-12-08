@@ -10,7 +10,7 @@ export const RoleEntityPattern = {
   /** A unique name for the role, e.g. "team". This is used to connect the role with i18n strings */
   id: String,
 
-  presentation: {
+  appearance: {
     /** Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
     icon: String,
 
@@ -158,7 +158,8 @@ export const RoleEntityPattern = {
 
   permissions: {
     /**
-     * Member of this role can edit the group.
+     * Members of this role can edit the group (name, description, and other fields), create events, 
+     * see detailed history (add/remove organizations) and send message to all participants from a event.
      * @default false
      */
     editGroup: Match.Maybe(Boolean),
@@ -192,7 +193,7 @@ export const RoleEntityPattern = {
 export type RoleEntity = Type<typeof RoleEntityPattern>;
 
 export const RoleEntityDefault = {
-  presentation: {
+  appearance: {
     proposal: true,
     filter: true,
   },

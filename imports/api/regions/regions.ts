@@ -162,9 +162,9 @@ export class RegionsCollection extends Mongo.Collection<RegionEntity, RegionMode
           regionModel.roles = regionModel.roles.map((role) => ({
             // set default value for undefined props
             ...role,
-            presentation: {
-              ...RoleEntityDefault.presentation,
-              ...role.presentation,
+            appearance: {
+              ...RoleEntityDefault.appearance,
+              ...role.appearance,
             },
             behavior: {
               ...RoleEntityDefault.behavior,

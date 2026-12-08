@@ -232,7 +232,7 @@ export const regions: {
     roles: [
       {
         id: "participant",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-thumbs-up",
           proposal: false,
           filter: false,
@@ -246,7 +246,7 @@ export const regions: {
       },
       {
         id: "mentor",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-graduation-cap",
           proposal: true,
           filter: true,
@@ -259,7 +259,7 @@ export const regions: {
       },
       {
         id: "host",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-house",
           proposal: true,
           filter: true,
@@ -272,7 +272,7 @@ export const regions: {
       },
       {
         id: "team",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-bullhorn",
           proposal: false,
           filter: true,
@@ -294,7 +294,7 @@ export const regions: {
       },
       {
         id: "facilitator",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-chalkboard-user",
           proposal: true,
           filter: true,
@@ -364,7 +364,7 @@ export const regions: {
       },
       {
         id: "builder",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-hammer",
           proposal: true,
           filter: true,
@@ -434,7 +434,7 @@ export const regions: {
       },
       {
         id: "researcher",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-microscope",
           proposal: true,
           filter: true,
@@ -504,7 +504,7 @@ export const regions: {
       },
       {
         id: "editor",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-pen-to-square",
           proposal: true,
           filter: true,
@@ -574,7 +574,7 @@ export const regions: {
       },
       {
         id: "organizer",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-sitemap",
           proposal: true,
           filter: true,
@@ -645,7 +645,7 @@ export const regions: {
       },
       {
         id: "developer",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-code",
           proposal: true,
           filter: true,
@@ -715,7 +715,7 @@ export const regions: {
       },
       {
         id: "tester",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-vial",
           proposal: true,
           filter: true,
@@ -785,7 +785,7 @@ export const regions: {
       },
       {
         id: "producer",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-clapperboard",
           proposal: true,
           filter: true,
@@ -855,7 +855,7 @@ export const regions: {
       },
       {
         id: "moderator",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-shield-halved",
           proposal: true,
           filter: true,
@@ -925,7 +925,7 @@ export const regions: {
       },
       {
         id: "planner",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-calendar-days",
           proposal: true,
           filter: true,
@@ -995,7 +995,7 @@ export const regions: {
       },
       {
         id: "curator",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-vault",
           proposal: true,
           filter: true,
@@ -1065,7 +1065,7 @@ export const regions: {
       },
       {
         id: "cook",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-utensils",
           proposal: true,
           filter: true,
@@ -1135,7 +1135,7 @@ export const regions: {
       },
       {
         id: "designer",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-palette",
           proposal: true,
           filter: true,
@@ -1205,7 +1205,7 @@ export const regions: {
       },
       {
         id: "technician",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-screwdriver-wrench",
           proposal: true,
           filter: true,
@@ -1275,7 +1275,7 @@ export const regions: {
       },
       {
         id: "guide",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-compass",
           proposal: true,
           filter: true,
@@ -1345,7 +1345,7 @@ export const regions: {
       },
       {
         id: "archivist",
-        presentation: {
+        appearance: {
           icon: "fa-solid fa-box-archive",
           proposal: true,
           filter: true,

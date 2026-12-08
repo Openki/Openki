@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { GroupMember, GroupRole } from "/imports/api/groups/groups";
@@ -26,7 +27,7 @@ export function RemoveFromRoleDropdown({ regionRoles, member, role, onClick }: P
   const isNotPrivilegedSelf = member.user === user?._id && !user?.hasPrivilege("admin");
 
   const isProposalRole =
-    isPredefined(role) && Boolean(regionRoles.find((r) => r.id === role.id)?.presentation.proposal);
+    isPredefined(role) && Boolean(regionRoles.find((r) => r.id === role.id)?.appearance.proposal);
 
   return (
     <span
