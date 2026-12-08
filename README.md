@@ -12,6 +12,7 @@ Openki is an interactive web platform that provides barrier‑free access to edu
 <div align="right"> (★ Star us if you like the idea)</div>
 
 <!-- Only needed for deepwiki to index us -->
+
 <a href="https://deepwiki.com/openki/openki" rel="nofollow"></a>
 
 ## Try it!

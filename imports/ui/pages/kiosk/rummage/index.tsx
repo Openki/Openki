@@ -115,7 +115,7 @@ function Rummage({
         animated && "animated",
       )}
     >
-      <CompactPropose organization={organization} draggable={!sorted} withBorder={sorted}  />
+      <CompactPropose organization={organization} draggable={!sorted} withBorder={sorted} />
       {groups.map((group) => (
         <GroupCompact key={group._id} group={group} draggable={!sorted} withBorder={sorted} />
       ))}
