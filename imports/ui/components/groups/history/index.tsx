@@ -2,10 +2,11 @@ import { Fragment } from "react";
 import { Router } from "meteor/iron:router";
 import { useTranslation } from "react-i18next";
 
-import { Events, type EventModel } from "/imports/api/events/events";
+import { type EventModel } from "/imports/api/events/events";
 import { GroupCustomRole, type GroupModel } from "/imports/api/groups/groups";
 import { type RegionEntity } from "/imports/api/regions/regions";
 import { type UserModel } from "/imports/api/users/users";
+import { useFindFilter } from "/imports/api/events/publications";
 
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
@@ -13,6 +14,7 @@ import { useDateTimeFormat } from "/imports/ui/hooks/useDateTimeFormat";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
 import { getFragmentsWithKeys } from "/imports/ui/lib/getFragmentsWithKeys";
+import { useReactiveNow } from "/imports/utils/reactive-now";
 
 import { ProfileLink } from "../../profile-link";
 import { Contribution } from "../../Contribution";
@@ -410,69 +412,69 @@ function getHistoryEntryTemplate(key: string) {
   return template;
 }
 
-/**
- * Get a sorted list of history entries for a specific group.
- * The result varies based on user permissions because some events are internal to group admins.
- * @returns An array of sorted history entries, mapped to their respective React component to use for rendering
- */
-const getGroupHistoryEntries = (group: GroupModel, user: UserModel | null) => {
-  // Show full history only for admins
-  const history =
-    user && group.editableBy(user)
-      ? group.history
-      : group.history?.filter(
-          (e) => e.type !== "organizationPromote" && e.type !== "organizationTeam",
-        );
-
-  const pastEvents = Events.find(
-    { groupId: group._id, start: { $lt: new Date() } },
-    {
-      limit: 100, // Hack: https://gitlab.com/Openki/Openki/-/issues/1768
-      transform: (e) => ({
-        type: "pastEvent" as const,
-        keyPrefix: `pastEvent:${e._id}:${e.start.getTime()}`,
-        dateTime: e.start,
-        data: e,
-      }),
-    },
-  ).fetch();
-
-  const remainingHistoryEntries =
-    history?.map((e) => ({
-      type: e.type,
-      keyPrefix: `${e.type}:${e.dateTime.getTime()}`,
-      dateTime: e.dateTime,
-      data: { ...e.data, regionId: group.region },
-    })) ?? [];
-
-  const groupCreated = {
-    type: "groupCreated" as const,
-    keyPrefix: `groupCreated:${group._id}:${group.time_created.getTime()}`,
-    dateTime: group.time_created,
-    data: group,
-  };
-
-  // Merge events and sort so recent events appear at the top of the history
-  const sortedHistory = [...pastEvents, ...remainingHistoryEntries, groupCreated]
-    .toSorted((a, b) => (b.dateTime?.getTime() || 0) - (a.dateTime?.getTime() || 0))
-    .slice(0, 200) // Hack: https://gitlab.com/Openki/Openki/-/issues/1768
-    // Map to the right renderer
-    .map((entry) => {
-      type EntryWithTemplate = typeof entry & {
-        template: ReturnType<typeof getHistoryEntryTemplate>;
-      };
-      (entry as EntryWithTemplate).template = getHistoryEntryTemplate(entry.type);
-      return entry as EntryWithTemplate;
-    });
-
-  return sortedHistory;
-};
-
 export function History({ group }: { group: GroupModel }) {
   const user = useUser();
-  const historyEntries = getGroupHistoryEntries(group, user);
+  const now = useReactiveNow();
+
+  const [isLoading, pastEvents] = useFindFilter(
+    { group: group._id, end: now },
+    100, // Hack: https://gitlab.com/Openki/Openki/-/issues/1768
+  );
+
+  /**
+   * Get a sorted list of history entries for a specific group.
+   * The result varies based on user permissions because some events are internal to group admins.
+   * @returns An array of sorted history entries, mapped to their respective React component to use for rendering
+   */
+  const getGroupHistoryEntries = (group: GroupModel, user: UserModel | null) => {
+    // Show full history only for admins
+    const history =
+      user && group.editableBy(user)
+        ? group.history
+        : group.history?.filter(
+            (e) => e.type !== "organizationPromote" && e.type !== "organizationTeam",
+          );
+
+    const pastEventEntries = pastEvents.map((e) => ({
+      type: "pastEvent" as const,
+      keyPrefix: `pastEvent:${e._id}:${e.start.getTime()}`,
+      dateTime: e.start,
+      data: e,
+    }));
+
+    const remainingHistoryEntries =
+      history?.map((e) => ({
+        type: e.type,
+        keyPrefix: `${e.type}:${e.dateTime.getTime()}`,
+        dateTime: e.dateTime,
+        data: { ...e.data, regionId: group.region },
+      })) ?? [];
+
+    const groupCreated = {
+      type: "groupCreated" as const,
+      keyPrefix: `groupCreated:${group._id}:${group.time_created.getTime()}`,
+      dateTime: group.time_created,
+      data: group,
+    };
+
+    // Merge events and sort so recent events appear at the top of the history
+    const sortedHistory = [...pastEventEntries, ...remainingHistoryEntries, groupCreated]
+      .toSorted((a, b) => (b.dateTime?.getTime() || 0) - (a.dateTime?.getTime() || 0))
+      .slice(0, 200) // Hack: https://gitlab.com/Openki/Openki/-/issues/1768
+      // Map to the right renderer
+      .map((entry) => {
+        type EntryWithTemplate = typeof entry & {
+          template: ReturnType<typeof getHistoryEntryTemplate>;
+        };
+        (entry as EntryWithTemplate).template = getHistoryEntryTemplate(entry.type);
+        return entry as EntryWithTemplate;
+      });
+
+    return sortedHistory;
+  };
 
   const { dateLong, fromNow } = useDateTimeFormat();
+
   return (
     <div className="container">
       <div className="timeline-pre row">
@@ -480,24 +482,25 @@ export function History({ group }: { group: GroupModel }) {
           <div className="timeline-start"></div>
         </div>
       </div>
-      {historyEntries.map((event, index) => {
-        return (
-          <div className="row" key={`history:${event.keyPrefix}:${index}`}>
-            <div className="timeline-eventdate col-3" title={dateLong(event.dateTime)}>
-              {fromNow(event.dateTime)}
-            </div>
-            <div className="timeline-eventline-container col-1">
-              <div className="timeline-eventline">
-                <div className="timeline-eventpoint"></div>
+      {!isLoading() &&
+        getGroupHistoryEntries(group, user).map((event, index) => {
+          return (
+            <div className="row" key={`history:${event.keyPrefix}:${index}`}>
+              <div className="timeline-eventdate col-3" title={dateLong(event.dateTime)}>
+                {fromNow(event.dateTime)}
+              </div>
+              <div className="timeline-eventline-container col-1">
+                <div className="timeline-eventline">
+                  <div className="timeline-eventpoint"></div>
+                </div>
+              </div>
+              <div className="grouphistory-event col-8">
+                {/* @ts-expect-error Ignore the event data error for now since we don't know what is stored in the DB */}
+                <event.template {...event.data} keyPrefix={event.keyPrefix} />
               </div>
             </div>
-            <div className="grouphistory-event col-8">
-              {/* @ts-expect-error Ignore the event data error for now since we don't know what is stored in the DB */}
-              <event.template {...event.data} keyPrefix={event.keyPrefix} />
-            </div>
-          </div>
-        );
-      })}
+          );
+        })}
       <div className="timeline-post row">
         <div className="col-1 offset-3">
           <div className="timeline-end"></div>
