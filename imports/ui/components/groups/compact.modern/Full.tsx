@@ -78,24 +78,25 @@ export function Full({ group }: { group: GroupModel }) {
 
         <p className="card-text" dangerouslySetInnerHTML={{ __html: group.description || "" }}></p>
         {!!group._id && <CustomFieldDisplay groupId={group._id} customClassName="card-text mb-1" />}
-        {!group.members.some((m) => m.user === user?._id) && (
-          <div className="fw-bold">
-            {t("group.details.contributeAsRoles", "You can contribute as: {ROLES}", {
-              ROLES: reactJoin(
-                groupRolesWithoutParticipant.map((r) => (
-                  <span
-                    className="rounded-pill border border-1 px-2"
-                    key={r.id}
-                    style={{ borderColor: "lab(90.952 0 -0.0000119209)" }}
-                  >
-                    {roleShort(r)}
-                  </span>
-                )),
-                <> </>,
-              ),
-            })}
-          </div>
-        )}
+        {groupRolesWithoutParticipant.length > 0 &&
+          !group.members.some((m) => m.user === user?._id) && (
+            <div className="fw-bold">
+              {t("group.details.contributeAsRoles", "You can contribute as: {ROLES}", {
+                ROLES: reactJoin(
+                  groupRolesWithoutParticipant.map((r) => (
+                    <span
+                      className="rounded-pill border border-1 px-2"
+                      key={r.id}
+                      style={{ borderColor: "lab(90.952 0 -0.0000119209)" }}
+                    >
+                      {roleShort(r)}
+                    </span>
+                  )),
+                  <> </>,
+                ),
+              })}
+            </div>
+          )}
 
         {group.editableBy(user) && (
           <a
