@@ -1,3 +1,11 @@
+# v0.15.1 - 2026-12-10
+
+## Highlights
+
+- **UI improvements**: Changes to make the group compact and detail view more uncluttered.
+- **Searchable Custom Roles**: Support searching for custom roles in a group over the search query.
+- **Update db cache schedule is configurable**: When the updateDbCacheSchedule should be run is now configurable. This makes it possible to run it when necessary after a manual db change.
+
 # v0.15.0 - 2026-11-26
 
 ## Highlights
