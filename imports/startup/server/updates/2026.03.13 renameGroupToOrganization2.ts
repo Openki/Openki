@@ -1,7 +1,7 @@
 import { GroupEntity, GroupsCollection } from "/imports/api/groups/groups";
 import { EventEntity, EventsCollection } from "/imports/api/events/events";
 import { RegionEntity, RegionsCollection } from "/imports/api/regions/regions";
-import { VenueCollection, VenueEntity } from "/imports/api/venues/venues";
+import { VenueEntity, VenueCollection } from "/imports/api/venues/venues";
 import { UserEntity, Users } from "/imports/api/users/users";
 
 export async function update() {
