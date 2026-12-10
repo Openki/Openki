@@ -1,9 +1,10 @@
-import { Groups } from "/imports/api/groups/groups";
+import { GroupsCollection } from "/imports/api/groups/groups";
 import { Log } from "/imports/api/log/log";
 
 export async function update() {
   let updated = 0;
 
+  const Groups = new GroupsCollection("Courses");
   for (const entry of await Log.find({ tr: "Courses.Subscribe" }).fetchAsync()) {
     const { courseId, userId, role } = entry.body as any;
 

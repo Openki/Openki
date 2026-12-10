@@ -1,7 +1,5 @@
-import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
-import { Tooltip } from "/imports/startup/client/bootstrap";
 
 import { GroupMember } from "/imports/api/groups/groups";
 
@@ -15,7 +13,6 @@ export interface Props {
 export function RemoveFromTeamDropdown({ member, onClick }: Props) {
   const { t } = useTranslation();
   const user = useUser();
-  const tooltipRef = useRef<HTMLElement | null>(null);
 
   function isNotPrivilegedSelf() {
     const notPrivilegedUser = !user?.hasPrivilege("admin");
@@ -23,11 +20,7 @@ export function RemoveFromTeamDropdown({ member, onClick }: Props) {
   }
 
   return (
-    <span
-      className="dropdown"
-      data-bs-title={t("group.roles.removeTeam", "Remove from team")}
-      ref={tooltipRef}
-    >
+    <span className="dropdown" data-bs-title={t("group.roles.removeTeam", "Remove from team")}>
       <button
         type="button"
         className="btn btn-sm btn-close"
@@ -40,7 +33,7 @@ export function RemoveFromTeamDropdown({ member, onClick }: Props) {
           {isNotPrivilegedSelf()
             ? t("group.details.removeTeam.self.header", "Remove yourself from the team")
             : t("group.details.removeTeam.others.header", "Remove team member")}
-          <button type="button" className="btn-close"></button>
+          <button type="button" className="btn-close" aria-label={t("_button.close")} />
         </li>
         <li>
           <hr className="dropdown-divider" />
@@ -54,21 +47,7 @@ export function RemoveFromTeamDropdown({ member, onClick }: Props) {
             : t("group.detail.remove.other.team", "Remove this member from the team?")}
         </li>
         <li className="dialog-dropdown-btn">
-          <button
-            type="button"
-            className="btn btn-danger"
-            onClick={() => {
-              // Close any potentially open tooltip before letting React unmount this component.
-              // This prevents a crash and lets the event handler finish as expected.
-              // NOTE: When migrating away from Bootstrap, we should use a tooltip solution
-              // that aligns better with the React Virtual DOM and rendering.
-              if (tooltipRef.current) {
-                const tooltip = Tooltip.getOrCreateInstance(tooltipRef.current);
-                tooltip.dispose();
-              }
-              onClick();
-            }}
-          >
+          <button type="button" className="btn btn-danger" onClick={onClick}>
             {t("group.organizationList.remove", "Remove")}
           </button>
         </li>

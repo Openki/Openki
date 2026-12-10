@@ -1,4 +1,4 @@
-import { Organizations } from "/imports/api/organizations/organizations";
+import { OrganizationsCollection } from "/imports/api/organizations/organizations";
 import * as FileStorage from "/imports/utils/FileStorage";
 
 export async function update() {
@@ -6,6 +6,7 @@ export async function update() {
 
   let updated = 0;
 
+  const Organizations = new OrganizationsCollection("Organizations");
   for (const originalOrganization of await Organizations.find({
     logoUrl: { $exists: true },
   }).fetchAsync()) {

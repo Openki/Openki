@@ -1,4 +1,4 @@
-import { Groups } from "/imports/api/groups/groups";
+import { GroupsCollection } from "/imports/api/groups/groups";
 import * as FileStorage from "/imports/utils/FileStorage";
 
 export async function update() {
@@ -6,6 +6,7 @@ export async function update() {
 
   let updated = 0;
 
+  const Groups = new GroupsCollection("Groups");
   for (const originalGroup of await Groups.find({
     image: { $exists: true },
   }).fetchAsync()) {

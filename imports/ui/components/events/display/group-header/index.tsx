@@ -7,7 +7,7 @@ import { cx } from "/imports/utils/cx";
 
 import { GroupCategories } from "../../../groups/categories";
 import { Tag } from "/imports/ui/components/regions/tag";
-import { OrganizationList } from "../../../groups/display/organization-list";
+import { GroupOrganizationList } from "/imports/ui/pages/group-details/header";
 
 import "./styles.scss";
 
@@ -48,6 +48,7 @@ export function EventGroupHeader(props: Props) {
             className="back-to-group-overview"
             href={props.backLink}
             title={t("event.details.viewGroup")}
+            aria-label={t("event.details.viewGroup")}
           >
             <i className="fa-solid fa-angle-left fa-fw" />
           </a>
@@ -59,7 +60,7 @@ export function EventGroupHeader(props: Props) {
       )}
       <h2 className="m-0 pb-2 fw-bold">{props.title}</h2>
       {!!props.categories && <GroupCategories categories={props.categories} />}
-      {!!props.group && <OrganizationList group={props.group} />}
+      {!!props.group && <GroupOrganizationList group={props.group} />}
       <Tag region={props.regionId} />
     </div>
   );

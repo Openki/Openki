@@ -1,20 +1,24 @@
-import { ReactNode } from "react";
+import { CSSProperties, ReactNode } from "react";
 import { useDetails } from "/imports/api/regions/publications";
 
 export function ImagePlaceholder({
   seed,
   regionId,
   children,
+  style,
 }: {
   seed: string;
   regionId: string;
   children?: ReactNode | undefined;
+  style?: CSSProperties | undefined;
 }) {
   const [isLoading, region] = useDetails(regionId);
 
   if (isLoading() || !region || !region.custom?.groupBackgroundImages) {
     return (
-      <div className="position-relative card-header bg-img-cover border-bottom">{children}</div>
+      <div className="position-relative card-header bg-img-cover border-bottom" style={style}>
+        {children}
+      </div>
     );
   }
 
@@ -29,7 +33,7 @@ export function ImagePlaceholder({
   return (
     <div
       className="position-relative card-header bg-img-cover border-bottom"
-      style={{ backgroundImage: `url('${images[imageIndex]}')` }}
+      style={{ ...style, backgroundImage: `url('${images[imageIndex]}')` }}
     >
       {children}
     </div>

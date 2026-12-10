@@ -6,5 +6,10 @@
 }
 
 .shareon .web-share {
-  background-color: $primary;
+  background-color: $success;
+  color: $black;
+
+  &::before {
+    filter: invert(1);
+  }
 }

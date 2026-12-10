@@ -1,19 +1,16 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import * as Alert from "/imports/api/alerts/alert";
-import { EventModel } from "/imports/api/events/events";
 import { useDetails } from "/imports/api/organizations/publications";
-import * as EventsMethods from "/imports/api/events/methods";
 
-import { name } from "../../../../lib/organization-name-helpers";
+import { name } from "../../lib/organization-name-helpers";
 
 export interface Props {
-  event: EventModel;
   organizationId: string;
+  onClick: () => void;
 }
 
-export function RemoveTeam({ event, organizationId }: Props) {
+export function RemoveTeam({ organizationId, onClick }: Props) {
   const { t } = useTranslation();
   const [isLoading, organization] = useDetails(organizationId);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -24,8 +21,8 @@ export function RemoveTeam({ event, organizationId }: Props) {
 
   if (!isExpanded) {
     return (
-      <a
-        href="#"
+      <button
+        type="button"
         className="btn btn-danger"
         onClick={(e) => {
           e.stopPropagation();
@@ -34,7 +31,7 @@ export function RemoveTeam({ event, organizationId }: Props) {
       >
         <i className="fa-solid fa-xmark fa-fw" />
         {t("group.organizationList.removeTeam.removeOrgText")}
-      </a>
+      </button>
     );
   }
 
@@ -46,17 +43,10 @@ export function RemoveTeam({ event, organizationId }: Props) {
       <button
         type="button"
         className="btn btn-danger"
-        onClick={async () => {
-          try {
-            await EventsMethods.editing(event._id, organizationId, false);
+        onClick={() => {
+          onClick();
 
-            setIsExpanded(false);
-          } catch (err) {
-            Alert.serverError(
-              err,
-              t("group.organizationList.removeTeam.membersCanNoLongerEditGroup.error"),
-            );
-          }
+          setIsExpanded(false);
         }}
       >
         {t("group.organizationList.removeTeam.confirmRemoveOrgButton")}

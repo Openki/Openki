@@ -1,8 +1,9 @@
-import { EventEntity, Events } from "/imports/api/events/events";
+import { EventEntity, EventsCollection } from "/imports/api/events/events";
 
 export async function update() {
   let updated = 0;
 
+  const Events = new EventsCollection("Events");
   for (const originalEvent of await Events.find().fetchAsync()) {
     const event = { ...originalEvent } as EventEntity & {
       courseGroups?: EventEntity["groupOrganizations"];

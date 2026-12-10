@@ -113,7 +113,7 @@ export const FindParams = { region: Predicates.id };
 
 const searchTermDelimiter = /\s+/;
 
-class VenueCollection extends Mongo.Collection<VenueEntity, VenueModel> {
+export class VenueCollection extends Mongo.Collection<VenueEntity, VenueModel> {
   facilityOptions = [
     "projector",
     "screen",
@@ -126,8 +126,11 @@ class VenueCollection extends Mongo.Collection<VenueEntity, VenueModel> {
     "wheelchairs",
   ] as const;
 
-  constructor() {
-    super("Venues", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Venues") {
+    super(name, {
       transform(venue) {
         return assignIn(new Venue(), venue);
       },

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Router } from "meteor/iron:router";
 
-import { useDetails as useRegionDetails } from "/imports/api/regions/publications";
+import { useRegionRoles } from "../../../hooks/useRegionRoles";
 import { GroupModel } from "/imports/api/groups/groups";
 
 import { useSiteName } from "/imports/utils/getSiteName";
@@ -15,6 +15,10 @@ import { CustomFieldDisplay } from "../../groups/CustomFieldDisplay";
 import { ImagePlaceholder } from "/imports/ui/components/ImagePlaceholder";
 import { OrganizationName } from "/imports/ui/components/OrganizationName";
 import { Roles } from "./roles";
+import { isPredefined, isTeam } from "/imports/api/groups/lib/isRole";
+import { isTeamRoleVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isParticipant } from "/imports/api/groups/lib/isRole";
+import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 
 export function Full({ group }: { group: GroupModel }) {
   const { t } = useTranslation();
@@ -22,7 +26,9 @@ export function Full({ group }: { group: GroupModel }) {
   const siteName = useSiteName();
   const user = useUser();
 
-  const [isRegionLoading, region] = useRegionDetails(group.region);
+  const [isRegionLoading, regionRoles, region] = useRegionRoles(group.region);
+  const { roleShort } = useRoleDisplay(regionRoles);
+
   const visibleOrganizations = group.organizations?.filter(
     (organizationId) =>
       // hide organization where are from the region set
@@ -38,7 +44,19 @@ export function Full({ group }: { group: GroupModel }) {
     group.editors.includes(organization),
   );
 
-  const locationPreview = group.nextEvent?.venue?.name || group.nextEvent?.venue?.address;
+  // use short name if available, fallback to full name, fallback to address
+  const locationPreview =
+    (group.nextEvent?.venue && "short" in group.nextEvent.venue && group.nextEvent.venue.short) ||
+    group.nextEvent?.venue?.name ||
+    group.nextEvent?.venue?.address;
+
+  const groupRoles = group.roles
+    /* Show custom roles and predefined roles that exists in the region's roles */
+    .filter((role) => !isPredefined(role) || regionRoles.some((r) => r.id === role.id))
+    /* Team role has special conditions to be visible */
+    .filter((role) => !isTeam(role) || isTeamRoleVisible(group, user));
+
+  const groupRolesWithoutParticipant = groupRoles.filter((role) => !isParticipant(role));
 
   return (
     <div className="card border-none">
@@ -60,10 +78,28 @@ export function Full({ group }: { group: GroupModel }) {
 
         <p className="card-text" dangerouslySetInnerHTML={{ __html: group.description || "" }}></p>
         {!!group._id && <CustomFieldDisplay groupId={group._id} customClassName="card-text mb-1" />}
+        {!group.members.some((m) => m.user === user?._id) && (
+          <div className="fw-bold">
+            {t("group.details.contributeAsRoles", "You can contribute as: {ROLES}", {
+              ROLES: reactJoin(
+                groupRolesWithoutParticipant.map((r) => (
+                  <span
+                    className="rounded-pill border border-1 px-2"
+                    key={r.id}
+                    style={{ borderColor: "lab(90.952 0 -0.0000119209)" }}
+                  >
+                    {roleShort(r)}
+                  </span>
+                )),
+                <> </>,
+              ),
+            })}
+          </div>
+        )}
 
         {group.editableBy(user) && (
           <a
-            className="btn btn-sm btn-secondary"
+            className="btn btn-sm btn-secondary mt-3"
             href={Router.path("showGroup", group, { query: { edit: "1" } })}
             target="_blank"
             rel="noreferrer"

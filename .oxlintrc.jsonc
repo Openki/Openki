@@ -18,7 +18,7 @@
   },
   "globals": {
     "L": "readonly",
-    "VERSION": "writable",
+    "VERSION": "readonly",
   },
   // Global ignores
   "ignorePatterns": [

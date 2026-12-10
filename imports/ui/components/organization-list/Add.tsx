@@ -1,21 +1,17 @@
 import { Router } from "meteor/iron:router";
 import { useTranslation } from "react-i18next";
 
-import * as Alert from "/imports/api/alerts/alert";
-import { GroupModel } from "/imports/api/groups/groups";
 import { useDetails } from "/imports/api/organizations/publications";
-import * as GroupsMethods from "/imports/api/groups/methods";
 
-import { name } from "../../../../lib/organization-name-helpers";
+import { name } from "../../lib/organization-name-helpers";
 
 function OrganizationToAdd({
-  group,
   organizationId,
+  onClick,
 }: {
-  group: GroupModel;
   organizationId: string;
+  onClick: () => void;
 }) {
-  const { t } = useTranslation();
   const [isLoading, organization] = useDetails(organizationId);
 
   if (isLoading()) {
@@ -24,21 +20,7 @@ function OrganizationToAdd({
 
   return (
     <li>
-      <button
-        className="btn btn-link"
-        type="button"
-        value={organizationId}
-        onClick={async () => {
-          try {
-            await GroupsMethods.promote(group._id, organizationId, true);
-          } catch (err) {
-            Alert.serverError(
-              err,
-              t("groups.organizationList.organizationAdded.error", "Adding failed"),
-            );
-          }
-        }}
-      >
+      <button className="btn btn-link" type="button" value={organizationId} onClick={onClick}>
         {name(organization)}
       </button>
     </li>
@@ -46,11 +28,11 @@ function OrganizationToAdd({
 }
 
 export interface Props {
-  group: GroupModel;
-  organizationsToAdd: string[];
+  organizations: string[];
+  onClick: (organizationId: string) => void;
 }
 
-export function Add({ group, organizationsToAdd }: Props) {
+export function Add({ organizations, onClick }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -63,9 +45,9 @@ export function Add({ group, organizationsToAdd }: Props) {
         data-bs-toggle="dropdown"
       >
         <i className="fa-solid fa-plus fa-fw fw-light" />
-        <span>{t("groups.organizationList.addText", "Link organization")}</span>
+        {t("groups.organizationList.addText", "Link organization")}
       </button>
-      <ul className="dropdown-menu dialog-dropdown">
+      <ul className="dropdown-menu dropdown-menu-end dialog-dropdown">
         <li className="dropdown-header">
           {t("groups.organizationList.add.addOrganization", "Add organization")}
           <button type="button" className="btn-close" aria-label={t("_button.close")} />
@@ -73,8 +55,12 @@ export function Add({ group, organizationsToAdd }: Props) {
         <li>
           <hr className="dropdown-divider" />
         </li>
-        {organizationsToAdd.map((organizationId) => (
-          <OrganizationToAdd key={organizationId} group={group} organizationId={organizationId} />
+        {organizations.map((organizationId) => (
+          <OrganizationToAdd
+            key={organizationId}
+            onClick={() => onClick(organizationId)}
+            organizationId={organizationId}
+          />
         ))}
         <li className="dialog-dropdown-btn">
           <a

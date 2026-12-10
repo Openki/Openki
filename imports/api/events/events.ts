@@ -33,7 +33,7 @@ export interface EventParticipant {
  */
 export type EventVenueRef = Pick<
   VenueEntity,
-  "_id" | "name" | "address" | "loc" | "level" | "editor" | "restrictedUse"
+  "_id" | "name" | "address" | "short" | "loc" | "level" | "editor" | "restrictedUse"
 >;
 
 /**
@@ -72,7 +72,7 @@ export interface EventEntity {
   endLocal: string;
   /**
    * Optional reference to a document in the Venues collection. If the `_id` field is set, the fields
-   * name, address, loc, level, editor and restrictedUse are filled from the venue document.
+   * name, address, short, loc, level, editor and restrictedUse are filled from the venue document.
    */
   venue?: EventVenue | EventVenueRef;
   /** (Where inside the building the event will take place) */
@@ -295,8 +295,11 @@ export const FindParams = {
 const searchTermDelimiter = /\s+/;
 
 export class EventsCollection extends Mongo.Collection<EventEntity, EventModel> {
-  constructor() {
-    super("Events", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Events") {
+    super(name, {
       transform(event) {
         return assignIn(new OEvent(), event);
       },
