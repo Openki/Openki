@@ -1,3 +1,31 @@
+# v0.15.2 - 2026-12-10
+
+## Fixes
+
+- **Hide "You can contribute" when none role**: Hide "You can contribute" when there is no role the user can subscribe.
+
+# v0.15.1 - 2026-12-10
+
+## Highlights
+
+- **UI improvements**: Changes to make the group compact and detail view more uncluttered.
+- **Searchable Custom Roles**: Support searching for custom roles in a group over the search query.
+- **Update db cache schedule is configurable**: When the updateDbCacheSchedule should be run is now configurable. This makes it possible to run it when necessary after a manual db change.
+
+# v0.15.0 - 2026-11-26
+
+## Highlights
+
+- **Performance**: Page data now loads faster, making the app feel snappier to use than before.
+- **Technical modernization**: Major technical upgrade to enable upcoming improvements.
+- **UI improvements**: Changes to make the detail view of a group clearer.
+
+## Fixes
+
+- **Group propose**: Fixed a bug causing an empty page.
+- **Rummage page**: Fixed a bug causing an empty group propose dialog.
+- **Bug fixes**: Several other bug fixes and improvements.
+
 # v0.14.6 - 2026-11-23
 
 ## Highlights

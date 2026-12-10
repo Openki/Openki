@@ -1,9 +1,10 @@
-import { Organizations } from "/imports/api/organizations/organizations";
-import { Regions } from "/imports/api/regions/regions";
+import { OrganizationsCollection } from "/imports/api/organizations/organizations";
+import { RegionsCollection } from "/imports/api/regions/regions";
 
 export async function update() {
   let updated = 0;
 
+  const Regions = new RegionsCollection("Regions");
   for (const originalRegion of await Regions.find().fetchAsync()) {
     const region = { ...originalRegion };
 
@@ -23,6 +24,7 @@ export async function update() {
     }
   }
 
+  const Organizations = new OrganizationsCollection("Organizations");
   for (const originalOrganization of await Organizations.find().fetchAsync()) {
     const organization = { ...originalOrganization };
 

@@ -67,7 +67,7 @@ cleanup:
 
 # -------------------------------------------------------------------
 # Stage: prepare
-# Runs ./ci/update-version.sh, writes server/version.js and build.env
+# Runs ./ci/update-version.sh, writes server/version.json and build.env
 # -------------------------------------------------------------------
 prepare_version:
   stage: prepare
@@ -80,7 +80,7 @@ prepare_version:
     reports:
       dotenv: build.env # Exposes IMAGE_TAG to downstream jobs
     paths:
-      - server/version.js
+      - server/version.json
     expire_in: 1 hour
 
 # Unit / E2E / integration tests
@@ -145,7 +145,7 @@ build_and_push_docker:
     DOCKER_TLS_CERTDIR: "/certs"
   needs:
     - job: prepare_version
-      artifacts: true # Pulls in server/version.js + IMAGE_TAG
+      artifacts: true # Pulls in server/version.json + IMAGE_TAG
   rules:
     - if: '$CI_COMMIT_BRANCH == "dev" || $CI_COMMIT_BRANCH == "staging" || $CI_COMMIT_BRANCH == "main"'
   before_script:

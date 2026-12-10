@@ -152,9 +152,15 @@ export const FindParams = {
   ids: Predicates.ids,
 };
 
-class OrganizationsCollection extends Mongo.Collection<OrganizationEntity, OrganizationModel> {
-  constructor() {
-    super("Organizations", {
+export class OrganizationsCollection extends Mongo.Collection<
+  OrganizationEntity,
+  OrganizationModel
+> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Organizations") {
+    super(name, {
       transform(tenant) {
         return assignIn(new Organization(), tenant);
       },

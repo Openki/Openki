@@ -149,9 +149,12 @@ export const FindFilterPattern = {
 };
 export type FindFilter = Type<typeof FindFilterPattern>;
 
-class RegionsCollection extends Mongo.Collection<RegionEntity, RegionModel> {
-  constructor() {
-    super("Regions", {
+export class RegionsCollection extends Mongo.Collection<RegionEntity, RegionModel> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Regions") {
+    super(name, {
       transform(regionEntity) {
         const regionModel = assignIn(new Region(), regionEntity);
 

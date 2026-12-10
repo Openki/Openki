@@ -83,6 +83,7 @@ export async function generate() {
         name: venue.name,
         loc: venue.loc,
         address: venue.address,
+        short: venue.short,
         editor: venue.editor,
       };
 

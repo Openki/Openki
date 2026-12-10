@@ -122,9 +122,9 @@ export interface GroupEntity {
   editors: string[];
   /** (calculated) count of events still in the future for this group */
   futureEvents: number;
-  /** (calculated) next upcoming event object, only includes the _id and start field */
+  /** (calculated) next upcoming event object, a streamlined version with fewer fields */
   nextEvent: GroupNextEventRef | null;
-  /** (calculated) most recent event object, only includes the _id and start field */
+  /** (calculated) most recent event object, a streamlined version with fewer fields */
   lastEvent: GroupLastEventRef | null;
   /** (calculated) based to members.length, to support sorting by number of interested user over url params */
   interested: number;
@@ -257,9 +257,12 @@ export const FindParams = {
 
 const searchTermDelimiter = /\s+/;
 
-class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
-  constructor() {
-    super("Groups", {
+export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Groups") {
+    super(name, {
       transform(group) {
         return assignIn(new Group(), group);
       },
@@ -270,6 +273,10 @@ class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
     }
   }
 
+  // This type error happens because the `meteor/mongo` type for `Mongo.Collection.insertAsync()`
+  // defines its second argument as `callback: Function` which is very unspecific and doesn't match
+  // what Mongo actually expects.
+  // @ts-expect-error Newly surfaced type error. Keeping the runtime behavior unchanged since it works.
   async insertAsync(
     group: Mongo.OptionalId<GroupEntity>,
     callback?: (err: unknown | undefined, id?: string) => void,
@@ -391,6 +398,8 @@ class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
         $or: [
           { name: { $regex: escapeRegExp(searchTerm), $options: "i" } },
           { description: { $regex: escapeRegExp(searchTerm), $options: "i" } },
+          /* find custom roles over the group search */
+          { "roles.label": { $regex: escapeRegExp(searchTerm), $options: "i" } },
         ],
       }));
 

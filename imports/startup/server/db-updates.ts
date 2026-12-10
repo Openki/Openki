@@ -2,6 +2,7 @@
  * This file is used for database updates to migrate the database after the code has changed.
  */
 
+import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
 
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
@@ -55,8 +56,12 @@ if (runBackgroundTasks) {
       import("./updates/2025.07.23 extendEventParticipants"),
     "2025.10.18 ensureVenueAllowParallelEventsField": () =>
       import("./updates/2025.10.18 ensureVenueAllowParallelEventsField"),
+    // Attention: The following update is not in the order of the date,
+    // at some point this was for technical reason, now its just for safety.
     "2026.03.19 renameGroupToOrganizationDbCollection": () =>
       import("./updates/2026.03.19 renameGroupToOrganizationDbCollection"),
+    // Attention: The following update is not in the order of the date,
+    // at some point this was for technical reason, now its just for safety.
     "2026.04.08 renameCourseToGroupDbCollection": () =>
       import("./updates/2026.04.08 renameCourseToGroupDbCollection"),
     "2026.03.11 renameGroupToOrganization": () =>

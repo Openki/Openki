@@ -1,17 +1,19 @@
 import { Users } from "./users";
 import { sum } from "../../utils/sum";
-import { VenueModel, Venues } from "../venues/venues";
+import { VenueModel, Venues, VenueCollection } from "../venues/venues";
 import { OrganizationModel, Organizations } from "../organizations/organizations";
 
 // Based on the guide from meteor: https://docs.meteor.com/tutorials/collections/collections.html#abstracting-denormalizers
 
-async function updateAll() {
-  const venues = await Venues.find(
-    {},
-    {
-      projection: { _id: 1, editor: 1, editOrganization: 1 },
-    },
-  ).fetchAsync();
+async function updateAll(venuesCollection: VenueCollection) {
+  const venues = await venuesCollection
+    .find(
+      {},
+      {
+        projection: { _id: 1, editor: 1, editOrganization: 1 },
+      },
+    )
+    .fetchAsync();
 
   const updated = sum(
     await Promise.all(
@@ -33,11 +35,11 @@ async function updateAll() {
 }
 
 export async function onDbMigrate() {
-  return updateAll();
+  return updateAll(new VenueCollection("Venues"));
 }
 
 export async function onStartUp() {
-  const updated = await updateAll();
+  const updated = await updateAll(Venues);
 
   console.log(`users.venuesDenormalizer.onStartUp: ${updated} affected users`);
 }

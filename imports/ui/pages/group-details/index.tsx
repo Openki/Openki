@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Router } from "meteor/iron:router";
 import { useTranslation } from "react-i18next";
 import { useViewportSize } from "/imports/ui/hooks/useViewportSize";
@@ -262,10 +262,10 @@ export function GroupDetailsPage({ edit, group, select }: Props) {
 
                     {canShare(group) && (
                       <div className="p-3 sharing-wrapper text-end ms-auto" id="share">
-                        <h4>
+                        <h5>
                           {t("sharing.title", "Invite your friends")}{" "}
                           <Sharing url={Router.url("showGroup", group)} />
-                        </h4>
+                        </h5>
                       </div>
                     )}
                   </div>
@@ -346,6 +346,5 @@ export function GroupDetailsPage({ edit, group, select }: Props) {
 }
 
 // for Blaze
-import "./template.html";
 
 Template.registerHelper("GroupDetailsPage", () => GroupDetailsPage);

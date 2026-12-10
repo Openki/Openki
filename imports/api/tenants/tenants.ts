@@ -43,9 +43,12 @@ export const FindFilterPattern = {
 };
 export type FindFilter = Type<typeof FindFilterPattern>;
 
-class TenantsCollection extends Mongo.Collection<TenantEntity, TenantModel> {
-  constructor() {
-    super("Tenants", {
+export class TenantsCollection extends Mongo.Collection<TenantEntity, TenantModel> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Tenants") {
+    super(name, {
       transform(tenant) {
         return assignIn(new Tenant(), tenant);
       },

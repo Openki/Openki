@@ -5,17 +5,19 @@ import * as groupNextEventDenormalizer from "/imports/api/groups/nextEventDenorm
 import * as regionsCountDenormalizer from "/imports/api/regions/countDenormalizer";
 
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
+import { PrivateSettings } from "/imports/utils/PrivateSettings";
 import { serverError } from "/imports/api/log/methods";
 import { updateDbCacheFieldsServerOnly } from "/imports/api/db-utilities/updateDbCacheFieldsServerOnly";
 
 if (runBackgroundTasks)
   Meteor.startup(async () => {
-    // Update db cache fields every week at sunday at 22:30. That shouldn’t actually be necessary,
+    // Update db cache fields on a cron schedule, by default every week at
+    // sunday at 22:30. That shouldn’t actually be necessary,
     // as the cache – or the calculated field – is usually denormalised when the database is updated.
     // However, there are exceptions, for example, if the data has been modified directly by
     // an administrator using an external tool.
     schedule.scheduleJob(
-      { hour: 22, minute: 30, dayOfWeek: 0 /* Sunday */ },
+      PrivateSettings.updateDbCacheSchedule,
       Meteor.bindEnvironment(async () => {
         await updateDbCacheFieldsServerOnly();
       }),

@@ -1,5 +1,6 @@
 import { Mongo } from "meteor/mongo";
 
+import * as groupNextEventDenormalizer from "../groups/nextEventDenormalizer";
 import { EventEntity, Events } from "/imports/api/events/events";
 import { isEventVenueRef } from "./lib/isEventVenueRef";
 import { VenueModel, Venues } from "/imports/api/venues/venues";
@@ -25,9 +26,10 @@ export async function updateVenue(eventIdOrSelector: string | Mongo.Selector<Eve
       update = {
         $set: {
           "venue.name": venue.name,
-          "venue.address": venue.address,
           "venue.loc": venue.loc,
           "venue.level": venue.level,
+          "venue.address": venue.address,
+          "venue.short": venue.short,
           "venue.editor": venue.editor,
           "venue.restrictedUse": venue.restrictedUse,
         },
@@ -39,5 +41,12 @@ export async function updateVenue(eventIdOrSelector: string | Mongo.Selector<Eve
     }
 
     await Events.updateAsync({ _id: event._id }, update);
+
+    if (event.groupId) {
+      await groupNextEventDenormalizer.updateNextEvent({
+        _id: event.groupId,
+        "nextEvent._id": { $eq: event._id },
+      });
+    }
   }
 }

@@ -120,6 +120,16 @@ export const PrivateSettingsPattern = Match.ObjectIncluding({
    */
   notificationGracePeriodHours: Number,
 
+  /**
+   * Cron schedule (minute hour day-of-month month day-of-week or other crontab syntax) to
+   * update the denormalized db cache fields. That shouldn’t actually be
+   * necessary, as the cache is usually denormalised when the database is
+   * updated, but there are exceptions, for example, if the data has been
+   * modified directly by an administrator using an external tool.
+   * @default "30 22 * * 0" (Sundays at 22:30)
+   */
+  updateDbCacheSchedule: String,
+
   /** Delete entries from the log or remove critical information. The log can be viewed via `.../log` */
   scrub: Match.Maybe([
     {
@@ -155,6 +165,7 @@ if (Meteor.isServer) {
     printLog: false,
     apiMaxLimit: 100,
     notificationGracePeriodHours: 72,
+    updateDbCacheSchedule: "30 22 * * 0",
   };
 
   // none deep merge

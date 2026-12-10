@@ -22,9 +22,12 @@ export interface GroupDiscussionEntity {
   parentId?: string;
 }
 
-class GroupDiscussionsCollection extends Mongo.Collection<GroupDiscussionEntity> {
-  constructor() {
-    super("GroupDiscussions");
+export class GroupDiscussionsCollection extends Mongo.Collection<GroupDiscussionEntity> {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "GroupDiscussions") {
+    super(name);
 
     if (Meteor.isServer && runBackgroundTasks) {
       this.createIndex({ groupId: 1 });

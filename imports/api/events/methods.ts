@@ -106,6 +106,7 @@ export const EventVenuePattern = {
   loc: Match.Optional(GeodataPattern),
   level: Match.Optional(Match.Integer),
   address: Match.Optional(String),
+  short: Match.Optional(String),
   editor: Match.Optional(String),
   restrictedUse: Match.Optional(Boolean),
 };
@@ -362,7 +363,7 @@ export const save = ServerMethod(
         enrichedEvent = await categoriesDenormalizer.beforeInsert(enrichedEvent);
       }
 
-      eventId = await Events.insertAsync(enrichedEvent);
+      eventId = (await Events.insertAsync(enrichedEvent)) as string;
 
       if (editFields.groupId) {
         await groupTimeLastEditDenormalizer.afterEventInsert(editFields.groupId);
