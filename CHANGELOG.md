@@ -1,3 +1,9 @@
+# v0.15.2 - 2026-12-10
+
+## Fixes
+
+- **Hide "You can contribute" when none role**: Hide "You can contribute" when there is no role the user can subscribe.
+
 # v0.15.1 - 2026-12-10
 
 ## Highlights
