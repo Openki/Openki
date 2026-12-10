@@ -1,15 +1,20 @@
 cypress.config.ts
+tests/screenshots
 scripts/
-i18next-parser.config.js
+i18next.config.*
 
 .dockerignore
 Dockerfile
+docker/
+rspack/
 
 .codeclimate.yml
 .editorconfig
 justfile
 .oxfmtrc.jsonc
 .oxlintrc.jsonc
+.stylelintrc
+.stylelintignore
 
 LICENSE
 LICENSES/
@@ -17,3 +22,6 @@ LICENSES/
 .gitlab-ci.yml
 .gitlab
 ci/
+README.md
+example.env.local
+.temp

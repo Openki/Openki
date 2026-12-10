@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "{}/imports/ui/stylesheets/variables/index";
+@import "/imports/ui/stylesheets/variables/index";
 
 .group-member {
   background: $group-page-component-bg;
@@ -60,7 +60,7 @@
 .group-member-comment {
   @include clearfix;
 
-  padding-top: 10px;
+  padding-top: 9px;
   position: relative;
 }
 

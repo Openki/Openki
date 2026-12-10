@@ -1,5 +1,5 @@
 import { Mongo } from "meteor/mongo";
-import { assignIn } from "lodash-es";
+import { assignIn } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 
 import { UserModel } from "/imports/api/users/users";
@@ -44,8 +44,11 @@ export const FindFilterPattern = {
 export type FindFilter = Type<typeof FindFilterPattern>;
 
 export class TenantsCollection extends Mongo.Collection<TenantEntity, TenantModel> {
-  constructor() {
-    super("Tenants", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Tenants") {
+    super(name, {
       transform(tenant) {
         return assignIn(new Tenant(), tenant);
       },

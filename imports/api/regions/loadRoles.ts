@@ -1,6 +1,7 @@
-import { Regions } from "/imports/api/regions/regions";
+import { Meteor } from "meteor/meteor";
 
-import { extractRoles } from "/imports/utils/extractRoles";
+import { Regions } from "/imports/api/regions/regions";
+import { extractRoles } from "./extractRoles";
 
 /**
  * Server-side loading of roles

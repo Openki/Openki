@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import { toArray } from "lodash-es";
+import { toArray } from "es-toolkit/compat";
 import { ServiceConfiguration } from "meteor/service-configuration";
 import { Accounts } from "meteor/accounts-base";
 
@@ -81,7 +81,16 @@ Meteor.startup(async () => {
   }
 });
 
-Accounts.validateNewUser((user) => {
+declare module "meteor/accounts-base" {
+  // oxlint-disable-next-line no-shadow no-namespace
+  namespace Accounts {
+    function removeDefaultRateLimit(): void;
+
+    export class LoginCancelledError extends Meteor.Error {}
+  }
+}
+
+Accounts.validateNewUser((user: UserModel) => {
   if (NotAllowedCharacters.some((c) => user.username.includes(c))) {
     throw new Meteor.Error(403, "Not allowed character");
   }
@@ -97,6 +106,11 @@ Accounts.validateNewUser((user) => {
   return true;
 });
 
+// Only import fixture utils when it will be used
+const fixedId = PrivateSettings.testdata
+  ? (await import("/imports/api/fixtures/ensureFixture")).ensure.fixedId
+  : undefined;
+
 Accounts.onCreateUser(
   /**
   @param {{
@@ -108,15 +122,21 @@ Accounts.onCreateUser(
   */
   (options: any, proposedUser) => {
     const user = { ...proposedUser } as UserModel;
+
+    // When testdata is enabled, we use fixed user IDs to make automated tests deterministic.
+    if (PrivateSettings.testdata && fixedId) {
+      user._id = fixedId([user.username]);
+    }
     if (options.profile) {
       user.profile = options.profile as UserProfile;
     } else {
       user.profile = {} as UserProfile;
     }
+    type NameProviders = ({ name?: string; username?: string } | undefined)[];
     // Collect info where a username could possibly be found
-    let nameProviders = [user, user.profile];
+    let nameProviders: NameProviders = [user, user.profile];
     if (user.services) {
-      nameProviders = [...nameProviders, ...toArray(proposedUser.services)];
+      nameProviders = [...nameProviders, ...(toArray(proposedUser.services) as NameProviders)];
     }
 
     // Try to glean a username

@@ -1,4 +1,3 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 
@@ -33,8 +32,8 @@ export function RemoveFromTeamDropdown({ member, onClick }: Props) {
         <li className="dropdown-header">
           {isNotPrivilegedSelf()
             ? t("group.details.removeTeam.self.header", "Remove yourself from the team")
-            : t("group.details.removeTeam.others.header", "Remove member from the team")}
-          <button type="button" className="btn-close"></button>
+            : t("group.details.removeTeam.others.header", "Remove team member")}
+          <button type="button" className="btn-close" aria-label={t("_button.close")} />
         </li>
         <li>
           <hr className="dropdown-divider" />
@@ -48,13 +47,7 @@ export function RemoveFromTeamDropdown({ member, onClick }: Props) {
             : t("group.detail.remove.other.team", "Remove this member from the team?")}
         </li>
         <li className="dialog-dropdown-btn">
-          <button
-            type="button"
-            className="btn btn-danger"
-            onClick={() => {
-              onClick();
-            }}
-          >
+          <button type="button" className="btn btn-danger" onClick={onClick}>
             {t("group.organizationList.remove", "Remove")}
           </button>
         </li>

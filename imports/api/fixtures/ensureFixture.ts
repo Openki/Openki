@@ -2,19 +2,27 @@ import { Accounts } from "meteor/accounts-base";
 import crypto from "node:crypto";
 import { Mongo } from "meteor/mongo";
 
-import { Prng } from "/imports/api/fixtures/Prng";
+import { createSeededRNG } from "./createSeededRNG";
 import { Organizations } from "../organizations/organizations";
 import { Tenants } from "/imports/api/tenants/tenants";
 import { RegionEntity, Regions } from "/imports/api/regions/regions";
 import { VenueEntity, Venues } from "/imports/api/venues/venues";
 import { UserEntity, Users } from "/imports/api/users/users";
 
-import * as StringTools from "/imports/utils/string-tools";
+import { slug } from "/imports/utils/string-tools";
 
 export const ensure = {
+  /**
+   * Generate a deterministic ID by hashing input strings.
+   *
+   * Useful for making tests reliable.
+   * This function should only be used for testdata, and only on the server side.
+   */
   fixedId(strings: string[]) {
     const md5 = crypto.createHash("md5");
-    strings.forEach((str) => md5.update(str));
+    for (const str of strings) {
+      md5.update(str);
+    }
     return md5.digest("hex").substring(0, 10);
   },
 
@@ -83,7 +91,7 @@ export const ensure = {
   },
 
   async user(name: string, region?: string | undefined, verified = true, locale = "en") {
-    const prng = Prng(`ensureUser${name}`);
+    const prng = createSeededRNG(`ensureUser${name}`);
 
     if (!name) {
       name = "Ed Dillinger";
@@ -111,8 +119,7 @@ export const ensure = {
       {
         $set: {
           // Every password is set to "greg".
-          // Hashing a password with bcrypt is expensive so we use the
-          // computed hash.
+          // Hashing a password with bcrypt is expensive so we use the computed hash.
           services: {
             // @ts-expect-error Intentional override to avoid password reset for dev accounts.
             password: { bcrypt: "$2a$10$pMiVQDN4hfJNUk6ToyFXQugg2vJnsMTd0c.E0hrRoqYqnq70mi4Jq" },
@@ -181,7 +188,7 @@ export const ensure = {
   },
 
   async venue(name: string, regionId: string, id?: string) {
-    const prng = Prng(`ensureVenue${name}`);
+    const prng = createSeededRNG(`ensureVenue${name}`);
 
     let venue = await Venues.findOneAsync({ name, region: regionId });
     if (venue) {
@@ -193,7 +200,7 @@ export const ensure = {
       region: regionId,
     } as VenueEntity;
 
-    venueEntity.slug = StringTools.slug(venueEntity.name);
+    venueEntity.slug = slug(venueEntity.name);
 
     const region = await Regions.findOneAsync(regionId);
     if (!region || !region.loc) {

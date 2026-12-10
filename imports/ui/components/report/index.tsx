@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import * as Alert from "/imports/api/alerts/alert";
@@ -56,24 +56,23 @@ export function Report({ showGroupHint = false }: { showGroupHint?: boolean }) {
               <label className="form-label whitespace-pre-line" htmlFor="reportMessage">
                 {t(
                   "report.textShort",
-                  "Please tell us what is wrong.\n\nYour message will be sent to the technical team and the moderators of the site.",
+                  "Please tell us what is wrong.\n\nYour message will be sent to the technical team and the moderators of this platform.",
                 )}
                 {showGroupHint && (
                   <>
                     {"\n"}
                     {t(
                       "report.groupHint",
-                      "If your issue is organizational, please use the discussion form or contact the coordination-team of this group directly.",
+                      "\n The Message will NOT be sent to this group. So, if your issue is organizational, please use the discussion form instead or contact the coordination-team of this group directly.",
                     )}
                   </>
                 )}
               </label>
               <textarea
-                className="form-control"
+                className="form-control min-h-[5lh]"
                 id="reportMessage"
                 // oxlint-disable-next-line jsx-a11y/no-autofocus
                 autoFocus
-                rows={5}
                 placeholder={t("report.placeholder", "My hovercraft is full of eels.")}
                 required
                 minLength={6}

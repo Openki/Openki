@@ -4,10 +4,11 @@
 // the timezone might actually change when a different region is selected. We
 // wouldn't want the time or even date field to change because of this switch.
 
-import { intersection, isEmpty } from "lodash-es";
+import { isEmpty } from "es-toolkit/compat";
 import { Router } from "meteor/iron:router";
+import { Meteor } from "meteor/meteor";
 import moment from "moment";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import * as Analytics from "/imports/ui/lib/analytics";
 import { useValidation } from "/imports/ui/hooks/useValidation";
@@ -74,8 +75,9 @@ function EditGroupCustomFields({
       }
       onChange(group.customFields);
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies This effect only needs to be
-    // executed if the group has changed; otherwise, it will be executed too often.
+    // This effect only needs to be executed if the group has changed;
+    // otherwise, it will be executed too often.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [group]);
 
   if (isLoadingGroup() || isLoadingOrganizations()) {
@@ -254,22 +256,14 @@ export function Edit({ event, isNew, afterSave, onCancel }: Props) {
       startInPast: {
         field: "start",
         isValid: () => {
-          if (isNew) {
-            const start = LocalTime.fromString(changes.startLocal);
-            if (!start.isValid()) {
-              // checked with a other validation
-              return true;
-            }
-            return start.isAfter(LocalTime.now());
-          } else {
+          const start = LocalTime.fromString(changes.startLocal);
+          if (!start.isValid()) {
+            // checked with a other validation
             return true;
           }
+          return start.isAfter(LocalTime.now());
         },
-        text: () =>
-          t(
-            "event.edit.startInPast",
-            "The event starts in the past. Have you selected a start date and time?",
-          ),
+        text: () => t("event.edit.startInPast", "The event starts in the past."),
       },
       noDescription: {
         field: "description",
@@ -340,15 +334,16 @@ export function Edit({ event, isNew, afterSave, onCancel }: Props) {
     if (changes.descriptionNumberOfCharacters > 0) {
       checkValidity("description");
     }
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies This effect only needs to be
-    // executed if the description has changed; otherwise, it will be executed too often.
+    // This effect only needs to be executed if the description has changed;
+    // otherwise, it will be executed too often.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [changes.description]);
 
   useEffect(() => {
     // loads some resources, so calling checkValidity onChange make unexpected things
     checkValidity("startEndVenue");
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies Only run when values that get
-    // checked are changed.
+    // Only run when values that get checked are changed.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [venue, allParallelEvents]);
 
   function showRegionSelection() {
@@ -463,7 +458,7 @@ export function Edit({ event, isNew, afterSave, onCancel }: Props) {
             throw new Error("Unexpected undefined: group");
           }
           let role;
-          if (intersection(potentialUser.badges, group.editors).length > 0) {
+          if (group.hasTeamMember(potentialUser)) {
             role = "team";
           } else if (potentialUser.hasPrivilege("admin")) {
             role = "admin";
@@ -533,7 +528,7 @@ export function Edit({ event, isNew, afterSave, onCancel }: Props) {
       <div className="edit-page">
         <h3>
           {isNew
-            ? t("group.event.edit.add", "Create an event")
+            ? t("group.event.edit.add", "Create event")
             : t("group.event.edit.edit", "Edit event")}
         </h3>
         {isNew && !event.groupId && (

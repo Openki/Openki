@@ -3,7 +3,7 @@
 # Uses the official Meteor base image to install
 # dependencies and produce a self-contained bundle.
 # ─────────────────────────────────────────────
-FROM geoffreybooth/meteor-base:3.5.2 AS builder
+FROM geoffreybooth/meteor-base:3.6.1 AS builder
 
 WORKDIR /app
 # Copy only dependencies in a separate layer for faster builds
@@ -20,7 +20,7 @@ RUN meteor build --directory /build --server-only
 # Installs the production dependencies in a separate stage from the runtime stage
 # to exclude build tools from the runtime and reduce potential vulnerabilities.
 # ─────────────────────────────────────────────
-FROM node:24-trixie-slim AS deps
+FROM node:26-trixie-slim AS deps
 
 WORKDIR /app
 # Copy the compiled bundle from the builder stage
@@ -34,7 +34,7 @@ RUN npm install --omit=dev
 # Stage 3 – Runtime
 # Lean Node image that just runs the bundle.
 # ─────────────────────────────────────────────
-FROM node:24-trixie-slim AS runtime
+FROM node:26-trixie-slim AS runtime
 
 USER node
 # Required by Meteor bundles

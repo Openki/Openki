@@ -1,51 +1,31 @@
-import { Router } from "meteor/iron:router";
+import { Meteor } from "meteor/meteor";
+import { WebApp } from "meteor/webapp";
+import { check } from "meteor/check";
 
-import * as Profile from "/imports/utils/profile";
+import { StringEnum } from "/imports/utils/CustomChecks";
+import {
+  getUnsubscribeRedirectURL,
+  notificationTypes,
+  notificationUnsubscribeHandlers,
+  unsubscribeApiEndpoint,
+} from "./emails/unsubscribe-helpers";
 
 // Server only routes
 
-Router.route("profileNotificationsUnsubscribe", {
-  path: "/profile/notifications/unsubscribe/:token",
-  async action() {
-    const unsubToken = this.params.token as string;
+WebApp.handlers.get(unsubscribeApiEndpoint, async (req, res) => {
+  const { token, notificationType } = req.params;
+  check(notificationType, StringEnum(...notificationTypes));
 
-    const accepted = await Profile.Notifications.unsubscribe(unsubToken);
+  const unsubscribeHandler = notificationUnsubscribeHandlers[notificationType];
+  if (!unsubscribeHandler) {
+    throw new Meteor.Error(400, `Unsupported notification type: ${notificationType}`);
+  }
 
-    const query: { unsubscribed?: string; "unsubscribe-error"?: string } = {};
-    if (accepted) {
-      query.unsubscribed = "notifications";
-    } else {
-      query["unsubscribe-error"] = "";
-    }
+  const accepted = await unsubscribeHandler(token);
 
-    this.response.writeHead(302, {
-      Location: Router.url("profile", {}, { query }),
-    });
-
-    this.response.end();
-  },
-  where: "server",
+  res.redirect(302, getUnsubscribeRedirectURL(notificationType, accepted));
 });
 
-Router.route("profilePrivateMessagesUnsubscribe", {
-  path: "/profile/privatemessages/unsubscribe/:token",
-  async action() {
-    const unsubToken = this.params.token as string;
-
-    const accepted = await Profile.PrivateMessages.unsubscribe(unsubToken);
-
-    const query: { unsubscribed?: string; "unsubscribe-error"?: string } = {};
-    if (accepted) {
-      query.unsubscribed = "privatemessages";
-    } else {
-      query["unsubscribe-error"] = "";
-    }
-
-    this.response.writeHead(302, {
-      Location: Router.url("profile", {}, { query }),
-    });
-
-    this.response.end();
-  },
-  where: "server",
-});
+if (Meteor.isDevelopment) {
+  await import("./dev-routes");
+}

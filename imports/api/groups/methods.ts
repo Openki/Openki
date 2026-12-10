@@ -2,14 +2,15 @@ import { Match, check } from "meteor/check";
 import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
 import { i18n } from "/imports/startup/both/i18next";
-import { differenceWith, uniq, uniqBy } from "lodash-es";
+import { differenceWith, uniq, uniqBy } from "es-toolkit/compat";
 import { Random } from "meteor/random";
 
 import { Groups, Group, GroupEntity, GroupModel, GroupRolePattern, GroupRole } from "./groups";
 import { Events } from "/imports/api/events/events";
 import { Organizations } from "../organizations/organizations";
 import { Regions } from "/imports/api/regions/regions";
-import { GroupDiscussions } from "../group-discussions/group-discussions";
+import { GroupDiscussions } from "/imports/api/group-discussions/group-discussions";
+import { GroupChatMessages } from "/imports/api/group-chat-messages/group-chat-messages";
 import * as UpdateMethods from "/imports/utils/update-methods";
 import * as interestedDenormalizer from "./interestedDenormalizer";
 import * as historyDenormalizer from "./historyDenormalizer";
@@ -30,7 +31,7 @@ import { HtmlString, NotEmptyString, StringEnum, Type } from "/imports/utils/Cus
 import { OrganizationPromoters } from "/imports/utils/update-methods";
 import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
-import { ValidationError } from "meteor/mdg:validation-error";
+import { ValidationError } from "/imports/utils/validation-error";
 import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
 import { canAddToTeam, canRemoveFromTeam, canSubscribeToTeam } from "./lib/teamPermissions";
 import { predefinedRole, Role, RoleType, SystemRoles } from "/imports/api/groups/lib/Role";
@@ -122,8 +123,9 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
   /* Changes we want to perform */
   const set = {} as Mongo.OptionalId<GroupEntity>;
 
-  // validation: only allow uniq roles
-  const changedRoles = uniqGroupRole(changes.roles || []);
+  // Validation: only allow uniq roles
+  // Important: We only want to update roles when an explicit array was passed into the method
+  const changedRoles = Array.isArray(changes.roles) && uniqGroupRole(changes.roles);
   if (changedRoles) {
     if (isNew) {
       const regionRoles = await loadRoles(changes.region as string);
@@ -349,7 +351,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
     set.time_created = new Date();
     const enrichedSet = timeLastEditDenormalizer.beforeInsert(set);
 
-    groupId = await Groups.insertAsync(enrichedSet);
+    groupId = (await Groups.insertAsync(enrichedSet)) as string;
 
     await Notification.Group.record(groupId);
 
@@ -362,6 +364,9 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
     await editorsDenormalizer.updateEditors(groupId);
   } else {
     const enrichedSet = timeLastEditDenormalizer.beforeUpdate(set);
+    // This error happens because the `meteor/mongo` types only allow `string` and not `Mongo.ObjectId`
+    // for the `$set` operator. This is supported by Mongo, but not by Meteor's wrapped type.
+    // @ts-expect-error Newly surfaced type error. Keeping the runtime behavior unchanged since it works.
     await Groups.updateAsync({ _id: groupId }, { $set: enrichedSet });
 
     await historyDenormalizer.afterUpdate(groupId, user._id);
@@ -776,5 +781,6 @@ export const remove = ServerMethod("group.remove", async (groupId: string) => {
   }
   await Events.removeAsync({ groupId });
   await GroupDiscussions.removeAsync({ groupId });
+  await GroupChatMessages.removeAsync({ groupId });
   await Groups.removeAsync(groupId);
 });

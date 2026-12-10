@@ -1,3 +1,79 @@
+# v0.15.0 - 2026-11-26
+
+## Highlights
+
+- **Performance**: Page data now loads faster, making the app feel snappier to use than before.
+- **Technical modernization**: Major technical upgrade to enable upcoming improvements.
+- **UI improvements**: Changes to make the detail view of a group clearer.
+
+## Fixes
+
+- **Group propose**: Fixed a bug causing an empty page.
+- **Rummage page**: Fixed a bug causing an empty group propose dialog.
+- **Bug fixes**: Several other bug fixes and improvements.
+
+# v0.14.6 - 2026-11-23
+
+## Highlights
+
+- **Meteor update**: Update meteor to version 3.6.1.
+
+## Fixes
+
+- **Roles removing one removes all**: Fixed a problem when one custom role was removed all other custom roles get removed in the role select.
+
+# v0.14.5 - 2026-11-16
+
+## Highlights
+
+- **Improved image uploads**: Make it easier to upload images for groups and organizations.
+- **Rummage page**: Make it easier to know who is signed in, and make it easier to sign out.
+
+## Fixes
+
+- **Group members list**: Add toggle button for members' join comments to make it more intuitive that this is not a chat.
+- **Enable login again in rummage page**: Move the account task modal to the top of all layers in the rummage page.
+
+# v0.14.4 - 2026-11-14
+
+## Fixes
+
+- **Group details**: Fixed a bug where updating the group title or description accidentally deleted the group roles.
+
+# v0.14.3 - 2026-11-12
+
+## Fixes
+
+- **Rummage page**: Show linked organizations only once in the select dropdown.
+- **Updated translations**: Updated German translations.
+- **Testdata**: Demo instances now use stable links to user profiles. ([#2148](https://gitlab.com/Openki/Openki/-/merge_requests/2148))
+- **Security updates**: Updated [Node.js](https://nodejs.org/en/blog/vulnerability/november-2026-security-releases) runtime.
+
+# v0.14.2 - 2026-11-11
+
+## Fixes
+
+- **Group chat and direct messages**: Improved text wrapping, preserving the layout even for long words.
+- **Improved rummage page**: Keep the panel always open and improve the logo size.
+
+# v0.14.1 - 2026-11-11
+
+## Fixes
+
+- **Group chat message order**: New message now shown on the bottom.
+- **Rummage scrolling**: Scrolling is now possible in places where it wasn't possible before.
+
+# v0.14.0 - 2026-11-09
+
+## Highlights
+
+- **Group role chats**: Added an internal chat to each group where the coordination team members can chat with group members with specific roles.
+- **New Rummage view layout** — Add design for DO DO DO and make other organizations more visible.
+
+## Fixes
+
+- **Improve memory usage and startup time**: Reduced memory usage and improved server startup time for production environments.
+
 # v0.13.3 - 2026-10-29
 
 ## Fixes

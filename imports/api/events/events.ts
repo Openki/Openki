@@ -1,6 +1,6 @@
 import { Mongo } from "meteor/mongo";
 import { Meteor } from "meteor/meteor";
-import { intersection, assignIn, escapeRegExp } from "lodash-es";
+import { intersection, assignIn, escapeRegExp } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 
 import * as tenantDenormalizer from "./tenantDenormalizer";
@@ -33,7 +33,7 @@ export interface EventParticipant {
  */
 export type EventVenueRef = Pick<
   VenueEntity,
-  "_id" | "name" | "address" | "loc" | "level" | "editor" | "restrictedUse"
+  "_id" | "name" | "address" | "short" | "loc" | "level" | "editor" | "restrictedUse"
 >;
 
 /**
@@ -72,7 +72,7 @@ export interface EventEntity {
   endLocal: string;
   /**
    * Optional reference to a document in the Venues collection. If the `_id` field is set, the fields
-   * name, address, loc, level, editor and restrictedUse are filled from the venue document.
+   * name, address, short, loc, level, editor and restrictedUse are filled from the venue document.
    */
   venue?: EventVenue | EventVenueRef;
   /** (Where inside the building the event will take place) */
@@ -146,8 +146,20 @@ export class OEvent {
     if (!user) {
       return false;
     }
-    if (user.hasPrivilege("admin")) {
-      return true;
+    // Admins can edit all events
+    return user.hasPrivilege("admin") || this.hasTeamMember(user);
+  }
+
+  /**
+   * Check if a given user is either part of:
+   * 1) The coordination-team for the group.
+   * 2) Any teamOrganizations for the group.
+   *
+   * What makes this method unique is that it also checks teamOrganizations.
+   */
+  hasTeamMember(this: EventModel, user: UserModel | null | undefined) {
+    if (!user) {
+      return false;
     }
     return intersection(user.badges, this.editors).length > 0;
   }
@@ -283,8 +295,11 @@ export const FindParams = {
 const searchTermDelimiter = /\s+/;
 
 export class EventsCollection extends Mongo.Collection<EventEntity, EventModel> {
-  constructor() {
-    super("Events", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Events") {
+    super(name, {
       transform(event) {
         return assignIn(new OEvent(), event);
       },
@@ -298,6 +313,10 @@ export class EventsCollection extends Mongo.Collection<EventEntity, EventModel> 
     }
   }
 
+  // This type error happens because the `meteor/mongo` type for `Mongo.Collection.insertAsync()`
+  // defines its second argument as `callback: Function` which is very unspecific and doesn't match
+  // what Mongo actually expects.
+  // @ts-expect-error Newly surfaced type error. Keeping the runtime behavior unchanged since it works.
   async insertAsync(
     event: Omit<Mongo.OptionalId<EventEntity>, "tenant">,
     callback?: (err?: unknown, _id?: string) => void,

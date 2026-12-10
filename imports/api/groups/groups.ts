@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
-import { intersection, assignIn, escapeRegExp } from "lodash-es";
+import { intersection, assignIn, escapeRegExp } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 
 import { UserModel } from "/imports/api/users/users";
@@ -17,7 +17,7 @@ import { FieldSort, FieldSortPattern } from "/imports/utils/sort-spec";
 import { NotEmptyString, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue } from "/imports/utils/getLocalizedValue";
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
-import { isSameRole } from "/imports/api/groups/lib/isRole";
+import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
 import { RoleType } from "/imports/api/groups/lib/Role";
 
 export const GroupPredefinedRolePattern = {
@@ -122,15 +122,21 @@ export interface GroupEntity {
   editors: string[];
   /** (calculated) count of events still in the future for this group */
   futureEvents: number;
-  /** (calculated) next upcoming event object, only includes the _id and start field */
+  /** (calculated) next upcoming event object, a streamlined version with fewer fields */
   nextEvent: GroupNextEventRef | null;
-  /** (calculated) most recent event object, only includes the _id and start field */
+  /** (calculated) most recent event object, a streamlined version with fewer fields */
   lastEvent: GroupLastEventRef | null;
   /** (calculated) based to members.length, to support sorting by number of interested user over url params */
   interested: number;
 }
 
 export type GroupModel = Group & GroupEntity;
+
+const groupStates = {
+  upcomingEvent: "upcomingEvent",
+  resting: "resting",
+  proposal: "proposal",
+} as const;
 
 export class Group {
   members: GroupEntity["members"] = [];
@@ -143,7 +149,7 @@ export class Group {
 
   lastEvent: GroupLastEventRef | null = null;
 
-  hasState(this: GroupModel) {
+  getState(this: GroupModel): keyof typeof groupStates {
     if (this.nextEvent) {
       return "upcomingEvent";
     } else if (this.lastEvent) {
@@ -153,6 +159,10 @@ export class Group {
     }
   }
 
+  hasState(this: GroupModel, state: keyof typeof groupStates) {
+    return this.getState() === state;
+  }
+
   /**
    * Check whether a user can edit the group.
    */
@@ -160,18 +170,41 @@ export class Group {
     if (!user) {
       return false;
     }
-    return (
-      user.hasPrivilege("admin") /* Admins can edit all groups */ ||
-      intersection(user.badges, this.editors).length > 0
-    );
+
+    // Admins can edit all groups
+    return user.hasPrivilege("admin") || this.hasTeamMember(user);
   }
 
   /**
-   * Get list of members with specified role
-   * @param role like 'team'
+   * Check if a given user is either part of:
+   * 1) The coordination-team for the group.
+   * 2) Any teamOrganizations for the group.
+   *
+   * What makes this method unique is that it also checks teamOrganizations.
+   */
+  hasTeamMember(this: GroupModel, user: UserModel | null | undefined) {
+    if (!user) {
+      return false;
+    }
+    return intersection(user.badges, this.editors).length > 0;
+  }
+
+  /**
+   * Get list of members with a specific role.
    */
   membersWithRole(this: GroupModel, role: GroupRoleRef) {
     return this.members.filter((m) => m.roles.some((r) => isSameRole(r, role)));
+  }
+
+  /**
+   * Get a list of members who can access the group chat for a specific `role`.
+   *
+   * Participants include:
+   * 1) All group members with the specific `role`
+   * 2) Group members with the team role, since they should be able to read and write in all chats.
+   */
+  getGroupChatParticipants(this: GroupModel, role: GroupRoleRef): GroupMember[] {
+    return this.members.filter((m) => m.roles.some((r) => isSameRole(r, role) || isTeam(r)));
   }
 
   userHasRole(this: GroupModel, userId: string | undefined | null, role: GroupRoleRef) {
@@ -225,8 +258,11 @@ export const FindParams = {
 const searchTermDelimiter = /\s+/;
 
 export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> {
-  constructor() {
-    super("Groups", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Groups") {
+    super(name, {
       transform(group) {
         return assignIn(new Group(), group);
       },
@@ -237,6 +273,10 @@ export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> 
     }
   }
 
+  // This type error happens because the `meteor/mongo` type for `Mongo.Collection.insertAsync()`
+  // defines its second argument as `callback: Function` which is very unspecific and doesn't match
+  // what Mongo actually expects.
+  // @ts-expect-error Newly surfaced type error. Keeping the runtime behavior unchanged since it works.
   async insertAsync(
     group: Mongo.OptionalId<GroupEntity>,
     callback?: (err: unknown | undefined, id?: string) => void,
@@ -358,6 +398,8 @@ export class GroupsCollection extends Mongo.Collection<GroupEntity, GroupModel> 
         $or: [
           { name: { $regex: escapeRegExp(searchTerm), $options: "i" } },
           { description: { $regex: escapeRegExp(searchTerm), $options: "i" } },
+          /* find custom roles over the group search */
+          { "roles.label": { $regex: escapeRegExp(searchTerm), $options: "i" } },
         ],
       }));
 

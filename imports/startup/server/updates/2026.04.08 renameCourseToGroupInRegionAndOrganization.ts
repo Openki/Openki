@@ -1,9 +1,13 @@
-import { OrganizationEntity, Organizations } from "/imports/api/organizations/organizations";
-import { RegionEntity, Regions } from "/imports/api/regions/regions";
+import {
+  OrganizationEntity,
+  OrganizationsCollection,
+} from "/imports/api/organizations/organizations";
+import { RegionEntity, RegionsCollection } from "/imports/api/regions/regions";
 
 export async function update() {
   let updated = 0;
 
+  const Regions = new RegionsCollection("Regions");
   for (const originalRegion of await Regions.find().fetchAsync()) {
     const region = { ...originalRegion } as RegionEntity & {
       courseCount?: RegionEntity["groupCount"];
@@ -27,6 +31,7 @@ export async function update() {
     updated += await Regions.updateAsync(region._id, region);
   }
 
+  const Organizations = new OrganizationsCollection("Organizations");
   for (const originalOrganization of await Organizations.find().fetchAsync()) {
     const organization = { ...originalOrganization } as OrganizationEntity & {
       customCourseFields?: OrganizationEntity["customGroupFields"];

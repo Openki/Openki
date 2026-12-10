@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
-import { assignIn, escapeRegExp, chain } from "lodash-es";
+import { assignIn, escapeRegExp, uniq } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 import { PublicSettings } from "/imports/utils/PublicSettings";
 
@@ -126,8 +126,11 @@ export class VenueCollection extends Mongo.Collection<VenueEntity, VenueModel> {
     "wheelchairs",
   ] as const;
 
-  constructor() {
-    super("Venues", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Venues") {
+    super(name, {
       transform(venue) {
         return assignIn(new Venue(), venue);
       },
@@ -198,14 +201,15 @@ export class VenueCollection extends Mongo.Collection<VenueEntity, VenueModel> {
         projection: { "venue._id": 1 },
       };
 
-      const recentEvents = Events.find(findRecent, findRecentOptions).fetch();
+      const recentEvents = Events.find(findRecent, findRecentOptions).fetch() as (EventEntity & {
+        venue: { _id: string };
+      })[];
 
-      const recentLocations = chain(recentEvents)
-        .map((event) => event.venue?._id) // get ids
-        .filter((venueId) => venueId) // filter empty ids
-        .uniq() // make unique
-        .slice(0, limit || 10) // and limit it
-        .value();
+      const recentLocations = uniq(
+        recentEvents
+          .map((event) => event.venue?._id) // get ids
+          .filter((venueId) => venueId), // filter empty ids
+      ).slice(0, limit || 10); // and limit it
 
       find._id = { $in: recentLocations as string[] };
     }

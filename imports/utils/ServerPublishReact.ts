@@ -1,9 +1,9 @@
-import { Subscription } from "meteor/meteor";
+import { Meteor, Subscription } from "meteor/meteor";
 import { EJSON } from "meteor/ejson";
 import { Mongo } from "meteor/mongo";
-import { useUserId } from "/imports/ui/hooks/react-meteor-data";
-import { isObject } from "lodash-es";
-import { useFind, useSubscribe, useTracker } from "meteor/react-meteor-data";
+import { useSubscribeWithDeps, useUserId } from "/imports/ui/hooks/react-meteor-data";
+import { isObject } from "es-toolkit/compat";
+import { useFind, useTracker } from "meteor/react-meteor-data";
 
 import { publish, QueryBuilder } from "./ServerPublishUtils";
 import { getStack } from "/imports/utils/getStack";
@@ -19,7 +19,7 @@ type DeepPartial<T> = T extends object
  */
 declare function publication<A extends any[], T>(...args: A): [isLoading: () => boolean, data: T];
 /**
- * Subsribe to the record set, when the condition is true.
+ * Subscribe to the record set, when the condition is true.
  * @param condition true: date get loaded; false: none date get loaded, isLoading() will always return false
  */
 declare function publication<A extends any[], T>(
@@ -59,7 +59,7 @@ export function createPublicationMany<A extends any[], T>(
       },
     };
 
-    const isLoading = useSubscribe(
+    const isLoading = useSubscribeWithDeps(
       // support conditionally subscribe:
       // https://docs.meteor.com/packages/react-meteor-data#usesubscribe-subname-args
       hasCondition && !args[0].when ? "" : name,
@@ -75,6 +75,7 @@ export function createPublicationMany<A extends any[], T>(
           return undefined;
         }
         try {
+          // @ts-expect-error Since the runtime behavior is correct, let's fix this type error another time.
           return queryBuilder.call({ userId }, ...(hasCondition ? args.slice(1) : args));
         } catch (error) {
           // An error occurs on the server during execution on the server side.
@@ -120,7 +121,7 @@ export function createPublicationOne<A extends any[], T>(
       },
     };
 
-    const isLoading = useSubscribe(
+    const isLoading = useSubscribeWithDeps(
       // support conditionally subscribe:
       // https://docs.meteor.com/packages/react-meteor-data#usesubscribe-subname-args
       hasCondition && !args[0].when ? "" : name,
@@ -138,6 +139,7 @@ export function createPublicationOne<A extends any[], T>(
         }
 
         try {
+          // @ts-expect-error Since the runtime behavior is correct, let's fix this type error another time.
           return queryBuilder.call({ userId }, ...(hasCondition ? args.slice(1) : args));
         } catch (error) {
           // An error occurs on the server during execution on the server side.

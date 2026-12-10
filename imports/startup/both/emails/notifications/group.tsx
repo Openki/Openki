@@ -1,9 +1,8 @@
-import React from "react";
 import { check } from "meteor/check";
 import { Router } from "meteor/iron:router";
 import { Meteor } from "meteor/meteor";
 import i18next from "i18next";
-import { truncate } from "lodash-es";
+import { truncate } from "es-toolkit/compat";
 
 import { Groups } from "/imports/api/groups/groups";
 import { RegionModel, Regions } from "/imports/api/regions/regions";
@@ -70,7 +69,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
         GROUP: truncate(group.name, { length: 10 }),
       };
 
-      const subject = t("notification.group.mail.subject", "Your proposed {GROUP}", subjectvars);
+      const subject = t("notification.group.mail.subject", "Your proposal {GROUP}", subjectvars);
 
       let region: RegionModel | undefined;
       if (group.region) {

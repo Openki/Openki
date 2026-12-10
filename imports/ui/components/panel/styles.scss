@@ -1,5 +1,5 @@
 @use "sass:color";
-@import "{}/imports/ui/stylesheets/variables/index";
+@import "/imports/ui/stylesheets/variables/index";
 
 $transition-duration: 0.35s;
 
@@ -115,11 +115,11 @@ $transition-duration: 0.35s;
 
 .panel .card-header {
   transition: all $transition-duration;
-  height: 260px;
+  height: 260px !important;
 }
 
 .panel .panel-animation .card-header {
-  height: 320px;
+  height: 320px !important;
 }
 
 .panel .modal-backdrop {

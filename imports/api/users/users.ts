@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
-import { assignIn } from "lodash-es";
+import { assignIn } from "es-toolkit/compat";
 
 export type UserPrivilege = "admin" | "visitor";
 
@@ -103,10 +103,10 @@ export interface UserEntity extends Meteor.User {
   theme?: "light" | "system" | "dark";
   /**
    * (calculated) union of user's id and organization ids for permission checking, calculated by
-   * updateBadges()
+   * updateOrganizationsAndBadges()
    */
   badges: string[];
-  /** (calculated) List of organizations the user is a member of, calculated by updateBadges() */
+  /** (calculated) List of organizations the user is a member of, calculated by updateOrganizationsAndBadges() */
   organizations: string[];
 
   /** (calculated) List of venues the user is a editor of */
@@ -168,8 +168,25 @@ export class User {
   }
 }
 
+/**
+ * Our Users collection extended with custom properties and methods.
+ *
+ * To get the correct type from Users collection, try to use `Users` instead of `Meteor.users`.
+ * This is needed because we can not override `var users` declared inside the `Meteor namespace`.
+ * Not ideal, but using the `Users` collection directly is more explicit anyway.
+ */
 export const Users = Meteor.users as unknown as Mongo.Collection<UserEntity, UserModel>;
 
 (Users as any)._transform = function (user: UserEntity) {
   return assignIn(new User(), user);
 };
+
+declare module "meteor/meteor" {
+  // oxlint-disable-next-line no-namespace no-shadow
+  namespace Meteor {
+    function user(options?: { fields?: Mongo.FieldSpecifier | undefined }): UserModel | null;
+    function userAsync(options?: {
+      fields?: Mongo.FieldSpecifier | undefined;
+    }): Promise<UserModel | null>;
+  }
+}

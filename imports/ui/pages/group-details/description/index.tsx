@@ -1,4 +1,3 @@
-import React from "react";
 import { GroupModel } from "/imports/api/groups/groups";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { PublicSettings } from "/imports/utils/PublicSettings";
@@ -50,7 +49,7 @@ export function Description({
       {group?.editableBy(user) ? (
         <Editable {...editableDescription} onStartEditing={onStartEditing} />
       ) : (
-        <p dangerouslySetInnerHTML={{ __html: group.description || "" }}></p>
+        <div dangerouslySetInnerHTML={{ __html: group.description || "" }}></div>
       )}
     </div>
   );

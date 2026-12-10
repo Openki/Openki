@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "/imports/ui/hooks/react-meteor-router";
-import { take } from "lodash-es";
+import { take } from "es-toolkit/compat";
 
 import { Groups, FindFilter } from "/imports/api/groups/groups";
 
@@ -93,7 +93,5 @@ export function GroupListPage() {
 }
 
 // for Blaze
-
-import "./template.html";
 
 Template.registerHelper("GroupListPage", () => GroupListPage);

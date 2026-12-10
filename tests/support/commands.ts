@@ -1,4 +1,58 @@
-// Custom Cypress Commands für Meteor from https://blog.meteor.com/testing-a-meteor-app-with-cypress-bfb3d3c6ed6f
+import { Meteor } from "meteor/meteor";
+import { DDP } from "meteor/ddp-client";
+
+// Custom Cypress Commands for Meteor from https://blog.meteor.com/testing-a-meteor-app-with-cypress-bfb3d3c6ed6f
+
+// Add types for our custom Cypress commands
+declare global {
+  // oxlint-disable-next-line no-namespace
+  namespace Cypress {
+    interface Chainable<Subject = any, T = any> {
+      getById(
+        selector: string,
+        options?: Partial<Loggable & Timeoutable & Withinable & Shadow>,
+      ): Chainable<JQuery<HTMLElement>>;
+      getMeteor(): Chainable<any>;
+      allSubscriptionsReady(options?: Partial<Loggable & Timeoutable>): Chainable<boolean>;
+      callMethod<T = any>(method: string, ...params: any[]): Chainable<T>;
+      callMethodAsync<T = any>(method: string, ...params: any[]): Chainable<T>;
+      /**
+       * Use this to call Meteor methods where you don't care about the result.
+       *
+       * @param method Name of a Meteor method.
+       * @param params Arguments to pass to the method.
+       */
+      callMethodAndIgnoreErrors<T = any>(method: string, ...params: any[]): Chainable<T>;
+      /**
+       * Use this to call a Meteor method and assert that it fails.
+       *
+       * Useful to test error states and validation for invalid input.
+       *
+       * @param method Name of a Meteor method.
+       * @param params Arguments to pass to the method.
+       */
+      expectCallMethodThrowsError<T = any>(method: string, ...params: any[]): Chainable<T>;
+      testSubscription(
+        publication: string,
+        ...args: unknown[]
+      ): Chainable<{ subscription: Meteor.SubscriptionHandle; Meteor: any }>;
+      logout(): Chainable<void>;
+      login(username: string, password?: string): Chainable<void>;
+      visitOpenki(
+        url?: string,
+        state?:
+          | { locale?: string | undefined; region?: string | undefined }
+          | { username: string; password?: string | undefined },
+      ): Chainable<void>;
+      mount(component: string, props?: Record<string, any>): Chainable<void>;
+    }
+  }
+
+  interface Window {
+    Meteor: typeof Meteor;
+    DDP: typeof DDP;
+  }
+}
 
 // Get DOM elements by id. this command adds the prefix "data-test".
 Cypress.Commands.add("getById", (selector, ...args) => {
@@ -54,6 +108,48 @@ Cypress.Commands.add("callMethod", (method: string, ...params: any[]) => {
     });
   });
 });
+
+Cypress.Commands.add("callMethodAsync", (method: string, ...params: any[]) => {
+  return cy.getMeteor().then((Meteor) => {
+    Cypress.log({
+      name: "callMethodAsync",
+      consoleProps: () => ({ name: method, params }),
+    });
+
+    return Meteor.callAsync(method, ...params)
+      .then((result: unknown) => {
+        console.log(`%c${method}`, "color: red; font-style: italic;", result);
+        return result;
+      })
+      .catch((err: unknown) => {
+        console.error(err);
+        throw new Error("Failed callMethodAsync", { cause: err });
+      });
+  });
+});
+
+Cypress.Commands.add("callMethodAndIgnoreErrors", (method: string, ...params: any[]) => {
+  return cy.getMeteor().then((Meteor) => {
+    Cypress.log({
+      name: "callMethodAndIgnoreErrors",
+      consoleProps: () => ({ name: method, params }),
+    });
+
+    return Meteor.callAsync(method, ...params)
+      .then((result: unknown) => {
+        console.log(`%c${method}`, "color: red; font-style: italic;", result);
+        return result;
+      })
+      .catch((error: unknown) => {
+        console.log(
+          `Ignoring error from method: %c${method}`,
+          "color: red; font-style: italic;",
+          error,
+        );
+      });
+  });
+});
+
 Cypress.Commands.add("expectCallMethodThrowsError", (method: string, ...params: any[]) => {
   return cy.getMeteor().then((Meteor) => {
     Cypress.log({
@@ -61,15 +157,33 @@ Cypress.Commands.add("expectCallMethodThrowsError", (method: string, ...params: 
       consoleProps: () => ({ name: method, params }),
     });
 
-    return new Promise((resolve, reject) => {
-      Meteor.call(method, ...params, (err: unknown) => {
-        console.log(`%c${method}`, "color: red; font-style: italic;", err);
-        if (err) {
-          resolve(err);
-          return;
-        }
-        reject(new Error(`Expected ${method} to fail`));
-      });
+    return new Cypress.Promise((resolve, reject) => {
+      console.log(`%c${method}`, "color: red; font-style: italic;");
+      // By using Meteor.callAsync(), we make sure Cypress doesn't treat our expected and intentional
+      // errors as if they were unhandled. This is needed to make this helper work as intended.
+      Meteor.callAsync(method, ...params)
+        .then(() => {
+          reject(new Error(`Expected ${method} to fail`));
+        })
+        .catch((error: unknown) => {
+          console.log(`Ignoring expected error when calling ${method}:`);
+          resolve(error);
+        });
+    });
+  });
+});
+
+Cypress.Commands.add("testSubscription", (publication: string, ...args: unknown[]) => {
+  return cy.getMeteor().then((Meteor) => {
+    Cypress.log({
+      name: "testSubscription",
+      consoleProps: () => ({ name: publication, args }),
+    });
+
+    const subscription = Meteor.subscribe(publication, ...args) as Meteor.SubscriptionHandle;
+
+    return cy.allSubscriptionsReady().then(() => {
+      return { subscription, Meteor };
     });
   });
 });
@@ -155,33 +269,6 @@ Cypress.Commands.add("mount", (component: string, props: Record<string, any> = {
   cy.allSubscriptionsReady();
 });
 
-// add types
-
-declare global {
-  // oxlint-disable-next-line no-namespace
-  namespace Cypress {
-    interface Chainable<Subject = any, T = any> {
-      getById(
-        selector: string,
-        options?: Partial<Loggable & Timeoutable & Withinable & Shadow>,
-      ): Chainable<JQuery<HTMLElement>>;
-      getMeteor(): Chainable<any>;
-      allSubscriptionsReady(options?: Partial<Loggable & Timeoutable>): Chainable<boolean>;
-      callMethod<T = any>(method: string, ...params: any[]): Chainable<T>;
-      expectCallMethodThrowsError<T = any>(method: string, ...params: any[]): Chainable<T>;
-      logout(): Chainable<void>;
-      login(username: string, password?: string): Chainable<void>;
-      visitOpenki(
-        url?: string,
-        state?:
-          | { locale?: string | undefined; region?: string | undefined }
-          | { username: string; password?: string | undefined },
-      ): Chainable<void>;
-      mount(component: string, props?: Record<string, any>): Chainable<void>;
-    }
-  }
-}
-
 // Mark this as an ES module
-// oxlint-disable-next-line unicorn/require-module-specifiers
+// oxlint-disable-next-line unicorn/require-module-specifiers typescript/no-useless-empty-export
 export {};

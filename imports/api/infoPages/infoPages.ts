@@ -31,8 +31,11 @@ Openki ist eine offene Bildungsplattform.`
  */
 
 export class InfoPagesCollection extends Mongo.Collection<InfoPagesEntity> {
-  constructor() {
-    super("InfoPages");
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "InfoPages") {
+    super(name);
 
     if (Meteor.isServer && runBackgroundTasks) {
       this.createIndex({ slug: 1, locale: 1, accuracy: -1 });

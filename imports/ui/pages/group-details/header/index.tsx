@@ -1,8 +1,9 @@
-import React from "react";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { useTranslation } from "react-i18next";
+import { difference } from "es-toolkit";
 
 import * as Alert from "/imports/api/alerts/alert";
+import { useDetails as useRegionDetails } from "/imports/api/regions/publications";
 import * as GroupsMethods from "/imports/api/groups/methods";
 import { GroupModel } from "/imports/api/groups/groups";
 
@@ -11,7 +12,7 @@ import { InternalIndicator } from "/imports/ui/components/internal-indicator";
 import { SingleEventIndicator } from "/imports/ui/components/single-event-indicator";
 import { Tag } from "/imports/ui/components/regions/tag";
 
-import { OrganizationList } from "../../../components/groups/display/organization-list";
+import { OrganizationList } from "../../../components/organization-list";
 
 import "./styles.scss";
 
@@ -41,27 +42,20 @@ export function Header({ group }: { group: GroupModel }) {
     },
   };
 
-  function detailsHeaderAttr() {
-    const src = group?.publicUrlForDetailsImage();
-    if (!src) {
-      return {};
-    }
-
-    return {
-      style: {
-        backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('${src}')`,
-        backgroundPosition: "center",
-        backgroundSize: "cover",
-      },
-    };
-  }
-
   return (
-    <div className="details-header" {...detailsHeaderAttr()}>
+    <div className="details-header">
+      {group?.publicUrlForDetailsImage() && (
+        <div
+          className="bg-img-cover h-[150px] md:h-[300px]"
+          style={{
+            backgroundImage: `url('${group?.publicUrlForDetailsImage()}')`,
+          }}
+        />
+      )}
       {group.internal && <InternalIndicator />}
       {group.singleEvent && <SingleEventIndicator />}
       <div className="details-header-tags">
-        {group.hasState() === "proposal" && (
+        {group.hasState("proposal") && (
           <div className="proposal-tag">
             <i className="fa-regular fa-lightbulb fa-fw" />
             {t("group.details.is-proposalTag", "Proposal")}
@@ -76,7 +70,104 @@ export function Header({ group }: { group: GroupModel }) {
           <h2 className="fw-bold mt-0">{group.name}</h2>
         )}
       </div>
-      <OrganizationList group={group} />
+      <GroupOrganizationList group={group} />
     </div>
+  );
+}
+
+export function GroupOrganizationList({ group }: { group: GroupModel }) {
+  const user = useUser();
+  const { t } = useTranslation();
+
+  const [isRegionLoading, region] = useRegionDetails(group.region);
+
+  if (isRegionLoading()) {
+    return null;
+  }
+
+  const visibleOrganizations = group.organizations.filter(
+    (organizationId) =>
+      !(
+        // hide organization where are from the region set
+        region?.defaultTeamOrganizations?.includes(organizationId) &&
+        // when user ist not member of the organization or a editor
+        !user?.canPromoteWith(organizationId) &&
+        !group.editableBy(user)
+      ),
+  );
+
+  function isTeam(id: string) {
+    return group.teamOrganizations.includes(id);
+  }
+
+  const organizations = visibleOrganizations
+    .filter((o) => !isTeam(o))
+    .map((o) => ({ id: o, readonly: false }));
+  const teamOrganizations = visibleOrganizations
+    .filter(isTeam)
+    .map((o) => ({ id: o, readonly: false }));
+  const organizationsToAdd = (user && difference(user.organizations, visibleOrganizations)) || [];
+
+  return (
+    <OrganizationList
+      user={user ?? undefined}
+      userIsEditor={group.editableBy(user)}
+      organizationsToAdd={organizationsToAdd}
+      onAdd={async (organizationId) => {
+        try {
+          await GroupsMethods.promote(group._id, organizationId, true);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t("groups.organizationList.organizationAdded.error", "Adding failed"),
+          );
+        }
+      }}
+      organizations={organizations}
+      onRemove={async (organizationId) => {
+        try {
+          await GroupsMethods.promote(group._id, organizationId, false);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t("group.organizationList.remove.organizationRemoved.error", "Removing failed"),
+          );
+        }
+      }}
+      teamOrganizations={teamOrganizations}
+      teamTooltip={t("group.organizationList.title.organizedBy", {
+        GROUP: group.name,
+      })}
+      makeTeamConfirmHint={t(
+        "group.organizationList.confirmOrgNotes",
+        "All members of the organization will be able to edit the group and create new events for it.",
+      )}
+      onMakeTeam={async (organizationId) => {
+        try {
+          await GroupsMethods.editing(group._id, organizationId, true);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t(
+              "group.organizationList.makeTeam.membersCanEditGroup.error",
+              "Failed to give editing rights",
+            ),
+          );
+        }
+      }}
+      onRemoveTeam={async (organizationId) => {
+        try {
+          await GroupsMethods.editing(group._id, organizationId, false);
+        } catch (err) {
+          Alert.serverError(
+            err,
+            t(
+              "group.organizationList.removeTeam.membersCanNoLongerEditGroup.error",
+              "Failed to remove coordination-organization status",
+            ),
+          );
+        }
+      }}
+    />
   );
 }

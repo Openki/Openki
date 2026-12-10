@@ -1,9 +1,9 @@
-import React, { JSX } from "react";
+import { JSX } from "react";
 import { check } from "meteor/check";
 import { Router } from "meteor/iron:router";
 import { Meteor } from "meteor/meteor";
 import i18next from "i18next";
-import { chain, truncate } from "lodash-es";
+import { uniq, truncate } from "es-toolkit/compat";
 
 import { Groups } from "/imports/api/groups/groups";
 import { Organizations } from "/imports/api/organizations/organizations";
@@ -14,7 +14,7 @@ import { Model as NotificationModel } from "../notification";
 import { OrganizationGroup, Props } from "../../../../emails/notifications/OrganizationGroup";
 
 import { getSiteName } from "/imports/utils/getSiteName";
-import { ReactJoin } from "/imports/utils/ReactJoin";
+import { reactJoin } from "../../../../utils/reactJoin";
 
 export const ModelName = "Organization.Group";
 
@@ -36,14 +36,12 @@ export async function record(groupId: string) {
     throw new Meteor.Error(`No group entry for ${groupId}`);
   }
 
-  const recipients = chain(
-    await Organizations.find({ _id: { $in: group.teamOrganizations } }).mapAsync((o) => o.members),
-  )
-    .flatten()
-    .filter((m) => m.notify)
-    .map((m) => m.user)
-    .uniq()
-    .value();
+  const recipients = uniq(
+    (await Organizations.find({ _id: { $in: group.teamOrganizations } }).mapAsync((o) => o.members))
+      .flat()
+      .filter((m) => m.notify)
+      .map((m) => m.user),
+  );
 
   const body: Body = {
     groupId: group._id,
@@ -114,7 +112,7 @@ export async function Model({ body }: { body: Body }): Promise<NotificationModel
       return {
         group: <a href={groupLink}>{group.name}</a>,
         groupDescription: group.description || "",
-        organizations: ReactJoin(
+        organizations: reactJoin(
           recipientsOrganizations.map((organization) => (
             <a
               key={organization._id}

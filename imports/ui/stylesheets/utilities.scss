@@ -25,18 +25,35 @@ $utilities: map.merge(
         grabbing: grabbing,
       ),
     ),
+    "width": (
+      property: width,
+      class: w,
+      values:
+        map.merge(
+          // Extend with existing Bootstrap values
+          map.get(map.get($utilities, "width"), "values"),
+          (
+            max-content: max-content,
+          )
+        ),
+    ),
     "max-h": (
       property: max-height,
       class: max-h,
       values: (
         none: none,
+        50vh: 50vh,
+        75vh: 75vh,
       ),
     ),
     "min-h": (
       property: min-height,
       class: min-h,
       values: (
+        full: 100%,
         \[2lh\]: 2lh,
+        \[3lh\]: 3lh,
+        \[5lh\]: 5lh,
       ),
     ),
     "max-w": (
@@ -89,6 +106,28 @@ $utilities: map.merge(
           )
         ),
     ),
+    "overflow-anchor": (
+      property: overflow-anchor,
+      class: overflow-anchor,
+      values: (
+        none: none,
+        auto: auto,
+      ),
+    ),
+    "overflow-wrap": (
+      property: overflow-wrap,
+      class: overflow-wrap,
+      values: (
+        break-word: break-word,
+      ),
+    ),
+    "word-break": (
+      property: word-break,
+      class: word-break,
+      values: (
+        break-all: break-all,
+      ),
+    ),
   )
 );
 
@@ -108,9 +147,25 @@ $utilities: map.merge(
   @include ellipsis-multiline(4);
 }
 
+.pointer-events-none {
+  pointer-events: none;
+}
+
 /* stylelint-disable-next-line selector-class-pattern */
 .w-\[1em\] {
   width: 1em;
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+.h-\[150px\] {
+  height: 150px;
+}
+
+@include media-breakpoint-up(md) {
+  /* stylelint-disable-next-line selector-class-pattern */
+  .md\:h-\[300px\] {
+    height: 300px;
+  }
 }
 
 .shadow-md {
@@ -121,6 +176,14 @@ $utilities: map.merge(
   @include ellipsis;
 }
 
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
 // Optional Bootstrap Utilities
 /* stylelint-disable-next-line no-invalid-position-at-import-rule */
-@import "{}/node_modules/bootstrap/scss/utilities/api";
+@import "/node_modules/bootstrap/scss/utilities/api";

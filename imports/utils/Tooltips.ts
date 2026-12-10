@@ -25,7 +25,9 @@ function create(target: ParentNode) {
       return;
     }
 
-    Tooltip.getOrCreateInstance(tooltipTriggerEl, { html: true });
+    // using animation: false prevent crashes, when a tooltip trigger get removed while a tooltip hides
+    // https://github.com/twbs/bootstrap/issues/37474
+    Tooltip.getOrCreateInstance(tooltipTriggerEl, { html: true, animation: false });
   });
 }
 
@@ -37,7 +39,9 @@ function update(target: ParentNode) {
     }
 
     Tooltip.getInstance(tooltipTriggerEl)?.dispose();
-    Tooltip.getOrCreateInstance(tooltipTriggerEl, { html: true });
+    // using animation: false prevent crashes, when a tooltip trigger get removed while a tooltip hides
+    // https://github.com/twbs/bootstrap/issues/37474
+    Tooltip.getOrCreateInstance(tooltipTriggerEl, { html: true, animation: false });
   });
 }
 

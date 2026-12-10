@@ -1,8 +1,9 @@
-import { Groups } from "/imports/api/groups/groups";
+import { GroupsCollection } from "/imports/api/groups/groups";
 
 export async function update() {
   let updated = 0;
 
+  const Groups = new GroupsCollection("Groups");
   for (const originalGroup of await Groups.find().fetchAsync()) {
     const group = { ...originalGroup };
 

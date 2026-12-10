@@ -1,10 +1,15 @@
 @use "sass:color";
-@import "{}/imports/ui/stylesheets/variables/index";
+@import "/imports/ui/stylesheets/variables/index";
 
 .shareon {
   vertical-align: middle;
 }
 
 .shareon .web-share {
-  background-color: $primary;
+  background-color: $success;
+  color: $black;
+
+  &::before {
+    filter: invert(1);
+  }
 }

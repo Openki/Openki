@@ -1,20 +1,19 @@
 import type { JSX } from "react";
-import { i18n } from "i18next";
+import type i18next from "i18next";
 import { useTranslation } from "react-i18next";
-import { upperFirst } from "lodash-es";
+import { upperFirst } from "es-toolkit/compat";
 
 import { getLocalizedValue } from "/imports/utils/getLocalizedValue";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 import { ReactElement } from "react-markdown/lib/react-markdown";
 import { PrimitiveType } from "intl-messageformat";
-import { $Dictionary } from "i18next/typescript/helpers";
 import { RoleType } from "/imports/api/groups/lib/Role";
 
 export type Role =
   | { id: RoleEntity["id"]; type: typeof RoleType.Predefined }
   | { label: string; type: typeof RoleType.Custom };
 
-export function getRoleDisplay(i18n: i18n, roles: RoleEntity[]) {
+export function getRoleDisplay(i18n: typeof i18next, roles: RoleEntity[]) {
   function getTranslation(
     role: Role,
     key: keyof NonNullable<RoleEntity["translations"]>,
@@ -56,8 +55,10 @@ export function getRoleDisplay(i18n: i18n, roles: RoleEntity[]) {
           const roleKey = `${role.id}.${key}`;
           if (i18n.exists(`roles:${roleKey}`)) {
             return variables
-              ? i18n.t(`roles:${roleKey}`, variables as $Dictionary)
-              : i18n.t(`roles:${roleKey}`);
+              ? // @ts-expect-error We could add better types for variables
+                i18n.t(`roles:${roleKey}`, variables as TOptions)
+              : // @ts-expect-error This roleKey could be narrowed to only include the keys that should not have variables.
+                i18n.t(`roles:${roleKey}`);
           }
 
           // (3) No translation found, just fallback to a generic string. Using short to build the
@@ -162,6 +163,12 @@ export function getRoleDisplay(i18n: i18n, roles: RoleEntity[]) {
   };
 }
 
+/**
+ * Get i18n formatting helpers for roles.
+ *
+ * @param roles The roles to format. Pass an empty array if you only need to format `GroupCustomRole`s,
+ * since custom group roles include their own labels.
+ */
 export function useRoleDisplay(roles: RoleEntity[]) {
   const { i18n } = useTranslation();
 

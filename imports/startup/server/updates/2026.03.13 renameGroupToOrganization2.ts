@@ -1,7 +1,7 @@
-import { GroupEntity, Groups } from "/imports/api/groups/groups";
-import { EventEntity, Events } from "/imports/api/events/events";
-import { RegionEntity, Regions } from "/imports/api/regions/regions";
-import { VenueEntity, Venues } from "/imports/api/venues/venues";
+import { GroupEntity, GroupsCollection } from "/imports/api/groups/groups";
+import { EventEntity, EventsCollection } from "/imports/api/events/events";
+import { RegionEntity, RegionsCollection } from "/imports/api/regions/regions";
+import { VenueCollection, VenueEntity } from "/imports/api/venues/venues";
 import { UserEntity, Users } from "/imports/api/users/users";
 
 export async function update() {
@@ -20,6 +20,7 @@ export async function update() {
     updated += await Users.updateAsync(user._id, user);
   }
 
+  const Venues = new VenueCollection("Venues");
   for (const originalVenue of await Venues.find().fetchAsync()) {
     const venue = { ...originalVenue } as VenueEntity & {
       editGroup?: VenueEntity["editOrganization"];
@@ -33,6 +34,7 @@ export async function update() {
     updated += await Venues.updateAsync(venue._id, venue);
   }
 
+  const Regions = new RegionsCollection("Regions");
   for (const originalRegion of await Regions.find().fetchAsync()) {
     const region = { ...originalRegion } as RegionEntity & {
       featuredGroup?: RegionEntity["featuredOrganization"];
@@ -46,6 +48,7 @@ export async function update() {
     updated += await Regions.updateAsync(region._id, region);
   }
 
+  const Events = new EventsCollection("Events");
   for (const originalEvent of await Events.find().fetchAsync()) {
     const event = { ...originalEvent } as EventEntity & {
       groups?: EventEntity["organizations"];
@@ -59,6 +62,7 @@ export async function update() {
     updated += await Events.updateAsync(event._id, event);
   }
 
+  const Groups = new GroupsCollection("Groups");
   for (const originalGroup of await Groups.find().fetchAsync()) {
     const group = { ...originalGroup } as GroupEntity & {
       groups?: GroupEntity["organizations"];

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Router } from "meteor/iron:router";
 import { useUser } from "meteor/react-meteor-accounts";
 import { useTranslation } from "react-i18next";
@@ -151,6 +151,7 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
   const showControls = !organization.isNew();
 
   const editableNameAttr: EditableProps = {
+    className: "fs-1",
     text: organization.name,
     multiline: false,
     placeholder: t(
@@ -171,6 +172,7 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
   };
 
   const editableShortAttr: EditableProps = {
+    className: "fs-4",
     text: organization.short,
     multiline: false,
     placeholder: t("organization.short.placeholder", "Abbreviation"),
@@ -240,8 +242,8 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
           <h2>{t("organizationDetails.titleNew", "Create new organization")}</h2>
         )}
         <div className="page-component organization-details">
-          <div className="organization-details-titlebar clearfix">
-            {t("organizationDetails.organization", "Organization")}
+          <div className="clearfix">
+            {canEdit && t("organizationDetails.organization", "Your organization")}
 
             {isFeatured() && (
               <>
@@ -278,7 +280,7 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
           </div>
           <div
             className={cx(
-              "details-header organization-details-header clearfix",
+              "clearfix d-md-flex gap-5 align-items-end",
               organization.logoUrl && "has-logo",
               canEdit && "is-editable",
             )}
@@ -288,20 +290,20 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
                 <img src={organization.publicLogoUrl()} />
               </div>
             )}
-            <div className="organization-details-name">
+            <div className="organization-details-name fs-1">
               {canEdit ? <Editable {...editableNameAttr} /> : organization.name}
             </div>{" "}
-            <div className="organization-details-short">
-              {canEdit ? <Editable {...editableShortAttr} /> : organization.short}
+            <div className="organization-details-short ms-3">
+              {canEdit && (
+                <Editable
+                  label={t("organization.details.abbreviation", "Abbreviation:")}
+                  {...editableShortAttr}
+                />
+              )}
             </div>
           </div>
           <div className="details-body organization-details-body">
-            <div
-              className={cx(
-                "details-content organization-details-content",
-                !!errors.all && "has-error",
-              )}
-            >
+            <div className={cx(!!errors.all && "has-error")}>
               <div className="organization-details-claim">
                 {canEdit ? <Editable {...editableClaimAttr} /> : organization.claim}
               </div>
@@ -355,7 +357,5 @@ export function OrganizationDetailsPage({ groupQuery, organization, showGroups }
 }
 
 // for Blaze
-
-import "./template.html";
 
 Template.registerHelper("OrganizationDetailsPage", () => OrganizationDetailsPage);

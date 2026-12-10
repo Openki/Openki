@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Router } from "meteor/iron:router";
+import { Meteor } from "meteor/meteor";
 
 import type { DirectMessage } from "/imports/api/emails/publications";
 import { cx } from "/imports/utils/cx";
@@ -57,7 +58,9 @@ export function PreviousDirectMessages({
                     wasSentByCurrentUser ? "bg-primary-subtle" : "bg-secondary",
                   )}
                 >
-                  <div className="whitespace-pre-line text-dark">{body.message}</div>
+                  <div className="whitespace-pre-line word-break-break-all overflow-wrap-break-word text-dark">
+                    {body.message}
+                  </div>
 
                   <time
                     dateTime={ts.toISOString()}

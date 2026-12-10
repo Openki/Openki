@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { take } from "lodash-es";
+import { useState } from "react";
+import { take } from "es-toolkit/compat";
 import { Router } from "meteor/iron:router";
 import moment from "moment";
 import { useTranslation } from "react-i18next";
@@ -138,7 +138,5 @@ export function EventsPage(props: Record<string, string>) {
 }
 
 // for Blaze
-
-import "./template.html";
 
 Template.registerHelper("FrameEventsPage", () => EventsPage);

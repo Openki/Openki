@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import React, { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import scrollIntoView from "scroll-into-view-if-needed";
 
 import { ScrollBarHelper } from "/imports/startup/client/bootstrap";
@@ -158,8 +158,10 @@ export function Panel({
           ref={fullRef}
           className="position-relative"
           style={{
-            /* special case for draggable: 86400000 is the top z-index over all cards */
-            zIndex: 86400000,
+            /* special case for draggable: 86400000 is the top z-index over all cards and
+               add some extra 10 so there some index between.
+            */
+            zIndex: 86400010,
           }}
         >
           <div className="panel-full-bg overflow-auto smooth-scroll" onClick={handleClose}>
@@ -174,9 +176,8 @@ export function Panel({
               </div>
               {!inIframe && (
                 // add some height to prevent overlapping screen keyboard on the our touch screens
-                /* oxlint-disable-next-line jsx-a11y/click-events-have-key-events
-                   jsx-a11y/no-static-element-interactions This element is not needed for keyboard only user
-                */
+                // This element is not needed for keyboard only user
+                // oxlint-disable-next-line jsx-a11y/click-events-have-key-events jsx-a11y/no-static-element-interactions
                 <div style={{ height: "370px" }} onClick={handleClose}></div>
               )}{" "}
             </div>

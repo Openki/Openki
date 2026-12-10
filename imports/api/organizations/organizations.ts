@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import { Mongo } from "meteor/mongo";
 import { Match, check } from "meteor/check";
-import { assignIn } from "lodash-es";
+import { assignIn } from "es-toolkit/compat";
 
 import { UserModel } from "/imports/api/users/users";
 import { VenueEntity } from "/imports/api/venues/venues";
@@ -156,8 +156,11 @@ export class OrganizationsCollection extends Mongo.Collection<
   OrganizationEntity,
   OrganizationModel
 > {
-  constructor() {
-    super("Organizations", {
+  /**
+   * @param name The name of the collection in the database. Only change when you really now what you do. Currently it is only needed for old db migration updates. To deal with renaming database collections.
+   */
+  constructor(name = "Organizations") {
+    super(name, {
       transform(tenant) {
         return assignIn(new Organization(), tenant);
       },
