@@ -7,7 +7,7 @@ import { LocalizedValue, LocalizedValuePattern } from "/imports/utils/getLocaliz
 import { SystemRoles } from "/imports/api/groups/lib/Role";
 
 export const RoleEntityPattern = {
-  /** A unique name for the role, e.g. "team". This is used to connect the role with i18n strings */
+  /** A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
   id: String,
 
   appearance: {
@@ -117,7 +117,7 @@ export const RoleEntityPattern = {
     editable: Match.Maybe(Boolean),
 
     /**
-     * All member of this role have a chat together.
+     * All members of this role have a chat together.
      * @default false
      */
     hasChat: Match.Maybe(Boolean),
@@ -137,8 +137,8 @@ export const RoleEntityPattern = {
       ),
 
       /**
-       * This role is given to a user when they propose a new group. 
-       * `behavior.preset` needs also be `true` to get this working. 
+       * This role is given to a user when they propose a new group.
+       * `behavior.preset` needs also be `true` to get this working.
        * @default false
        */
       onPropose: Match.Maybe(Boolean),
@@ -180,13 +180,14 @@ export const RoleEntityPattern = {
     editGroup: Match.Maybe(Boolean),
 
     /**
-     * Member of this role can delete other users posts.
+     * Members of this role can delete posts of other users in the group discussion.
      * @default false
      */
     moderateDiscussion: Match.Maybe(Boolean),
 
     /**
-     * Send a message to all members of a group.
+     * Members of this role can send a message to all members of a group or to all participants
+     * in an event.
      * @default false
      */
     notifyAllMembers: Match.Maybe(Boolean),
@@ -198,10 +199,10 @@ export const RoleEntityPattern = {
     accessAllChats: Match.Maybe(Boolean),
 
     /**
-     * Members of this role can assign other users to those roles. Use with caution: Depending on 
-     * the settings, users may be able to grant themselves additional permissions by assigning 
+     * Members of this role can assign other users to those roles. Use with caution: Depending on
+     * the settings, users may be able to grant themselves additional permissions by assigning
      * themselves the role.
-     * 
+     *
      * For all custom roles use "CustomRole".
      */
     assignRoles: Match.Optional([String]),
@@ -319,13 +320,23 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
   matomo: Match.Maybe(
     Match.OneOf(
       {
+        /** Path to the matomo js script. */
         jsPath: String,
+        /** Path to the matomo php tracker. */
         phpPath: String,
       },
       {
         url: String,
         site: Match.Integer,
+        /**
+         * Path to the matomo js script, appended to the "url" setting.
+         * @default "js/"
+         */
         jsPath: String,
+        /**
+         * Path to the matomo php tracker, appended to the "url" setting.
+         * @default "js/"
+         */
         phpPath: String,
       },
     ),
