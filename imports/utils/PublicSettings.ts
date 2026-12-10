@@ -571,7 +571,15 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
       }),
     },
   ]),
-  /** Default roles for all regions which can be overwritten per region via the `Region.roles` property */
+  /** 
+   * Default roles for all regions which can be overwritten per region via the `Region.roles` property 
+   * 
+   * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
+   * the only exception is the `editGroup` permission, which does not take effect until the next 
+   * denormalization. See: `updateDbCacheSchedule` setting
+   * 
+   * Please don't hesitate to contact us if you need help or more information: support[at]openki.net
+   */
   defaultRoles: [RoleEntityPattern],
 
   /** @default [] */

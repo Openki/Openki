@@ -363,7 +363,13 @@
       },
     ],
 
-    /* Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property */
+    /* 
+     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property 
+     *
+     * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
+     * the only exception is the `editGroup` permission, which does not take effect until the next 
+     * denormalization. See: `updateDbCacheSchedule` setting
+     */
     "defaultRoles": [
       {
         /* A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
