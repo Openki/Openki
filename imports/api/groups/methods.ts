@@ -708,6 +708,39 @@ export const unsubscribeFromRole = ServerMethod(
   },
 );
 
+/**
+ * Unsubscribe the user from all roles of the group, e.g. by following the
+ * unsubscribe link in a notification email.
+ */
+export const unsubscribeFromAllRoles = ServerMethod(
+  "group.unsubscribeFromAllRoles",
+  async (groupId: string) => {
+    check(groupId, NotEmptyString());
+
+    const userId = Meteor.userId();
+    if (!userId) {
+      throw new Meteor.Error(401, "please log in");
+    }
+
+    const group = await loadGroup(groupId);
+
+    const member = group.members.find((m) => m.user === userId);
+    if (!member || member.roles.length === 0) {
+      // if the user is not a member of the group or has no roles, there is nothing to do
+      return;
+    }
+
+    await Groups.updateAsync({ _id: group._id }, { $pull: { members: { user: userId } } });
+
+    // Update member related calculated fields
+    await interestedDenormalizer.afterUnsubscribeFromAllRole(group._id);
+    await editorsDenormalizer.updateEditors(group._id);
+    await timeLastEditDenormalizer.afterUnsubscribeFromAllRole(group._id);
+
+    await historyDenormalizer.afterUnsubscribeFromAllRoles(group, member);
+  },
+);
+
 export const updateMemberMessage = ServerMethod(
   "Groups.Message",
   async (groupId: string, message: string) => {
@@ -820,10 +853,14 @@ export const removeMemberFromRole = ServerMethod(
 
     switch (groupRole.type) {
       case RoleType.Predefined:
-        await historyDenormalizer.afterSubscribeToRole(group._id, userId, groupRole.id);
+        await historyDenormalizer.afterUnsubscribeFromRole(group._id, userId, groupRole.id);
         break;
       case RoleType.Custom:
-        await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, groupRole.label);
+        await historyDenormalizer.afterUnsubscribeFromCustomRole(
+          group._id,
+          userId,
+          groupRole.label,
+        );
         break;
       default:
         throw new Error("Unexpected value for groupRole.type");
