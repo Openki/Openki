@@ -175,8 +175,9 @@ export function Navbar() {
                     )}
                     onClick={close}
                   >
-                    <i className="fa-regular fa-lightbulb fa-fw" /> {t("menue.Groups", "Find")}
-                    <div className="nav-marker-caret"></div>
+                    <i className="fa-solid fa-magnifying-glass fa-fw" />{" "}
+                    {t("menue.Groups", "Search")}
+                    <div className="nav-marker-caret" />
                   </a>
                 </li>
               )}
@@ -191,7 +192,7 @@ export function Navbar() {
                     onClick={close}
                   >
                     <i className="fa-solid fa-pencil fa-fw" /> {t("menue.Create", "Create")}
-                    <div className="nav-marker-caret"></div>
+                    <div className="nav-marker-caret" />
                   </a>
                 </li>
               )}
@@ -207,8 +208,8 @@ export function Navbar() {
                   >
                     <i className="fa-regular fa-calendar-days fa-fw" />{" "}
                     {t("menue.Calendar", "Calendar")}
-                    <div className="nav-marker-caret"></div>
-                    <div className="nav-marker-bar"></div>
+                    <div className="nav-marker-caret" />
+                    <div className="nav-marker-bar" />
                   </a>
                 </li>
               )}
