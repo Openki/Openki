@@ -652,7 +652,7 @@
   "location.link.restrictedUse": "(nur eingeschränkt nutzbar)",
   "location.link.tooltip": "Details von {VENUE} anzeigen",
   "location.setMeetingPoint": "Einfach einen Punkt auf der Karte setzen",
-  "log.list.column.body": "Body",
+  "log.list.column.body": "",
   "log.list.column.date": "Date",
   "log.list.column.id": "ID",
   "log.list.column.rel": "Rel",
