@@ -4,7 +4,7 @@ import { Meteor } from "meteor/meteor";
 import i18next from "i18next";
 import { capitalize, truncate } from "es-toolkit/compat";
 
-import { Groups } from "/imports/api/groups/groups";
+import { GroupRolePattern, Groups } from "/imports/api/groups/groups";
 import { RegionModel, Regions } from "/imports/api/regions/regions";
 import { Log } from "/imports/api/log/log";
 import { UserModel, Users } from "/imports/api/users/users";
@@ -17,7 +17,6 @@ import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 import { predefinedRole, Role } from "/imports/api/groups/lib/Role";
-import { RolePattern } from "/imports/api/groups/lib/RolePattern";
 import { isSameRole } from "/imports/api/groups/lib/isRole";
 
 export const ModelName = "Join";
@@ -46,7 +45,7 @@ export async function record(
 ) {
   check(groupId, String);
   check(participantId, String);
-  check(newRole, RolePattern);
+  check(newRole, GroupRolePattern);
   check(message, Match.Optional(String));
 
   const group = await Groups.findOneAsync(groupId);
