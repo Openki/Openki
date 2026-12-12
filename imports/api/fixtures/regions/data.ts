@@ -43,6 +43,10 @@ export const regions: {
     nameEn: "Learning",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
+    custom: {
+      siteName: "Learning",
+      siteStage: "by Openki",
+    },
     dashboard: [
       {
         entity: "group",
