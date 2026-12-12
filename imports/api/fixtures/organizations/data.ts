@@ -171,6 +171,14 @@ export const organizations: Template[] = [
     members: ["sbalmer", "Urban", "lu40"],
   },
   {
+    name: "Openki",
+    short: "Openki",
+    claim: "the platform for self-organized learning",
+    description:
+      '<p>Openki is an open education platform where groups can be proposed, discussed, developed, organized, and published. The focus is on promoting self-organization, bringing people and initiatives together, and ensuring a barrier-free exchange of experience and knowledge. The groups are accessible to all, regardless of their financial situation. The organization behind Openki is non-profit and <a href="https://gitlab.com/Openki/Openki">the software is open source on GitLab</a>.</p><p>Find out more about <a href="https://about.openki.net/" target="_blank">Openki and its philosophy</a>.</p>',
+    members: ["Kopf"],
+  },
+  {
     name: "Studiengang Kommunikationsguerilla",
     short: "SKG",
     claim: "nein, ja, nein, nein, ja.",

@@ -22,10 +22,13 @@ export interface VenueTemplate {
     type: string;
     coordinates: number[];
   };
-  otherFacilities?: "";
+  otherFacilities?: string;
   description?: string;
   website?: string;
   facilities?: Partial<Record<FacilityOption, boolean>>;
+  bookingIcal?: string;
+  allowParallelEvents?: boolean;
+  editOrganization?: string;
   createdby?: string;
   editor?: string;
   restrictedUse?: boolean;
@@ -43,6 +46,10 @@ export async function create() {
 
     venueData.region = template.region ? template.region : testRegion._id;
 
+    if (venueData.editOrganization) {
+      venueData.editOrganization = await ensure.organization(venueData.editOrganization);
+    }
+
     const venue = await ensure.venue(venueData.name, venueData.region, venueData._id);
 
     assignIn(venue, venueData);
@@ -56,7 +63,7 @@ export async function create() {
       venue.name += " (only Hosts)";
     }
 
-    venue.allowParallelEvents = true;
+    venue.allowParallelEvents = venueData.allowParallelEvents ?? true;
 
     await Venues.updateAsync(venue._id, venue);
   }

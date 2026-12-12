@@ -94,6 +94,8 @@ export const regions: {
     nameEn: "Tenants",
     loc: [48.3416, 15.3561],
     tz: "Europe/Vienna",
+    tenant: "Verein Kopf",
+    admin: "Kopf",
     custom: {
       siteName: "Tenants",
       siteStage: "by Openki",

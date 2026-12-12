@@ -1,11 +1,9 @@
 import { Log } from "../../log/log";
 import { RegionEntity, Regions } from "../../regions/regions";
 import { ensure } from "../ensureFixture";
-import { createSeededRNG } from "../createSeededRNG";
 import { regions } from "./data";
 
 export async function create() {
-  const prng = createSeededRNG("createRegions");
   for (const template of regions) {
     const region = {
       ...template,
@@ -14,9 +12,7 @@ export async function create() {
             template.tenant,
             template.admin ? (await ensure.user(template.admin))._id : undefined,
           )
-        : prng() > 0.3
-          ? await ensure.tenant("Hmmm")
-          : await ensure.tenant("Kopf", (await ensure.user("Kopf"))._id),
+        : await ensure.tenant("Hmmm"),
       defaultTeamOrganizations: template.defaultTeamOrganizations,
     } as unknown as RegionEntity;
     if (template.loc) {
