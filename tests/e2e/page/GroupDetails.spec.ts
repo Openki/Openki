@@ -14,7 +14,7 @@ describe("group details page", () => {
       username: "MazeSignal",
     });
 
-    // Set region to Projectistan since it has custom roles enabled
+    // Set region to Projects since it has custom roles enabled
     localStorage.setItem("region", "5JyFCoKwkxnf8LWoh");
     cy.reload();
     cy.allSubscriptionsReady();

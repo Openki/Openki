@@ -221,10 +221,14 @@ export const regions: {
   },
   {
     _id: "5JyFCoKwkxnf8LWoh",
-    name: "Projectistan",
-    nameEn: "Projectistan",
+    name: "Projects",
+    nameEn: "Projects",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
+    custom: {
+      siteName: "Projects",
+      siteStage: "by Openki",
+    },
     roles: [
       {
         id: "participant",
