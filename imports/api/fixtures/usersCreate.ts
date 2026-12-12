@@ -4,7 +4,7 @@ import { ensure } from "./ensureFixture";
 export async function usersCreate() {
   // Admins
   await ensure.user("greg");
-  await ensure.user("Support", undefined, true, "de"); // used for Zürich Lernt data
+  await ensure.user("Support", undefined, true, "de"); // used for Learnfestival (ZL) data
   await ensure.user("FeeLing");
 
   // Users

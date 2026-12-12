@@ -149,8 +149,8 @@ export const regions: {
   },
   {
     _id: "h4MnI3psRr8hSljk2",
-    name: "Zürich (Lernt)",
-    nameEn: "Zurich (Lernt)",
+    name: "Learnfestival (ZL)",
+    nameEn: "Learnfestival (ZL)",
     country: "CH",
     region: "ZH",
     loc: [47.3784, 8.5257],
@@ -161,8 +161,8 @@ export const regions: {
     tenant: "Zuerich Lernt",
     admin: "Support",
     custom: {
-      siteName: "Zürich Lernt",
-      siteStage: "Platform",
+      siteName: "Learnfestival",
+      siteStage: "by Openki",
     },
     dashboard: [
       {

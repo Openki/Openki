@@ -8,7 +8,7 @@ describe("event create", () => {
 
   describe("should require a venue", () => {
     it("should show error message if the venue input is focused and left empty", () => {
-      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Zürich Lernt */ });
+      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Learnfestival (ZL) */ });
 
       cy.get("#event-edit-venue-search").click().blur();
 
@@ -21,7 +21,7 @@ describe("event create", () => {
     });
 
     it("should have no validation error after a simple location venue was added", () => {
-      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Zürich Lernt */ });
+      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Learnfestival (ZL) */ });
 
       cy.get("#event-edit-venue-search").click();
       cy.get("#edit-venue-typeahead-item-1").click();
@@ -42,7 +42,7 @@ describe("event create", () => {
 
   describe("event registration", () => {
     it("should by default have registration enabled with unlimited participants", () => {
-      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Zürich Lernt */ });
+      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Learnfestival (ZL) */ });
 
       cy.get("#event-edit-enable-registration").should("be.checked");
       // The input should be empty to indicate unlimited participants
@@ -50,7 +50,7 @@ describe("event create", () => {
     });
 
     it("should show a warning if unchecked", () => {
-      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Zürich Lernt */ });
+      cy.visitOpenki("/event/create", { region: "h4MnI3psRr8hSljk2" /* Learnfestival (ZL) */ });
 
       cy.get("#event-edit-enable-registration").uncheck();
       cy.get("#no-rsvp-notice").should("be.visible");
