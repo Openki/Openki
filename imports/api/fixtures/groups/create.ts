@@ -45,6 +45,13 @@ async function createBase(prng: PRNG) {
 
     const age = Math.floor(prng() * 80000000000);
 
+    // Handled separately: stays at the top of recently-updated lists
+    const inOneYear = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+    const time_created = template.name.startsWith("About ") ? inOneYear : new Date(Date.now() - age);
+    const time_lastedit = template.name.startsWith("About ")
+      ? inOneYear
+      : new Date(Date.now() - age * 0.25);
+
     const group = {
       _id: ensure.fixedId([template.name, template.description]),
       name: template.name,
@@ -63,8 +70,8 @@ async function createBase(prng: PRNG) {
       region,
       customFields: [],
       createdby: (await ensure.user(template.createdby, region))._id,
-      time_created: new Date(Date.now() - age),
-      time_lastedit: new Date(Date.now() - age * 0.25),
+      time_created,
+      time_lastedit,
       roles: template.roles.map((role) => predefinedRole(role)),
       members: await Promise.all(
         template.members.map(async (member) => ({

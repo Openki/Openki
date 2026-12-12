@@ -58,6 +58,11 @@ export async function generate() {
   ];
 
   for (const group of await Groups.find().fetchAsync()) {
+    // Handled separately: the info group gets no generated events
+    if (group.name.startsWith("About ")) {
+      continue;
+    }
+
     if ((await Events.countDocuments({ groupId: group._id })) > 0) {
       continue;
     }
