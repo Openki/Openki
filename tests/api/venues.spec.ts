@@ -9,7 +9,7 @@ describe("Venue save", () => {
     const venue = {
       name: "Dönerbude am Ende / Anfang der Galaxis",
       description: "Schön, dass sie uns besuchen, bevor Alles zuende ist.",
-      region: "9JyFCoKWkxnf8LWPh", // Testistan
+      region: "9JyFCoKWkxnf8LWPh", // Learning
     };
 
     cy.callMethod("venue.save", "", venue)

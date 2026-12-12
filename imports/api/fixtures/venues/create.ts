@@ -1,7 +1,6 @@
 import { assignIn } from "es-toolkit/compat";
 
 import { ensure } from "/imports/api/fixtures/ensureFixture";
-import { createSeededRNG } from "../createSeededRNG";
 import { Regions } from "/imports/api/regions/regions";
 import { FacilityOption, Venues } from "/imports/api/venues/venues";
 
@@ -33,29 +32,16 @@ export interface VenueTemplate {
 }
 
 export async function create() {
-  const prng = createSeededRNG("loadLocations");
-
   const venues = [...venuesBase, ...zuerichlerntVenues];
-  const testRegions = (
-    await Promise.all([
-      Regions.findOneAsync("9JyFCoKWkxnf8LWPh"),
-      Regions.findOneAsync("EZqQLGL4PtFCxCNrp"),
-    ])
-  ).map((r) => {
-    if (!r) {
-      throw new Error("Unexpected undefined");
-    }
-    return r._id;
-  });
+  const testRegion = await Regions.findOneAsync("9JyFCoKWkxnf8LWPh");
+  if (!testRegion) {
+    throw new Error("Unexpected undefined");
+  }
 
   for (const template of venues) {
     const venueData = { ...template };
 
-    venueData.region = template.region
-      ? template.region
-      : prng() > 0.85
-        ? testRegions[0]
-        : testRegions[1];
+    venueData.region = template.region ? template.region : testRegion._id;
 
     const venue = await ensure.venue(venueData.name, venueData.region, venueData._id);
 

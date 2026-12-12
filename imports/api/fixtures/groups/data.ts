@@ -52,7 +52,7 @@ export const groups = [
       { user: "Seee", roles: ["participant"] },
       { user: "Chnöde", roles: ["participant"] },
     ],
-    region: "Testistan",
+    region: "Learning",
   },
   {
     name: "Garten",

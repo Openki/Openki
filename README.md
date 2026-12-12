@@ -18,7 +18,7 @@ Openki is an interactive web platform that provides barrier‑free access to edu
 ## Try it!
 
 Live version: [openki.net](https://openki.net)  
-Demo playground: [sandbox.openki.net](https://sandbox.openki.net/?region=Spilistan "running here")
+Demo playground: [sandbox.openki.net](https://sandbox.openki.net/?region=Learning "running here")
 
 ---
 

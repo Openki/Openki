@@ -39,8 +39,8 @@ async function createBase(prng: PRNG) {
     if (template.region) {
       region = await ensure.region(template.region);
     } else {
-      /* place in random test region, Spilistan or Testistan */
-      region = prng() > 0.85 ? "9JyFCoKWkxnf8LWPh" : "EZqQLGL4PtFCxCNrp";
+      /* place in the Learning test region */
+      region = "9JyFCoKWkxnf8LWPh";
     }
 
     const age = Math.floor(prng() * 80000000000);

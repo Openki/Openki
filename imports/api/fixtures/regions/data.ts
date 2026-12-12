@@ -39,18 +39,10 @@ export const regions: {
 }[] = [
   {
     _id: "9JyFCoKWkxnf8LWPh",
-    name: "Testistan",
-    nameEn: "Testland",
+    name: "Learning",
+    nameEn: "Learning",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    _id: "EZqQLGL4PtFCxCNrp",
-    name: "Spilistan",
-    nameEn: "Spilistan",
-    loc: [47.05, 8.3],
-    tz: "Europe/Andorra",
     dashboard: [
       {
         entity: "group",
