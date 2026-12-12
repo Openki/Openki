@@ -86,10 +86,34 @@ export const regions: {
   },
   {
     _id: "MPKEnGGC8T9XyCCRG",
-    name: "Englistan",
-    nameEn: "Englistan",
-    loc: [40, -100],
-    tz: "America/Denver",
+    name: "Tenants",
+    nameEn: "Tenants",
+    loc: [48.3416, 15.3561],
+    tz: "Europe/Vienna",
+    custom: {
+      siteName: "Tenants",
+      siteStage: "by Openki",
+    },
+    map: {
+      crs: "Simple",
+      api: "c3nav",
+      apiUrl: "https://hack-mas24.c3nav.de/api/v2/",
+      layers: [
+        {
+          name: "Erdgeschoss",
+          level: 1,
+          tileUrl: "https://tiles.hack-mas24.c3nav.de/1/{z}/{x}/{y}/0.png",
+        },
+        {
+          name: "Obergeschoss",
+          level: 88,
+          tileUrl: "https://tiles.hack-mas24.c3nav.de/88/{z}/{x}/{y}/0.png",
+        },
+      ],
+      maxZoom: 5,
+      defaultLevel: 1,
+      attribution: "&copy; <a href='https://github.com/c3nav'>c3nav</a>",
+    },
     allowUserCustomRoleCreation: true,
   },
   {
@@ -182,42 +206,6 @@ export const regions: {
       },
     ],
     allowUserCustomRoleCreation: false,
-  },
-  {
-    _id: "h4MnI3psRddhSljk2",
-    name: "CCC",
-    nameEn: "CCC",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    tenant: "CCC",
-    admin: "Hacker1",
-    custom: {
-      siteName: "CCC",
-      siteStage: "Hack",
-    },
-    map: {
-      crs: "Simple",
-      api: "c3nav",
-      apiUrl: "https://hack-mas24.c3nav.de/api/v2/",
-      layers: [
-        {
-          name: "Erdgeschoss",
-          level: 1,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/1/{z}/{x}/{y}/0.png",
-        },
-        {
-          name: "Obergeschoss",
-          level: 88,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/88/{z}/{x}/{y}/0.png",
-        },
-      ],
-      maxZoom: 5,
-      defaultLevel: 1,
-      attribution: "&copy; <a href='https://github.com/c3nav'>c3nav</a>",
-    },
-    allowUserCustomRoleCreation: true,
   },
   {
     _id: "5JyFCoKwkxnf8LWoh",

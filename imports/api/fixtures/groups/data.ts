@@ -607,7 +607,7 @@ export const groups = [
       { user: "FeeLingen", roles: ["team", "participant"] },
       { user: "Crosleen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Aikido",
@@ -622,7 +622,7 @@ export const groups = [
       { user: "Seeeen", roles: ["participant"] },
       { user: "Chnödeen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Garden",
@@ -645,7 +645,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "WAvegetarianen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Game Design with Unity",
@@ -656,7 +656,7 @@ export const groups = [
       "I could give you a profound introduction in the conception, design and the technical Realisation of a Game. The course would start with the development of your idea go on with the planing of the mechanical system and at the end the realization of the final version of your game. You also get a short introduction into those themes: <ul> <li>game theory  <li>game idea <li>game mechanic <li>Storytelling <li>Concept Art <li>game character developing <li>draw and image editing with photoshop <li>Usability <li>Prototyping and Gamedesign with Unity Gameengine <li>Leveldesign <li>3D-Modelling and -Animation with Blender <li>Programming with JavaScript and C-Sharp <li>Sound-Design with Audacity <li>Polishing </ul> ",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Seeeen", roles: ["team", "mentor"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "noncommercial Commons-based peer production",
@@ -667,7 +667,7 @@ export const groups = [
       '"Commons are collaborative formal or informal Governance-Systems, to use as a collective, resources." <a href="http://en.wikipedia.org/wiki/Commons"> what are commons? </a> <br> Would be interesting to talk about noncommercial <i> Commons-based peer production </i> and even better try to realize in practice a bigger project (for example a vegetable garden) (That would be on a long-term basis, with a lot of responsibility)',
     roles: ["team", "participant"],
     members: [{ user: "Dr Greenthumben", roles: ["participant"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Web-Design with HTML und Phyton/PHP",
@@ -684,7 +684,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "gregen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Elektronics",
@@ -700,7 +700,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "Barbie92en", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Ubuntu for Mac (dual-Boot)",
@@ -715,7 +715,7 @@ export const groups = [
       { user: "Mike_85en", roles: ["participant"] },
       { user: "IvanZen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Patching up Clothes-Afternoon",
@@ -727,7 +727,7 @@ export const groups = [
       " I have a big box full of old clothes I should patch (some of them since long long time): Zipper, big rifts, holes etc. I think fixing those together with others would be more fun and maybe there is some expert around who helps us out. The patching should be done good so its not gonna bust again so soon.",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Sandroen", roles: ["team", "host"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Different accents",
@@ -743,7 +743,7 @@ export const groups = [
       { user: "WAvegetarianen", roles: ["participant", "team"] },
       { user: "Sandroen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "to brew beer",
@@ -762,7 +762,7 @@ export const groups = [
       { user: "Laraen", roles: ["participant"] },
       { user: "Duen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Crypto Party",
@@ -780,7 +780,7 @@ export const groups = [
       { user: "c⃠en", roles: ["team"] },
       { user: "!!!⃤en", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Open Lab",
@@ -798,7 +798,7 @@ export const groups = [
       { user: "Barbie92en", roles: ["participant"] },
       { user: "c⃠en", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "German Class for everybody",
@@ -834,7 +834,7 @@ export const groups = [
       { user: "KGuten", roles: ["mentor"] },
       { user: "ASZ - Bildung für alleen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Deutsch Kurs",
@@ -879,7 +879,7 @@ export const groups = [
       { user: "Felice Friedten", roles: ["mentor"] },
       { user: "Illa Iseren", roles: ["mentor"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "German workshop",
@@ -905,7 +905,7 @@ export const groups = [
       { user: "Lucyen", roles: ["participant"] },
       { user: "SeulSoulen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Yodeling!",
@@ -919,7 +919,7 @@ export const groups = [
       { user: "Sandraen", roles: ["participant"] },
       { user: "HertsPflaschteren", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "First-Aid Course",
@@ -949,7 +949,7 @@ export const groups = [
       { user: "Tungen", roles: ["participant"] },
       { user: "Flumsien", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Build your mobile Soundsystem",
@@ -965,7 +965,7 @@ export const groups = [
       { user: "Babarootsen", roles: ["participant"] },
       { user: "sexyanarchgirlen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "International Cookin Course",
@@ -982,7 +982,7 @@ export const groups = [
       { user: "sexyanarchgirlen", roles: ["participant", "mentor"] },
       { user: "Figgdien", roles: ["participant", "mentor"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Weekly meeting",
@@ -1001,7 +1001,7 @@ export const groups = [
         user: "fred",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Vokü",
@@ -1020,7 +1020,7 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Sunnday-Cinema",
@@ -1038,7 +1038,7 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   // ------------------------------ Projects ------------------------------------
   {
