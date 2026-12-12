@@ -113,12 +113,16 @@ export const regions: {
   },
   {
     _id: "J6GDhEEvdmdSMzPPF",
-    name: "Zürich (NHW)",
-    nameEn: "Zurich (NHW)",
+    name: "Calendar (NHW)",
+    nameEn: "Calendar (NHW)",
     country: "CH",
     region: "ZH",
     loc: [47.3784, 8.5257],
     tz: "Europe/Zurich",
+    custom: {
+      siteName: "Calendar",
+      siteStage: "by Openki",
+    },
     allowUserCustomRoleCreation: false,
   },
   {
