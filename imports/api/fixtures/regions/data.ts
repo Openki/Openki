@@ -49,7 +49,7 @@ export const regions: {
     },
     dashboard: [
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.userInvolvedIn.title",
         query: "userInvolved={currentUser}",
       },
@@ -58,7 +58,21 @@ export const regions: {
         title: "dashboard.userRegistredFor.title",
         query: "participant={currentUser}&after=now&sort=start",
       },
-      { entity: "group", title: "dashboard.recentActivities.title", query: "internal=0" },
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
+      {
+        entity: "group",
+        title: "Chaos Computer Club Zürich",
+        query: "organization=573edec5d6&internal=0",
+      },
+      {
+        entity: "event",
+        title: "Chaos Computer Club Zürich",
+        query: "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0",
+      },
       {
         entity: "event",
         title: "dashboard.upcomingEvents.title",
@@ -70,12 +84,12 @@ export const regions: {
         query: "state=proposal&internal=0&sort=-time_created",
       },
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.lookingForMentors.title",
         query: "needsRole=mentor&state=proposal,resting&internal=0",
       },
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.lookingForVenues.title",
         query: "needsRole=host&state=proposal,resting&internal=0",
       },
@@ -84,9 +98,85 @@ export const regions: {
         title: "dashboard.eventsMap.title",
         query: "after=now&internal=0&canceled=0",
       },
-      { entity: "propose" },
+      {
+        entity: "propose",
+      },
     ],
     allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "mentor",
+        appearance: {
+          icon: "fa-solid fa-graduation-cap",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
   },
   {
     _id: "MPKEnGGC8T9XyCCRG",
@@ -120,7 +210,136 @@ export const regions: {
       defaultLevel: 1,
       attribution: "&copy; <a href='https://github.com/c3nav'>c3nav</a>",
     },
+    dashboard: [
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.userInvolvedIn.title",
+        query: "userInvolved={currentUser}",
+      },
+      {
+        entity: "event",
+        title: "dashboard.userRegistredFor.title",
+        query: "participant={currentUser}&after=now&sort=start",
+      },
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
+      {
+        entity: "group",
+        title: "Chaos Computer Club Zürich",
+        query: "organization=573edec5d6&internal=0",
+      },
+      {
+        entity: "event",
+        title: "Chaos Computer Club Zürich",
+        query: "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0",
+      },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForMentors.title",
+        query: "needsRole=mentor&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForVenues.title",
+        query: "needsRole=host&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "propose",
+      },
+    ],
     allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "mentor",
+        appearance: {
+          icon: "fa-solid fa-graduation-cap",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
   },
   {
     _id: "J6GDhEEvdmdSMzPPF",
@@ -135,7 +354,30 @@ export const regions: {
       siteName: "Calendar",
       siteStage: "by Openki",
     },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "event",
+        title: "dashboard.userRegistredFor.title",
+        query: "participant={currentUser}&after=now&sort=start",
+      },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+    ],
     allowUserCustomRoleCreation: false,
+    roles: [],
   },
   {
     _id: "h4MnI3psRr8hSljk2",
@@ -168,6 +410,37 @@ export const regions: {
       },
     ],
     allowUserCustomRoleCreation: false,
+    roles: [
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
   },
   {
     _id: "5JyFCoKwkxnf8LWoh",
@@ -1364,6 +1637,7 @@ export const regions: {
         permissions: {},
       },
     ],
+    dashboard: [],
     allowUserCustomRoleCreation: true,
   },
 ];
