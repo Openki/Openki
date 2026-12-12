@@ -6,7 +6,7 @@ export const regions: {
   nameEn: string;
   loc?: [number, number];
   tz: string;
-  calendarStartDate?: true;
+  calendarStartDate?: "twoDaysAgo" | "weekStart";
   defaultTeamOrganizations?: string[];
   singleEvents?: boolean;
   country?: string;
@@ -130,6 +130,7 @@ export const regions: {
     region: "ZH",
     loc: [47.3784, 8.5257],
     tz: "Europe/Zurich",
+    calendarStartDate: "weekStart",
     custom: {
       siteName: "Calendar",
       siteStage: "by Openki",
@@ -144,7 +145,7 @@ export const regions: {
     region: "ZH",
     loc: [47.3784, 8.5257],
     tz: "Europe/Zurich",
-    calendarStartDate: true,
+    calendarStartDate: "twoDaysAgo",
     defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"],
     singleEvents: true,
     tenant: "Zuerich Lernt",

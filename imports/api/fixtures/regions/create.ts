@@ -24,8 +24,19 @@ export async function create() {
       startDate.setHours(0);
       startDate.setMinutes(0);
       startDate.setSeconds(0);
-      // simulate that we start two days after begining
-      startDate.setDate(startDate.getDate() - 2);
+      if (template.calendarStartDate === "weekStart") {
+        // The calendar shows the events of the week, so start on the
+        // monday of the current week. On weekends the events go into
+        // the next week, so start on the next monday then.
+        const weekday = startDate.getDay(); // 0 = sunday ... 6 = saturday
+        startDate.setDate(startDate.getDate() - ((weekday + 6) % 7));
+        if (weekday === 0 || weekday === 6) {
+          startDate.setDate(startDate.getDate() + 7);
+        }
+      } else {
+        // simulate that we start two days after beginning
+        startDate.setDate(startDate.getDate() - 2);
+      }
       region.calendarStartDate = startDate;
     }
     await Regions.insertAsync(region);
