@@ -1637,7 +1637,6 @@ export const regions: {
         permissions: {},
       },
     ],
-    dashboard: [],
     allowUserCustomRoleCreation: true,
   },
 ];
