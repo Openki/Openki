@@ -1,4 +1,6 @@
 export interface FixtureGroup {
+  /** Static id. Defaults to a hash of name and description when omitted. */
+  _id?: string;
   name: string;
   categories?: string[];
   tags: string[];
@@ -1619,11 +1621,62 @@ export const groups = [
     region: "Projects",
   },
   {
+    _id: "tKq7mZxWpR2vJhNds",
     name: "About Learning",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
-    description: ``,
+    description: `
+<p>The <b>Learning</b> region demonstrates how Openki can support self-organized learning groups, workshops and events throughout the year. People can propose learning activities, find mentors and venues, and organize themselves in groups.</p>
+
+<h4>Try it out</h4>
+<ul>
+  <li><b>Propose a workshop:</b> Create a learning activity and select the roles you need. Try the <a href="/frame/propose?region=9JyFCoKWkxnf8LWPh&amp;neededRoles=participant,mentor">embedded propose frame</a>.</li>
+  <li><b>Find a group:</b> Explore <a href="/?region=9JyFCoKWkxnf8LWPh">groups looking for mentors</a>.</li>
+  <li><b>Create a group:</b> See how groups can define their own roles with <a href="/groups/propose">group proposals</a>.</li>
+  <li><b>Explore the data:</b> Access the <a href="/api/0/json/events?region=9JyFCoKWkxnf8LWPh">event list as JSON</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+<ul>
+  <li><b>Mentor and host matching</b> – People can offer their support as mentors or hosts, while groups can make these needs visible.</li>
+  <li><b>Custom group roles</b> – Groups can define their own roles and responsibilities, adapting their structure to their needs.</li>
+  <li><b>Calendar subscriptions</b> – Subscribe to event calendars from <a href="/profile#my-events">profile</a> and keep track of upcoming activities in any calendar app.</li>
+  <li><b>JSON API</b> – Read events, groups, venues and more as structured data through the <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API.md">JSON API</a>.</li>
+</ul>
+
+<h4>Roles configuration</h4>
+<p>The Learning region defines four roles:</p>
+<ul>
+  <li><pre>participant</pre> – Default role for people joining a learning activity.</li>
+  <li><pre>mentor</pre> – People offering knowledge, guidance or teaching.</li>
+  <li><pre>host</pre> – People providing a venue or hosting an activity.</li>
+  <li><pre>team</pre> – Coordination team with additional communication and management capabilities.</li>
+</ul>
+
+<p>The coordination team has its own chat, receives notifications about group activity and can manage groups and discussions.</p>
+
+<p>Additionally, <pre>allowUserCustomRoleCreation: true</pre> allows groups to define their own roles and distribute responsibilities among members.</p>
+
+<p>See the <a href="https://gitlab.com/Openki/Openki/-/wikis/Roles.md">Roles documentation</a> for details.</p>
+
+<h4>Configuration</h4>
+<p>The region configuration combines the roles above with a dashboard that highlights:</p>
+<ul>
+  <li>Groups and events a user is involved in.</li>
+  <li>Recent group activities and upcoming events.</li>
+  <li>New learning proposals.</li>
+  <li>Groups looking for mentors or venues.</li>
+  <li>An interactive event map.</li>
+</ul>
+
+<h4>Further documentation</h4>
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles.md">Roles and permissions</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings.md">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API.md">JSON API</a></li>
+</ul>
+`,
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },
@@ -1632,11 +1685,53 @@ export const groups = [
     region: "Learning",
   },
   {
+    _id: "bF3sLqYwCn8TjVmkA",
     name: "About Tenants",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
-    description: ``,
+    description: `
+<p>The <b>Tenants</b> region demonstrates how Openki can be used within an institution. A tenant provides a private organizational space where regions and their content are only visible to authenticated users with access.</p>
+
+<p>Regions can represent different departments, locations or activities within an institution. This makes Openki suitable as an internal platform for organizing events, coordinating activities and sharing information.</p>
+
+<h4>Try it out</h4>
+
+<p>The demo can be explored by logging in with the user <b>Kopf</b>.</p>
+
+<ul>
+  <li><b>Tenant overview:</b> Explore tenant management, its regions and members, and how administrators can invite new users.</li>
+  <li><b>Custom map:</b> Explore the venue map with its indoor navigation and multiple floors.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Tenant management and invitations</b> – Create a private space for an institution, manage administrators and members, and invite people by email or shareable invitation links. New users can create an account when joining.</li>
+  <li><b>Private regions</b> – Use regions as organizational units within a tenant. Each region can have its own settings, dashboard, roles and activities while remaining accessible only to tenant members.</li>
+  <li><b>Custom maps</b> – Configure maps for specific venues instead of relying on standard geographic maps. Openki supports indoor navigation through integrations such as <a href="https://github.com/c3nav">c3nav</a>, including multiple floors and custom map layers.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Tenants example demonstrates three levels of organization:</p>
+
+<ul>
+  <li><b>Tenant:</b> The private environment for an institution, including membership and invitations.</li>
+  <li><b>Region:</b> An organizational unit within the tenant, with its own settings and dashboard.</li>
+  <li><b>Groups and events:</b> The activities organized by members within these regions.</li>
+</ul>
+
+<p>The example also uses a custom map, configured with two floors (ground floor and upper floor) of the venue.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/tenants">Tenants – management and invitations</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings#change-map-from-openstreetmap-to-c3-nav">Custom maps configuration</a></li>
+</ul>
+`,
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },
@@ -1645,21 +1740,117 @@ export const groups = [
     region: "Tenants",
   },
   {
+    _id: "xD9pQrHnGw4ZcBtye",
     name: "About Calendar",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
-    description: ``,
+    description: `
+<p>The <b>Calendar</b> region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Explore the calendar:</b> Browse the <a href="/?region=J6GDhEEvdmdSMzPPF">Calendar region</a> and its event dashboard.</li>
+  <li><b>Create an event:</b> Try <a href="/events/create?region=J6GDhEEvdmdSMzPPF">creating a new event</a>.</li>
+  <li><b>Timeline view:</b> Explore the <a href="/kiosk/timetable/?region=J6GDhEEvdmdSMzPPF">timetable kiosk</a>, designed for displaying events in a chronological overview.</li>
+  <li><b>Event registration:</b> Open an event and try registering as a visitor, without creating an account.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Flexible calendar range</b> – Configure the calendar's starting date, for example to always show the current week.</li>
+  <li><b>Visitor registration</b> – Allow participants to register for events without creating an Openki account.</li>
+  <li><b>Flexible booking options</b> – Enable or disable registration, limit the number of available places, and allow bookings for multiple people.</li>
+  <li><b>Repeating events</b> – Create recurring events instead of entering every occurrence separately.</li>
+  <li><b>Dashboard</b> – Combine recent activities, an interactive event map and upcoming events in one overview.</li>
+  <li><b>Timeline view</b> – Display events chronologically on shared screens, making it ideal for venues, public spaces and information displays.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Calendar region uses <b>calendarStartDate</b> to make the calendar open at the beginning of a specific week, which is useful for example for a festival.</p>
+
+<p>Its dashboard combines four modules:</p>
+
+<ul>
+  <li>Recent activities.</li>
+  <li>An interactive event map.</li>
+  <li>Events the current user has registered for.</li>
+  <li>Upcoming public events.</li>
+</ul>
+
+<p>The region uses the event and participant without groups and the role system.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Infoscreens and kiosk views</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk/Timetable">Timetable view</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+</ul>
+`,
     roles: [],
     members: [],
     region: "Calendar (NHW)",
   },
   {
+    _id: "hM6kSuJvPf5XaQzli",
     name: "About Learnfestival",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
-    description: ``,
+    description: `
+<p>The <b>Learnfestival</b> region demonstrates how Openki can be adapted for a temporary learning festival. It combines event organization, customized communication and program publishing with integrations for websites, mobile apps and information screens at festival venues.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose an event:</b> Create a festival event using the <a href="/frame/propose?region=h4MnI3psRr8hSljk2">embedded propose frame</a>. No participant or mentor selection is required.</li>
+  <li><b>Explore the program:</b> Browse the <a href="/frame/program?region=h4MnI3psRr8hSljk2">festival program</a>.</li>
+  <li><b>View statistics:</b> Explore festival participation and activity through <a href="/stats">statistics</a>.</li>
+  <li><b>Venue information screens:</b> See how events can be displayed on <a href="/kiosk/events/?region=h4MnI3psRr8hSljk2">kiosk screens</a>.</li>
+  <li><b>Mobile schedule:</b> Access the <a href="/api/0/xml/schedule?region=h4MnI3psRr8hSljk2&amp;limit=999">Giggity-compatible schedule XML</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Festival-specific language</b> – Customize the interface language and terminology. For example, use a dedicated <pre>de-zuerich-lernt</pre> language variant to reflect the identity and vocabulary of the festival.</li>
+  <li><b>Custom categories and fields</b> – Define festival-specific categories and collect additional information through custom fields on group creation.</li>
+  <li><b>Custom communication</b> – Adapt role descriptions, instructions, notification messages and even email content to the festival's needs.</li>
+  <li><b>Simplified roles</b> – Restrict role selection to the coordination team instead of asking participants to choose between mentors and participants.</li>
+  <li><b>Single events</b> – Organize a festival as individual events without requiring long-term group structures.</li>
+  <li><b>Program integration</b> – Embed a filtered program view into an external website and choose the relevant time range.</li>
+  <li><b>Venue organizations and info screens</b> – Organizations can represent festival venues. Their events can be displayed on information screens directly at the respective locations.</li>
+  <li><b>Print-friendly descriptions</b> – Limit group description length to keep program texts concise and suitable for printed festival schedules.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Learnfestival region demonstrates several festival-specific settings:</p>
+
+<ul>
+  <li><pre>calendarStartDate</pre> – Start the calendar view shortly before the festival begins.</li>
+  <li><pre>singleEvents: true</pre> – Treat proposals as individual events rather than long-term groups.</li>
+  <li><pre>defaultTeamOrganizations</pre> – Automatically assign the festival organization to new proposals.</li>
+  <li><pre>allowUserCustomRoleCreation: false</pre> – Restrict custom role creation.</li>
+  <li>A customized dashboard highlighting new proposals, recent activities and upcoming events.</li>
+</ul>
+
+<p>The region also uses a dedicated tenant and a predefined coordination team.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Categories">Category settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Infoscreens and kiosk views</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/schedule-xml">Schedule XML and Giggity integration</a></li>
+</ul>
+`,
     roles: ["team"],
     members: [
       { user: "Kopf", roles: ["team"] },
@@ -1668,11 +1859,56 @@ export const groups = [
     region: "Learnfestival (ZL)",
   },
   {
+    _id: "wRn2BtCxKd8YqFsom",
     name: "About Projects",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
-    description: ``,
+    description: `
+<p>The <b>Projects</b> region demonstrates how Openki can support collaborative projects. People can contribute different skills, take on specific responsibilities and organize their work together.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose a project:</b> Create a project and explore the available roles in the <a href="/frame/propose?region=5JyFCoKwkxnf8LWoh">propose frame</a>.</li>
+  <li><b>Explore organizations:</b> <a href="/organization/create">Create an organization</a> and see how organizations can structure, coordinate and present projects.</li>
+  <li><b>Interactive screens:</b> Explore the <a href="/kiosk/dashboard/?region=5JyFCoKwkxnf8LWoh">interactive dashboard</a> and the <a href="/kiosk/rummage/?region=5JyFCoKwkxnf8LWoh">Rummage kiosk</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Configurable roles</b> – Define roles that reflect the different contributions needed in a project. This example includes facilitators, builders, researchers, editors and organizers.</li>
+  <li><b>Organizations</b> – Use organizations to structure projects, coordinate teams, categorize activities and add custom fields to project proposals.</li>
+  <li><b>Configurable dashboards</b> – Customize landing pages for regions and organizations by combining modules such as project lists, events and maps.</li>
+  <li><b>Interactive screens</b> – Make Openki accessible on shared touchscreens. The dashboard provides an overview, while Rummage offers an interactive way to discover and join projects.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Projects region demonstrates how roles can be customized, including their names, descriptions, icons and translations. Roles can be offered when proposing a project or used to find people with specific skills.</p>
+
+<p>Organizations provide an additional organizational layer. They can coordinate projects, manage members, define custom fields and have their own individually configured dashboard.</p>
+
+<p>Dashboards are assembled from configurable modules and queries. This allows each region or organization to present exactly the information relevant to its community.</p>
+
+<p>Interactive screens provide two additional ways to access this information:</p>
+
+<ul>
+  <li><b>Dashboard:</b> A touch-friendly overview of projects and activities.</li>
+  <li><b>Rummage:</b> An interactive discovery interface for browsing and joining projects.</li>
+</ul>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles and permissions</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Organization-Settings">Organization settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk2">Interactive screens</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/kiosk/rummage">Rummage kiosk</a></li>
+</ul>
+`,
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },

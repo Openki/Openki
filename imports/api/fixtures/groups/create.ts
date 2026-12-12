@@ -47,13 +47,15 @@ async function createBase(prng: PRNG) {
 
     // Handled separately: stays at the top of recently-updated lists
     const inOneYear = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-    const time_created = template.name.startsWith("About ") ? inOneYear : new Date(Date.now() - age);
+    const time_created = template.name.startsWith("About ")
+      ? inOneYear
+      : new Date(Date.now() - age);
     const time_lastedit = template.name.startsWith("About ")
       ? inOneYear
       : new Date(Date.now() - age * 0.25);
 
     const group = {
-      _id: ensure.fixedId([template.name, template.description]),
+      _id: template._id || ensure.fixedId([template.name, template.description]),
       name: template.name,
       categories: template.categories || [],
       tags: template.tags || [],
