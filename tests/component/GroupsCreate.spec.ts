@@ -12,6 +12,9 @@ describe("groups create", () => {
     cy.get("#groups-edit-save").click();
     cy.get("#account-tasks-login-frame-username").type("Seee");
     cy.get("#account-tasks-login-frame-password").type("greg{enter}");
-    cy.get('[data-test="group-details"] div.region-tag').should("include.text", "Learnfestival (ZL)");
+    cy.get('[data-test="group-details"] div.region-tag').should(
+      "include.text",
+      "Learnfestival (ZL)",
+    );
   });
 });

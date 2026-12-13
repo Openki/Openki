@@ -29,8 +29,7 @@
     "regionSelection": {
       "minNumber": 5,
       "aboutLink": {
-        "en": "/info/faq#what-is-an-openki-region",
-        "de": "/info/faq#was-ist-eine-openki-region"
+        "en": "/info/faq#what-is-an-openki-region"
       }
     },
     "i18nHelpLink_commented": "https://gitlab.com/Openki/Openki/-/wikis/translation",
