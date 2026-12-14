@@ -91,13 +91,12 @@ export function Filter(props: Props) {
         <h4 className="filter-heading text-end">
           <div className="filter-captions-header-buttons">
             <button
+              id="filter-remove-btn"
               className="btn btn-lg btn-link p-0"
               type="button"
               onClick={props.onToggleFilters}
             >
-              <span className="filter-remove-btn-text">
-                {t("find.hideFilters", "Remove all filters")}
-              </span>
+              <span className="d-inline">{t("find.hideFilters", "Remove all filters")}</span>
             </button>
           </div>
         </h4>
@@ -166,8 +165,8 @@ export function Filter(props: Props) {
         {showingFilters && <AdditionalFilters {...props} />}
       </div>
       {!showingFilters && (
-        <div className="filter-actions">
-          <button className="btn btn-link p-0" type="button" onClick={props.onToggleFilters}>
+        <div className="mt-2 text-end">
+          <button id="groups-filter" className="btn btn-link p-0" type="button" onClick={props.onToggleFilters}>
             {t("filter.showAllFilters", "Show all filters")}
           </button>
         </div>

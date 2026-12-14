@@ -37,7 +37,7 @@
         "appearance": {
           "icon": "fa-solid fa-thumbs-up",
           "proposal": false,
-          "filter": true
+          "filter": false
         },
         "behavior": {
           "preset": true,

@@ -77,6 +77,7 @@ function RolesButton({
         return (
           <button
             key={role.id}
+            id={`groups-filter-role-${role.id}`}
             className={cx("filter-group-role", active && "active")}
             type="button"
             onMouseOver={() => onNeedsRoleMouseOver(role.id)}
