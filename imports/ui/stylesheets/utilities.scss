@@ -184,6 +184,10 @@ $utilities: map.merge(
   overflow-y: auto;
 }
 
+.fs-0 {
+  font-size: 3.75rem;
+}
+
 // Optional Bootstrap Utilities
 /* stylelint-disable-next-line no-invalid-position-at-import-rule */
 @import "/node_modules/bootstrap/scss/utilities/api";

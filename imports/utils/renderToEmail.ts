@@ -4,12 +4,15 @@ import { ReactNode } from "react";
 export async function renderToEmail(element: ReactNode) {
   if (Meteor.isServer) {
     const { renderToStaticMarkup } = await import("react-dom/server");
-    // NOTE: `webpackIgnore: true` ensures that Rspack only resolves `juice` during runtime.
-    // Otherwise, the server runtime crashes, because Meteor can not handle the
-    // import attributes syntax. Example: `import * from "" with { type: "json" }`
-    //
+    // NOTE: `juice` is marked as an external dependency in `rspack.config.ts`,
+    // so Rspack resolves it at runtime with a plain `require`. A native
+    // dynamic `import()` crashes in Meteor's production runtime with
+    // ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING, and bundling `juice` fails,
+    // because Meteor can not handle the import attributes syntax.
+    // Example: `import * from "" with { type: "json" }`
+
     // This workaround can be removed when Meteor replaces Babel internally or adds the relevant plugin.
-    const juice = (await import(/* webpackIgnore: true */ "juice")).default;
+    const juice = (await import("juice")).default;
 
     // react can't handle DOCTYPE header, so we add the thing here.
     return juice(
