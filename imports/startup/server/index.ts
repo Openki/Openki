@@ -1,3 +1,4 @@
+import "./i18next-preload";
 import "./fixtures";
 import "./db-updates";
 import "./update-db-cache";
