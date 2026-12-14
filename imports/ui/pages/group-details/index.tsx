@@ -31,7 +31,7 @@ import { Submenu } from "./submenu";
 import { ActionResult } from "/imports/ui/components/ActionResult";
 import { Report } from "/imports/ui/components/report";
 import { GroupCategories } from "/imports/ui/components/groups/categories";
-import { isManualSubscriptionVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/rolePermissions";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 

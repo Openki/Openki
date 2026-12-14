@@ -15,7 +15,7 @@ import { cx } from "/imports/utils/cx";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { isCustom, isParticipant, isPredefined } from "/imports/api/groups/lib/isRole";
-import { canAddToRole, canRemoveFromRole } from "/imports/api/groups/lib/teamPermissions";
+import { canAddToRole, canRemoveFromRole } from "/imports/api/groups/lib/rolePermissions";
 import { RoleEntityDefault } from "/imports/utils/PublicSettings";
 
 import { ProfileLink } from "/imports/ui/components/profile-link";
