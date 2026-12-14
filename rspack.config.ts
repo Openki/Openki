@@ -51,13 +51,6 @@ export default defineConfig((Meteor) => {
       }),
     ],
     ...swcConfig,
-    ...(Meteor.isServer && {
-      // Keep `juice` as an external dependency so it is resolved at runtime
-      // with a plain `require`. Bundling it fails, because it uses the JSON
-      // import attributes syntax (`with { type: "json" }`), which Meteor's
-      // production runtime can not handle.
-      externals: [/^juice$/],
-    }),
     ...(Meteor.isClient && {
       resolve: {
         // Skip resolution for `node:*` built-in modules when building the client
@@ -108,6 +101,21 @@ export default defineConfig((Meteor) => {
             publicPath: Meteor.isDevelopment ? "/__rspack__/" : "/",
           },
         },
+        ...(Meteor.isServer
+          ? [
+              {
+                // `cheerio/slim` (used by `juice`) default-imports `dom-serializer`.
+                // Because both `import` and `require` are in `conditionNames`,
+                // Rspack resolves `dom-serializer` to its CommonJS build and
+                // binds the module namespace object instead of `.default`,
+                // which crashes with "render is not a function". Restrict
+                // matching modules to ESM conditions so that the ESM build of
+                // `dom-serializer` is used.
+                test: /node_modules[\\/]cheerio[\\/]/,
+                resolve: { conditionNames: ["import", "node", "default"] },
+              },
+            ]
+          : []),
       ],
     },
   };
