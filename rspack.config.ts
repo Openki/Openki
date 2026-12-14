@@ -51,6 +51,13 @@ export default defineConfig((Meteor) => {
       }),
     ],
     ...swcConfig,
+    ...(Meteor.isServer && {
+      // Keep `juice` as an external dependency so it is resolved at runtime
+      // with a plain `require`. Bundling it fails, because it uses the JSON
+      // import attributes syntax (`with { type: "json" }`), which Meteor's
+      // production runtime can not handle.
+      externals: [/^juice$/],
+    }),
     ...(Meteor.isClient && {
       resolve: {
         // Skip resolution for `node:*` built-in modules when building the client
