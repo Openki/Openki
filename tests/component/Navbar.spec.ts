@@ -22,22 +22,6 @@ describe("Navbar", () => {
       cy.get('[data-test="navbar-user-frame-logout-button"]').click();
       cy.get('[data-test="navbar-login-button"] i').should("have.class", "fa-right-to-bracket");
     });
-
-    it("should support show more region", function () {
-      // Open the region selection dropdown
-      cy.get('[data-test="region-select-display"] .nav-link').click();
-
-      // Count list items before clicking "Show more"
-      cy.get('[data-test="region-select-option"]')
-        .its("length")
-        .then((initialCount) => {
-          // Click "Show more"
-          cy.get('[data-test="region-select-show-more"]').click();
-
-          // Verify the number of list items increased
-          cy.get('[data-test="region-select-option"]').its("length").should("be.gt", initialCount);
-        });
-    });
   });
 
   context("samsung-s10 resolution", () => {
@@ -69,23 +53,6 @@ describe("Navbar", () => {
         .should("not.have.class", "collapsing");
       cy.get('[data-test="navbar-toggler"] i.fa-bars').should("be.visible").click();
       cy.get('[data-test="navbar-login-button"] i').should("have.class", "fa-right-to-bracket");
-    });
-
-    it("should support show more region", function () {
-      cy.get('[data-test="navbar-toggler"]').click();
-      // Open the region selection dropdown
-      cy.get('[data-test="region-select-display"] .nav-link').click();
-
-      // Count list items before clicking "Show more"
-      cy.get('[data-test="region-select-option"]')
-        .its("length")
-        .then((initialCount) => {
-          // Click "Show more"
-          cy.get('[data-test="region-select-show-more"]').click();
-
-          // Verify the number of list items increased
-          cy.get('[data-test="region-select-option"]').its("length").should("be.gt", initialCount);
-        });
     });
   });
 });

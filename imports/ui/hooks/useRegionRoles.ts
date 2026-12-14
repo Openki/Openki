@@ -9,7 +9,7 @@ export function useRegionRoles(regionId: RegionEntity["_id"] | undefined) {
 
   let roles: RoleEntity[] = [];
 
-  if (isLoading()) {
+  if (isLoading() || !regionId) {
     return [isLoading, roles, region] as const;
   }
 

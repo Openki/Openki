@@ -1,7 +1,7 @@
 // file://./../../imports/ui/components/tenants/settings/index.tsx
 
 beforeEach(() => {
-  cy.visitOpenki("/tenant/03396e52b5", { username: "Kopf" });
+  cy.visitOpenki("/tenant/a609f447ba", { username: "Kopf" });
 });
 
 describe("tenant settings", () => {
