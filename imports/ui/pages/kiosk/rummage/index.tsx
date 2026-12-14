@@ -384,13 +384,13 @@ export function KioskRummagePage() {
         >
           <div
             className={cx(
-              "position-absolute top-0 start-0 end-0 bottom-0 text-white fs-1 overflow-hidden",
+              "position-absolute top-0 start-0 end-0 bottom-0 text-white overflow-hidden",
               slideOut && "slide-out",
             )}
             style={{ backgroundColor: DododoVioletColor }}
             onClick={handleSlideOut}
           >
-            <div className="position-absolute top-50 start-50 translate-middle fs-1 fw-bold text-center">
+            <div className="position-absolute top-50 start-50 translate-middle fs-0 fw-bold text-center">
               {/* a decorative logo */}
               {PublicSettings.rummageLogoBig.src && (
                 <img src={PublicSettings.rummageLogoBig.src} alt="" style={{ maxWidth: "800px" }} />
