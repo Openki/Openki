@@ -1,3 +1,15 @@
+# v0.15.3 - 2026-12-14
+
+## Highlights
+
+- **Rename "Find" to "Search"**: The groups entry in the navigation is now called "Search".
+
+## Fixes
+
+- **Emails**: Fixed a bug where emails were not sent anymore due to a broken `juice` import in production.
+- **Group history entry no shown**: Fixed a bug where events were not shown in the group history.
+- **Hide region tag**: The region tag is now hidden when the displayed region matches the currently selected region.
+
 # v0.15.2 - 2026-12-10
 
 ## Fixes
