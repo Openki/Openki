@@ -42,10 +42,9 @@ describe("team role", () => {
     cy.visitOpenki("/group/623062d6cf", { username: "31337" });
     cy.get('[data-test="group-details"] .group-members .add-to-role-btn').should("be.visible");
     cy.get('[data-test="group-details"] .group-members .add-to-role-btn').click();
-    cy.get('[data-test="group-details"] .group-members .group-member:nth-child(2) .role-short').should(
-      "include.text",
-      "team",
-    );
+    cy.get(
+      '[data-test="group-details"] .group-members .group-member:nth-child(2) .role-short',
+    ).should("include.text", "team");
     cy.get(
       '[data-test="group-details"] .group-members .group-member:nth-child(2) button[aria-label="Remove as team"]',
     ).click();

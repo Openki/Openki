@@ -166,7 +166,12 @@ export function Filter(props: Props) {
       </div>
       {!showingFilters && (
         <div className="mt-2 text-end">
-          <button id="groups-filter" className="btn btn-link p-0" type="button" onClick={props.onToggleFilters}>
+          <button
+            id="groups-filter"
+            className="btn btn-link p-0"
+            type="button"
+            onClick={props.onToggleFilters}
+          >
             {t("filter.showAllFilters", "Show all filters")}
           </button>
         </div>
