@@ -23,7 +23,7 @@
     "emailLogo": "emails/openki.png",
     "publicTenants": ["8410c099a7", "6815333b85", "defb99e69a"],
     "regionSelection": {
-      "minNumber": 5,
+      "minNumber": 4,
       "aboutLink": {
         "en": "/info/faq#what-is-an-openki-region"
       }
