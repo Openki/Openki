@@ -177,6 +177,7 @@ export const organizations: Template[] = [
     description:
       '<p>Openki is an open education platform where groups can be proposed, discussed, developed, organized, and published. The focus is on promoting self-organization, bringing people and initiatives together, and ensuring a barrier-free exchange of experience and knowledge. The groups are accessible to all, regardless of their financial situation. The organization behind Openki is non-profit and <a href="https://gitlab.com/Openki/Openki">the software is open source on GitLab</a>.</p><p>Find out more about <a href="https://about.openki.net/" target="_blank">Openki and its philosophy</a>.</p>',
     members: ["Kopf"],
+    logoUrl: "organizations/logos/c92ac7c14b4148c788cbc7bf.png",
   },
   {
     name: "Studiengang Kommunikationsguerilla",

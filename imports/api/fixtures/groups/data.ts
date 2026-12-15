@@ -8,6 +8,7 @@ export interface FixtureGroup {
   teamOrganizations?: string[];
   createdby: string;
   description: string;
+  image?: string;
   roles: string[];
   members: {
     user: string;
@@ -1677,6 +1678,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API.md">JSON API</a></li>
 </ul>
 `,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },
@@ -1732,6 +1734,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings#change-map-from-openstreetmap-to-c3-nav">Custom maps configuration</a></li>
 </ul>
 `,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },
@@ -1741,17 +1744,17 @@ export const groups = [
   },
   {
     _id: "xD9pQrHnGw4ZcBtye",
-    name: "About Calendar",
+    name: "About Festival-Calendar",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
     description: `
-<p>The <b>Calendar</b> region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.</p>
+<p>The <b>Festival-Calendar</b> region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.</p>
 
 <h4>Try it out</h4>
 
 <ul>
-  <li><b>Explore the calendar:</b> Browse the <a href="/?region=J6GDhEEvdmdSMzPPF">Calendar region</a> and its event dashboard.</li>
+  <li><b>Explore the calendar:</b> Browse the <a href="/?region=J6GDhEEvdmdSMzPPF">Festival-Calendar region</a> and its event dashboard.</li>
   <li><b>Create an event:</b> Try <a href="/events/create?region=J6GDhEEvdmdSMzPPF">creating a new event</a>.</li>
   <li><b>Timeline view:</b> Explore the <a href="/kiosk/timetable/?region=J6GDhEEvdmdSMzPPF">timetable kiosk</a>, designed for displaying events in a chronological overview.</li>
   <li><b>Event registration:</b> Open an event and try registering as a visitor, without creating an account.</li>
@@ -1770,7 +1773,7 @@ export const groups = [
 
 <h4>Configuration</h4>
 
-<p>The Calendar region uses <b>calendarStartDate</b> to make the calendar open at the beginning of a specific week, which is useful for example for a festival.</p>
+<p>The Festival-Calendar region uses <b>calendarStartDate</b> to make the calendar open at the beginning of a specific week, which is useful for example for a festival.</p>
 
 <p>Its dashboard combines four modules:</p>
 
@@ -1791,18 +1794,19 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
 `,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: [],
     members: [],
-    region: "Calendar (NHW)",
+    region: "Festival-Calendar (NHW)",
   },
   {
     _id: "hM6kSuJvPf5XaQzli",
-    name: "About Learnfestival",
+    name: "About Share-a-Skill Week",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
     description: `
-<p>The <b>Learnfestival</b> region demonstrates how Openki can be adapted for a temporary learning festival. It combines event organization, customized communication and program publishing with integrations for websites, mobile apps and information screens at festival venues.</p>
+<p>The <b>Share-a-Skill Week</b> region demonstrates how Openki can be adapted for a temporary learning festival. It combines event organization, customized communication and program publishing with integrations for websites, mobile apps and information screens at festival venues.</p>
 
 <h4>Try it out</h4>
 
@@ -1829,7 +1833,7 @@ export const groups = [
 
 <h4>Configuration</h4>
 
-<p>The Learnfestival region demonstrates several festival-specific settings:</p>
+<p>The Share-a-Skill Week region demonstrates several festival-specific settings:</p>
 
 <ul>
   <li><pre>calendarStartDate</pre> – Start the calendar view shortly before the festival begins.</li>
@@ -1851,12 +1855,13 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/schedule-xml">Schedule XML and Giggity integration</a></li>
 </ul>
 `,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team"],
     members: [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Learnfestival (ZL)",
+    region: "Share-a-Skill Week (ZL)",
   },
   {
     _id: "wRn2BtCxKd8YqFsom",
@@ -1909,6 +1914,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/kiosk/rummage">Rummage kiosk</a></li>
 </ul>
 `,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
     members: [
       { user: "Kopf", roles: ["team"] },

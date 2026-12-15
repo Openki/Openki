@@ -39,8 +39,8 @@ const mycelia: Omit<VenueTemplate, "region"> = {
 const myceliaRegions = [
   "9JyFCoKWkxnf8LWPh" /* Learning */,
   "MPKEnGGC8T9XyCCRG" /* Tenants */,
-  "J6GDhEEvdmdSMzPPF" /* Calendar (NHW) */,
-  "h4MnI3psRr8hSljk2" /* Learnfestival (ZL) */,
+  "J6GDhEEvdmdSMzPPF" /* Festival-Calendar (NHW) */,
+  "h4MnI3psRr8hSljk2" /* Share-a-Skill Week (ZL) */,
   "5JyFCoKwkxnf8LWoh" /* Projects */,
 ];
 

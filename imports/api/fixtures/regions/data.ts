@@ -1,42 +1,15 @@
-import { RoleEntity } from "/imports/utils/PublicSettings";
+import { RegionTemplate } from "/imports/api/fixtures/regions/RegionTemplate";
 
-export const regions: {
-  _id: string;
-  name: string;
-  nameEn: string;
-  loc?: [number, number];
-  tz: string;
-  calendarStartDate?: "twoDaysAgo" | "weekStart";
-  defaultTeamOrganizations?: string[];
-  singleEvents?: boolean;
-  country?: string;
-  region?: string;
-  tenant?: string;
-  admin?: string;
-  custom?: {
-    siteName?: string;
-    siteStage?: string;
-    headerLogo?: { src: string; alt: string };
-    emailLogo?: string;
-  };
-  dashboard?: {
-    entity: "organization" | "group" | "groupWithoutPropose" | "event" | "eventsMap" | "propose";
-    title?: string;
-    query?: string;
-    showAll?: { link?: string; text?: string };
-  }[];
-  map?: {
-    crs?: "Simple";
-    api: "c3nav";
-    apiUrl: string;
-    layers: { name: string; level: number; tileUrl: string }[];
-    defaultLevel: number;
-    maxZoom: number;
-    attribution: string;
-  };
-  roles?: RoleEntity[];
-  allowUserCustomRoleCreation: boolean;
-}[] = [
+/*
+ * This file contains test data and example configurations showing how Openki can be used.
+ * These can be explored, for example, at sandbox.openki.net
+ *
+ * A complete list of all configuration options for a region can be found in /imports/api/regions/regions.ts
+ *
+ * A complete list of all configuration options for your own instance can be found in /settings/settings-example.jsonc
+ */
+
+export const regions: RegionTemplate[] = [
   {
     _id: "9JyFCoKWkxnf8LWPh",
     name: "Learning",
@@ -310,107 +283,6 @@ export const regions: {
         },
         permissions: {},
       },
-      {
-        id: "team",
-        appearance: {
-          icon: "fa-solid fa-bullhorn",
-          proposal: false,
-          filter: true,
-        },
-        behavior: {
-          preset: true,
-          editable: false,
-          hasChat: true,
-          subscription: {
-            manual: "unless-occupied",
-            onPropose: true,
-          },
-          notifications: {
-            onJoin: true,
-            onRsvp: true,
-            onComment: true,
-          },
-        },
-        permissions: {
-          editGroup: true,
-          moderateDiscussion: true,
-          notifyAllMembers: true,
-          accessAllChats: true,
-          assignRoles: ["team"],
-        },
-      },
-    ],
-  },
-  {
-    _id: "J6GDhEEvdmdSMzPPF",
-    name: "Calendar (NHW)",
-    nameEn: "Calendar (NHW)",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    calendarStartDate: "weekStart",
-    custom: {
-      siteName: "Calendar",
-      siteStage: "by Openki",
-    },
-    dashboard: [
-      {
-        entity: "group",
-        title: "dashboard.recentActivities.title",
-        query: "internal=0",
-      },
-      {
-        entity: "eventsMap",
-        title: "dashboard.eventsMap.title",
-        query: "after=now&internal=0&canceled=0",
-      },
-      {
-        entity: "event",
-        title: "dashboard.userRegistredFor.title",
-        query: "participant={currentUser}&after=now&sort=start",
-      },
-      {
-        entity: "event",
-        title: "dashboard.upcomingEvents.title",
-        query: "after=now&sort=start&internal=0&canceled=0",
-      },
-    ],
-    allowUserCustomRoleCreation: false,
-    roles: [],
-  },
-  {
-    _id: "h4MnI3psRr8hSljk2",
-    name: "Learnfestival (ZL)",
-    nameEn: "Learnfestival (ZL)",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    calendarStartDate: "twoDaysAgo",
-    defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"],
-    singleEvents: true,
-    tenant: "Zuerich Lernt",
-    admin: "Support",
-    custom: {
-      siteName: "Learnfestival",
-      siteStage: "by Openki",
-    },
-    dashboard: [
-      {
-        entity: "group",
-        title: "dashboard.newProposals.title",
-        query: "state=proposal&internal=0&sort=-time_created",
-      },
-      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
-      {
-        entity: "event",
-        title: "dashboard.upcomingEvents.title",
-        query: "after=now&sort=start&internal=0&canceled=0",
-      },
-    ],
-    allowUserCustomRoleCreation: false,
-    roles: [
       {
         id: "team",
         appearance: {
@@ -1638,5 +1510,108 @@ export const regions: {
       },
     ],
     allowUserCustomRoleCreation: true,
+  },
+  {
+    _id: "h4MnI3psRr8hSljk2",
+    name: "Share-a-Skill Week (ZL)",
+    nameEn: "Share-a-Skill Week (ZL)",
+    country: "CH",
+    region: "ZH",
+    loc: [47.3784, 8.5257],
+    tz: "Europe/Zurich",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "twoDaysAgo",
+    defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"] /* Zürich lernt 2024 */,
+    singleEvents: true,
+    tenant: "Zuerich Lernt",
+    admin: "Support",
+    custom: {
+      siteName: "Share-a-Skill Week",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+    ],
+    allowUserCustomRoleCreation: false,
+    roles: [
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+  },
+  {
+    _id: "J6GDhEEvdmdSMzPPF",
+    name: "Festival-Calendar (NHW)",
+    nameEn: "Festival-Calendar (NHW)",
+    country: "CH",
+    region: "ZH",
+    loc: [47.3784, 8.5257],
+    tz: "Europe/Zurich",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "weekStart",
+    custom: {
+      siteName: "Festival-Calendar",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "event",
+        title: "dashboard.userRegistredFor.title",
+        query: "participant={currentUser}&after=now&sort=start",
+      },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+    ],
+    allowUserCustomRoleCreation: false,
+    roles: [],
   },
 ];
