@@ -1614,4 +1614,222 @@ export const regions: RegionTemplate[] = [
     allowUserCustomRoleCreation: false,
     roles: [],
   },
+  {
+    _id: "SoC7nfpk9QmWd2xrq",
+    name: "Selforganized Conference",
+    nameEn: "Selforganized Conference",
+    country: "FR",
+    loc: [48.1737, 6.9205],
+    tz: "Europe/Paris",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "weekStart",
+    defaultTeamOrganizations: ["Qw7SoC25xRt9YpLm2"] /* Selforganized Conference 2025 */,
+    singleEvents: true,
+    custom: {
+      siteName: "Selforganized Conference",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForFacilitators.title",
+        query: "needsRole=facilitator&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForVenues.title",
+        query: "needsRole=host&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "propose",
+      },
+    ],
+    allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "facilitator",
+        appearance: {
+          icon: "fa-solid fa-chalkboard-user",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "documenter",
+        appearance: {
+          icon: "fa-solid fa-pen-nib",
+          proposal: true,
+          filter: true,
+          translations: {
+            short: {
+              en: "documenter",
+            },
+            subscribe: {
+              en: "I can document the session",
+            },
+            subscribed: {
+              en: "You are listed as documenter",
+            },
+            description: {
+              en: "a documenter",
+            },
+            "find.roleNeeded": {
+              en: "Looking for a documenter",
+            },
+            "groupList.statusTitle.roleNeeded": {
+              en: "Needs a documenter",
+            },
+            "groupList.statusTitle.roleOccupied": {
+              en: "Has a documenter",
+            },
+            "groupList.statusTitle.roleOccupiedByUser": {
+              en: "You are a documenter",
+            },
+            "notification.join.mail.intro": {
+              en: "{USER} just joined {GROUP} as documenter\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
+            },
+            "group.firstSteps": {
+              en: "If not done already, please mention in your personal message how you want to document the session (notes, protocol, recording).\n\n{GUIDE}",
+            },
+            "group.messageInfo": {
+              en: "Leave a message about how you want to document the session. The message will appear next to your name.",
+            },
+          },
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "tech",
+        appearance: {
+          icon: "fa-solid fa-screwdriver-wrench",
+          proposal: true,
+          filter: true,
+          translations: {
+            short: {
+              en: "tech support",
+            },
+            subscribe: {
+              en: "I can provide tech support",
+            },
+            subscribed: {
+              en: "You are listed as tech support",
+            },
+            description: {
+              en: "a tech support",
+            },
+            "find.roleNeeded": {
+              en: "Looking for tech support",
+            },
+            "groupList.statusTitle.roleNeeded": {
+              en: "Needs tech support",
+            },
+            "groupList.statusTitle.roleOccupied": {
+              en: "Has tech support",
+            },
+            "groupList.statusTitle.roleOccupiedByUser": {
+              en: "You are the tech support",
+            },
+            "notification.join.mail.intro": {
+              en: "{USER} just joined {GROUP} as tech support\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
+            },
+            "group.firstSteps": {
+              en: "If not done already, please mention in your personal message which equipment you can provide or set up.\n\n{GUIDE}",
+            },
+            "group.messageInfo": {
+              en: "Leave a message about which equipment you can provide. The message will appear next to your name.",
+            },
+          },
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+  },
 ];

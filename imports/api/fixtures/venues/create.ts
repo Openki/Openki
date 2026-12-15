@@ -6,6 +6,7 @@ import { FacilityOption, Venues } from "/imports/api/venues/venues";
 
 import { venues as venuesBase } from "./data";
 import { venues as zuerichlerntVenues } from "./zuerichlernt";
+import { venues as conferenceVenues } from "./selforganized-conference";
 import { Log } from "../../log/log";
 
 export interface VenueTemplate {
@@ -35,7 +36,7 @@ export interface VenueTemplate {
 }
 
 export async function create() {
-  const venues = [...venuesBase, ...zuerichlerntVenues];
+  const venues = [...venuesBase, ...zuerichlerntVenues, ...conferenceVenues];
   const testRegion = await Regions.findOneAsync("9JyFCoKWkxnf8LWPh");
   if (!testRegion) {
     throw new Error("Unexpected undefined");
