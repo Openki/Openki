@@ -5,6 +5,7 @@ import { sendGroupChatMessage } from "/imports/api/group-chat-messages/methods";
 import { AutoGrowTextArea } from "../../form-control/AutoGrowTextArea";
 import { useGroupChatMessages } from "/imports/api/group-chat-messages/publications";
 import { useEventListener } from "/imports/ui/hooks/useEventListener";
+import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { GroupChatMessage } from "./group-chat-message";
 import { ProfileLink } from "../../profile-link";
 import { useTranslation } from "react-i18next";
@@ -21,6 +22,7 @@ const messageSequenceTimeLimit = 1000 * 60 * 15; // 15 min
 
 export function GroupRoleChat({ group, roleId }: Props) {
   const [isLoading, messages] = useGroupChatMessages(group._id, roleId);
+  const [isRegionRolesLoading, regionRoles] = useRegionRoles(group.region);
 
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
@@ -31,11 +33,10 @@ export function GroupRoleChat({ group, roleId }: Props) {
   if (!role) {
     throw new Error(`Expected role to exist in group: ${roleId}`);
   }
-  const chatParticipants = group.getGroupChatParticipants(role);
 
   async function sendMessage() {
     // Don't allow sending messages if no other participants in the chat
-    if (!hasOtherParticipants) {
+    if (!hasOtherParticipantsWithSameRole) {
       return;
     }
     const element = messageInputRef.current;
@@ -60,7 +61,8 @@ export function GroupRoleChat({ group, roleId }: Props) {
       });
   }
 
-  const hasOtherParticipants = chatParticipants.length >= 2;
+  const allChatParticipants = group.getGroupChatParticipants(regionRoles, role);
+  const hasOtherParticipantsWithSameRole = group.membersWithRole(role).length >= 2;
 
   // Allow sending messages with a keyboard shortcut
   useEventListener(document, "keydown", async (event) => {
@@ -100,9 +102,13 @@ export function GroupRoleChat({ group, roleId }: Props) {
     return () => observer.disconnect();
   }, [hasScrolled, isLoading]);
 
+  if (isRegionRolesLoading()) {
+    return null;
+  }
+
   return (
     <div className="max-h-75vh">
-      {hasOtherParticipants && (
+      {hasOtherParticipantsWithSameRole && (
         <header className="small border-bottom border-secondary">
           <details>
             <summary className="d-flex justify-content-between align-items-center p-2">
@@ -110,7 +116,7 @@ export function GroupRoleChat({ group, roleId }: Props) {
                 {t(
                   "group.roleChats.description",
                   "Group chat with you and {NUM, plural, =0{currently no one else} one{one other user} other{# others}}.",
-                  { NUM: chatParticipants.length - 1 },
+                  { NUM: allChatParticipants.length - 1 },
                 )}
               </span>
               <span className="btn btn-sm btn-light">
@@ -119,7 +125,7 @@ export function GroupRoleChat({ group, roleId }: Props) {
             </summary>
 
             <ul className="m-0 pe-2 pb-2">
-              {chatParticipants.map((participant) => (
+              {allChatParticipants.map((participant) => (
                 <li key={participant.user}>
                   <ProfileLink userId={participant.user} />
                 </li>
@@ -154,11 +160,11 @@ export function GroupRoleChat({ group, roleId }: Props) {
               />
             );
           })}
-          {(messages.length === 0 || !hasOtherParticipants) && (
+          {(messages.length === 0 || !hasOtherParticipantsWithSameRole) && (
             <div className="fst-italic fst-bold">
               {t(
                 "group.roleChats.emptyMessage",
-                "Tip: Invite other team members and use this chat to organize.",
+                "Tip: Invite others and use this chat to organize.",
               )}
             </div>
           )}
@@ -186,13 +192,13 @@ export function GroupRoleChat({ group, roleId }: Props) {
           placeholder={t("group.roleChats.inputPlaceholder", "Message")}
           // oxlint-disable jsx-a11y/no-autofocus
           autoFocus={true}
-          disabled={!hasOtherParticipants}
+          disabled={!hasOtherParticipantsWithSameRole}
         />
 
         <button
           className="btn btn-primary btn-sm justify-self-end align-self-end aspect-square rounded-circle"
           onClick={sendMessage}
-          disabled={!hasOtherParticipants || isSubmitting}
+          disabled={!hasOtherParticipantsWithSameRole || isSubmitting}
           id="send-group-chat-message"
           aria-label={t("group.roleChats.sendMessage", "Send message")}
           data-bs-title={t("group.roleChats.sendMessage", "Send message")}

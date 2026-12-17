@@ -1,4 +1,6 @@
-import { GroupCustomRole, GroupEntity, Groups } from "./groups";
+import { GroupCustomRole, GroupEntity, GroupMember, GroupModel, Groups } from "./groups";
+import { isSameRole } from "/imports/api/groups/lib/isRole";
+import { RoleType } from "/imports/api/groups/lib/Role";
 import { UserEntity } from "/imports/api/users/users";
 
 export async function afterUpdate(groupId: string, userId: string) {
@@ -45,6 +47,37 @@ export async function afterSubscribeToRole(groupId: string, userId: string, role
         type: "userSubscribed",
         data: { user: userId, role: roleId },
       },
+    },
+  });
+}
+
+export async function afterUnsubscribeFromAllRoles(group: GroupModel, member: GroupMember) {
+  const historyEntries = group.roles
+    .filter((r) => member.roles.some((mr) => isSameRole(mr, r)))
+    .map((groupRole) => {
+      switch (groupRole.type) {
+        case RoleType.Predefined:
+          return {
+            dateTime: new Date(),
+            type: "userUnsubscribed",
+            data: { user: member.user, role: groupRole.id },
+          };
+        case RoleType.Custom:
+          return {
+            dateTime: new Date(),
+            type: "userUnsubscribedFromCustomRole",
+            // We store the roleLabel so we can show it even if the custom role changes.
+            data: { user: member.user, role: groupRole.label },
+          };
+
+        default:
+          throw new Error("Unexpected value for groupRole.type");
+      }
+    });
+
+  await Groups.updateAsync(group._id, {
+    $addToSet: {
+      history: { $each: historyEntries },
     },
   });
 }

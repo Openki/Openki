@@ -93,9 +93,7 @@ export function Filter(props: Props) {
             <button
               className="btn btn-lg btn-link p-0"
               type="button"
-              onClick={() => {
-                props.onToggleFilters();
-              }}
+              onClick={props.onToggleFilters}
             >
               <span className="filter-remove-btn-text">
                 {t("find.hideFilters", "Remove all filters")}
@@ -149,21 +147,11 @@ export function Filter(props: Props) {
                       "filterCaptions.archived.title",
                       "Show only groups that are archived",
                     )}
-                    onClick={() => {
-                      props.onArchivedClick();
-                    }}
-                    onMouseOver={() => {
-                      props.onArchivedMouseOver();
-                    }}
-                    onMouseOut={() => {
-                      props.onArchivedMouseOut();
-                    }}
-                    onFocus={() => {
-                      props.onArchivedMouseOver();
-                    }}
-                    onBlur={() => {
-                      props.onArchivedMouseOut();
-                    }}
+                    onClick={props.onArchivedClick}
+                    onMouseOver={props.onArchivedMouseOver}
+                    onMouseOut={props.onArchivedMouseOut}
+                    onFocus={props.onArchivedMouseOver}
+                    onBlur={props.onArchivedMouseOut}
                   >
                     <span className="filter-caption-text">
                       {t("filterCaptions.archived.label", "Archived")}
@@ -179,13 +167,7 @@ export function Filter(props: Props) {
       </div>
       {!showingFilters && (
         <div className="filter-actions">
-          <button
-            className="btn btn-link p-0"
-            type="button"
-            onClick={() => {
-              props.onToggleFilters();
-            }}
-          >
+          <button className="btn btn-link p-0" type="button" onClick={props.onToggleFilters}>
             {t("filter.showAllFilters", "Show all filters")}
           </button>
         </div>

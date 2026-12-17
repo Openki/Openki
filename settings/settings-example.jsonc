@@ -1,7 +1,7 @@
 /*
  * This file describes all configurations and customization options. Remove the
  * comment at the end of the line to make it work or start from a copy of the
- * file "productive-basic.json in the same folder
+ * file "productive-basic.json" in the same folder
  */
 
 {
@@ -78,6 +78,17 @@
     },
 
     /*
+     * NOTE: Temporarily, until openki.net and the theme are ready to define it more generally.
+     */
+    "rummageLogoBig": {
+      "src": "",
+    },
+    "rummageLogoSmall": {
+      "src": "",
+    },
+    "rummageLogoLink": "",
+
+    /*
      * Can be a logo from the `/private/*` folder, from our s3 file storage (must
      * start with the `"publicUrlBase"` setting) or a base64 encoded string.
      */
@@ -125,6 +136,18 @@
     "matomo": {
       "url": "https://analytics.mydomain.com/",
       "site": 1, // Matomo id
+
+      /*
+       * Path to the matomo js script, appended to the "url" setting.
+       * Default: "js/"
+       */
+      "jsPath": "js/",
+
+      /*
+       * Path to the matomo php tracker, appended to the "url" setting.
+       * Default: "js/"
+       */
+      "phpPath": "js/",
     },
 
     /*
@@ -340,109 +363,240 @@
       },
     ],
 
-    /* Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property */
+    /* 
+     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property 
+     *
+     * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
+     * the only exception is the `editGroup` permission, which does not take effect until the next 
+     * denormalization. See: `updateDbCacheSchedule` setting
+     */
     "defaultRoles": [
       {
         /* A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
         "id": "participant",
-        /* Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
-        "icon": "fa-solid fa-thumbs-up",
-        /*
-         * The role appears as "proposed only" in the member list.
-         * Default: false
-         */
-        "proposal": false,
-        /*
-         * The role is always added to the group on creation.
-         * Default: false
-         */
-        "preset": true,
-        /*
-         * The role can be edited (added/removed to the group) after a group has been created
-         * by the editors of a group.
-         * Default: false
-         */
-        "editable": false,
-        /*
-         * Each role can have custom translations.
-         * You only need to include the keys you want to change.
-         * If a key is not defined in your overrides, the default translation from
-         * `i18n/roles/*.json` will be used instead.
-         *
-         * Below is a list of some useful keys.
-         */
-        "translations": {
-          // In this case, only the short form will be using the custom translation
-
+        "appearance": {
+          /* Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
+          "icon": "fa-solid fa-thumbs-up",
           /*
-           * A short label that appears next to the user or can be used in a text.
-           * If you define your own role and it is specified, it will be used when generating fallback strings.
+           * The role appears as "proposed only" in the member list.
+           * Default: true
            */
-          "short": {
-            "en": "participant",
-            "de": "teilnehmer",
-            "sv": "deltagare",
+          "proposal": false,
+          /*
+           * The role appears in the filter on the search view. Show all filters -> Roles -> Looking for a ...
+           * Default: true
+           */
+          "filter": false,
+          /*
+           * Each role can have custom translations.
+           * You only need to include the keys you want to change.
+           * If a key is not defined in your overrides, the default translation from
+           * `i18n/roles/*.json` will be used instead.
+           *
+           * Below is a list of some useful keys.
+           */
+          "translations": {
+            // In this case, only the short form will be using the custom translation
+
+            /*
+             * A short label that appears next to the user or can be used in a text.
+             * If you define your own role and it is specified, it will be used when generating fallback strings.
+             */
+            "short": {
+              "en": "participant",
+              "de": "teilnehmer",
+              "sv": "deltagare",
+            },
+
+            /*
+             * A short description, shown on group create/edit.
+             *
+             * Default: "{ROLE_upperFirst}"
+             * Example: "a host that provides a place"
+             */
+            // description: { ... },
+
+            /*
+             * A call to action, shown on the button to subscribe as a role to a group.
+             *
+             * Default: "I can be {ROLE}"
+             * Example: "I have a place to host this"
+             */
+            // subscribe: { ... },
+
+            /*
+             * A message, shown after a user has subscribe. `\n` can be used to add a linebreak.
+             * The variable `{GUIDE}` can be used to show the link from the `groupGuideLink`
+             * setting from `settings.json`.
+             *
+             * Default: ""
+             * Example: "If not done already, please mention your experiences on the topic in your personal
+             *          message.\n\n{GUIDE}"
+             */
+            // "group.firstSteps": { ... },
+
+            /*
+             * A message send to the coordination team, after a user has subscribe. `\n` can be used to
+             * add a linebreak. The variable `{USER}` and `{GROUP}` are available.
+             *
+             * Default: "{USER} just joined {GROUP} as {ROLE}"
+             * Example: "{USER} just joined {GROUP} as mentor\n\nIf you like them to collaborate feel free
+             *          to contact them. You can give them rights to edit {GROUP} and make them part of the
+             *          coordination team by clicking the megaphone next to their name."
+             */
+            // "notification.join.mail.intro": { ... },
+          },
+        },
+        "behavior": {
+          /*
+           * The role is always added to the group on creation.
+           * Default: false
+           */
+          "preset": true,
+          /*
+           * The role can be edited (added/removed to the group) after a group has been created
+           * by the editors of a group.
+           * Default: true
+           */
+          "editable": false,
+          /*
+           * All members of this role have a chat together.
+           * Default: false
+           */
+          "hasChat": false,
+
+          "subscription": {
+            /**
+             * This setting specifies when the role is displayed in the group so that
+             * the user can subscribe to it.
+             * "always": Manual subscription is always possible.
+             * "unless-occupied": Manual subscription is only possible if no one else
+             *                    has already subscribed.
+             * Default: "always"
+             */
+            "manual": "always",
+            /**
+             * This role is given to a user when they propose a new group.
+             * `behavior.preset` needs also be `true` to get this working.
+             * Default: false
+             */
+            "onPropose": true,
+            /**
+             * This role is given to a user on rsvp to a event.
+             * Default: false
+             */
+            "onRsvp": true,
           },
 
+          "notifications": {
+            /**
+             * Get an notification if a user subscribe to the group.
+             * Default: false
+             */
+            "onJoin": false,
+            /**
+             * Get an notification if a user rsvp to an event of the group.
+             * Default: false
+             */
+            "onRsvp": false,
+            /**
+             * Get an notification if a user posts a comment in the group discussion.
+             * Default: false
+             */
+            "onComment": true,
+          },
+        },
+        /*
+         * Permissions granted to the members of this role.
+         */
+        "permissions": {
           /*
-           * A short description, shown on group create/edit.
-           *
-           * Default: "{ROLE_upperFirst}"
-           * Example: "a host that provides a place"
+           * Members of this role can edit the group (name, description,
+           * and other fields), create events, see detailed history (add/remove organizations)
+           * and send message to all participants from a event.
+           * Default: false
            */
-          // description: { ... },
-
+          "editGroup": false,
           /*
-           * A call to action, shown on the button to subscribe as a role to a group.
-           *
-           * Default: "I can be {ROLE}"
-           * Example: "I have a place to host this"
+           * Members of this role can delete posts of other users in the
+           * group discussion.
+           * Default: false
            */
-          // subscribe: { ... },
-
+          "moderateDiscussion": false,
           /*
-           * A message, shown after a user has subscribe. `\n` can be used to add a linebreak.
-           * The variable `{GUIDE}` can be used to show the link from the `groupGuideLink`
-           * setting from `settings.json`.
-           *
-           * Default: ""
-           * Example: "If not done already, please mention your experiences on the topic in your personal
-           *          message.\n\n{GUIDE}"
+           * Members of this role can send a message to all members of a group
+           * or to all participants in an event.
+           * Default: false
            */
-          // "group.firstSteps": { ... },
-
+          "notifyAllMembers": false,
           /*
-           * A message send to the coordination team, after a user has subscribe. `\n` can be used to
-           * add a linebreak. The variable `{USER}` and `{GROUP}` are available.
-           *
-           * Default: "{USER} just joined {GROUP} as {ROLE}"
-           * Example: "{USER} just joined {GROUP} as mentor\n\nIf you like them to collaborate feel free
-           *          to contact them. You can give them rights to edit {GROUP} and make them part of the
-           *          coordination team by clicking the megaphone next to their name."
+           * Have access to all role chats within a group.
+           * Default: false
            */
-          // "notification.join.mail.intro": { ... },
+          "accessAllChats": false,
+          /*
+           * Members of this role can assign other users to those roles.
+           * Use with caution: Depending on the settings, users may be able to
+           * grant themselves additional permissions by assigning themselves the role.
+           * For all custom roles use "CustomRole".
+           */
+          "assignRoles": ["team"],
         },
       },
       {
         "id": "mentor",
-        "icon": "fa-solid fa-graduation-cap",
-        "proposal": true,
-        "preset": false,
-        "editable": true,
+        "appearance": {
+          "icon": "fa-solid fa-graduation-cap",
+          "proposal": true,
+          "filter": true,
+        },
+        "behavior": {
+          "preset": false,
+          "editable": true,
+        },
+        "permissions": {},
       },
       {
         "id": "host",
-        "icon": "fa-solid fa-house",
-        "proposal": true,
-        "preset": false,
-        "editable": true,
+        "appearance": {
+          "icon": "fa-solid fa-house",
+          "proposal": true,
+          "filter": true,
+        },
+        "behavior": {
+          "preset": false,
+          "editable": true,
+        },
+        "permissions": {},
       },
       {
         "id": "team",
-        "icon": "fa-solid fa-bullhorn",
-        "proposal": false,
-        "preset": true,
-        "editable": false,
+        "appearance": {
+          "icon": "fa-solid fa-bullhorn",
+          "proposal": false,
+          "filter": true,
+        },
+        "behavior": {
+          "preset": true,
+          "editable": false,
+          "hasChat": true,
+          "subscription": {
+            "manual": "unless-occupied",
+            "onPropose": true,
+          },
+          "notifications": {
+            "onJoin": true,
+            "onRsvp": true,
+            "onComment": true,
+          },
+        },
+        "permissions": {
+          "editGroup": true,
+          "moderateDiscussion": true,
+          "notifyAllMembers": true,
+          "accessAllChats": true,
+          "assignRoles": ["team"],
+        },
       },
     ],
 
@@ -590,7 +744,8 @@
 
   /*
    * Sender and recipient address for "Report problem" function. The recipient is also
-   * visible in e-mails sent to users.
+   * visible in e-mails sent to users. The recipient is also used for alert emails
+   * to instance admins.
    */
   "reporter": {
     /*
@@ -680,7 +835,7 @@
   "notificationGracePeriodHours": 72,
 
   /*
-   * Cron schedule (minute hour day-of-month month day-of-week or other crontab syntax) for
+   * Cron schedule (minute hour day-of-month month day-of-week or other crontab syntax) to
    * update the denormalized db cache fields. That shouldn’t actually be
    * necessary, as the cache is usually denormalised when the database is
    * updated, but there are exceptions, for example, if the data has been
@@ -733,7 +888,7 @@
   ],
 
   /*
-   * That web pages are pre-rendered for webcrawlers on the server side so that
+   * With this setting web pages are pre-rendered for webcrawlers on the server side so that
    * no client code has to be executed. See: https://guide.meteor.com/deployment.html#seo
    */
   "PrerenderIO": {

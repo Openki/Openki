@@ -1,6 +1,6 @@
 {
   "name": "openki",
-  "version": "0.13.3",
+  "version": "0.16.0",
   "description": "GroupOrganizationPlatform",
   "main": "server/main.ts",
   "directories": {

@@ -5,6 +5,8 @@ import { GroupChatMessages } from "./group-chat-messages";
 import { ServerPublishMany } from "/imports/utils/ServerPublish";
 import { Meteor } from "meteor/meteor";
 import { Groups } from "../groups/groups";
+import { loadRoles } from "../regions/loadRoles";
+import { isPredefined } from "/imports/api/groups/lib/isRole";
 
 export const [groupChatMessages, useGroupChatMessages] = ServerPublishMany(
   "groupChatMessages",
@@ -27,7 +29,13 @@ export const [groupChatMessages, useGroupChatMessages] = ServerPublishMany(
       throw new Meteor.Error(404, `Group ${groupId} does not have role ${roleId}`);
     }
 
-    const groupRoleChatParticipants = group.getGroupChatParticipants(role);
+    const regionRoles = await loadRoles(group.region);
+
+    if (!isPredefined(role) || !regionRoles.find((r) => r.id === role.id)?.behavior.hasChat) {
+      throw new Meteor.Error(400, `Chat is not enabled for role with ${role.id} id.`);
+    }
+
+    const groupRoleChatParticipants = group.getGroupChatParticipants(regionRoles, role);
     if (!groupRoleChatParticipants.some((member) => member.user === user._id)) {
       throw new Meteor.Error(403, `User can not access group chat for role ${roleId}`);
     }

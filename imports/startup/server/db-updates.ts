@@ -85,6 +85,7 @@ if (runBackgroundTasks) {
     "2026.07.09 cleanupLogData": () => import("./updates/2026.07.09 cleanupLogData"),
     "2026.09.06 refactorGroupRoles": () => import("./updates/2026.09.06 refactorGroupRoles"),
     "2026.09.29 refactorRegionRoles": () => import("./updates/2026.09.29 refactorRegionRoles"),
+    "2026.12.14 refactorRegionRoles": () => import("./updates/2026.12.14 refactorRegionRoles"),
   };
 
   const UpdatesApplied = new Mongo.Collection<UpdatesAppliedEntity>("UpdatesApplied");

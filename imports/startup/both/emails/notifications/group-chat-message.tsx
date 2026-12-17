@@ -42,7 +42,10 @@ export async function record(messageId: string) {
   if (!role) {
     throw new Error(`Expected role to exist in group: ${message.roleId}`);
   }
-  let recipients = group.getGroupChatParticipants(role).map((m) => m.user);
+
+  // only members with the same role get the message,
+  // user with a role with permission "accessAllChats" do net get messages from all chats
+  let recipients = group.membersWithRole(role).map((m) => m.user);
 
   // Don't send to the user who sent the message
   if (message.userId) {

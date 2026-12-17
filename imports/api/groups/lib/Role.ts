@@ -12,7 +12,6 @@ export const predefinedRole = <T extends string>(id: T) =>
   ({ id, type: RoleType.Predefined }) as const;
 
 export const SystemRoles = {
-  Team: predefinedRole("team"),
   Participant: predefinedRole("participant"),
   Mentor: predefinedRole("mentor"),
 } as const;

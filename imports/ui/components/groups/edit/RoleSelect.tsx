@@ -117,7 +117,7 @@ export function RoleSelect({
     return regionRoles
       .filter((role) => {
         // Skip non-editable roles
-        if (!role.editable) {
+        if (!role.behavior.editable) {
           return false;
         }
 
@@ -131,7 +131,7 @@ export function RoleSelect({
   }
 
   function isRoleEnabled(roleId: string) {
-    return regionRoles.find((regionRole) => regionRole.id === roleId)?.preset || false;
+    return regionRoles.find((regionRole) => regionRole.id === roleId)?.behavior.preset || false;
   }
 
   useEffect(() => {

@@ -5,7 +5,7 @@ import * as Alert from "/imports/api/alerts/alert";
 import { GroupModel, GroupRole } from "/imports/api/groups/groups";
 import { Regions } from "/imports/api/regions/regions";
 import { unsubscribeFromRole } from "/imports/api/groups/methods";
-import { RoleType } from "/imports/api/groups/lib/Role";
+import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
 
 import * as Analytics from "/imports/ui/lib/analytics";
 import { routerAutoscroll } from "/imports/ui/lib/router-autoscroll";
@@ -30,7 +30,7 @@ export function Subscribed({ role, group, showFirstSteps, onToggle }: Props) {
 
   const [isRolesLoading, regionRoles] = useRegionRoles(group.region);
 
-  const { roleSubscribed, roleGroupFirstSteps } = useRoleDisplay(regionRoles);
+  const { roleShort, roleSubscribed, roleGroupFirstSteps } = useRoleDisplay(regionRoles);
 
   async function handleRoleUnsubscribeClick(
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -140,10 +140,12 @@ export function Subscribed({ role, group, showFirstSteps, onToggle }: Props) {
             "Please write questions concerning the group in the discussion below.",
           )}
           <br />
-          {t(
-            "group.roles.firstSteps.allMembersInformed",
-            "All members of the coordination team will be informed.",
-          )}
+          {t("group.roles.firstSteps.allMembersInformed", "{ROLES} will be informed.", {
+            ROLES: regionRoles
+              .filter((r) => r.behavior.notifications?.onComment)
+              .map((r) => roleShort(predefinedRole(r.id)))
+              .join(", "),
+          })}
           <div className="text-end mt-1">
             {showFirstSteps && (
               <button type="button" className="btn btn-cancel" onClick={handleRoleUnsubscribeClick}>

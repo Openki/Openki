@@ -15,10 +15,10 @@ import { CustomFieldDisplay } from "../../groups/CustomFieldDisplay";
 import { ImagePlaceholder } from "/imports/ui/components/ImagePlaceholder";
 import { OrganizationName } from "/imports/ui/components/OrganizationName";
 import { Roles } from "./roles";
-import { isPredefined, isTeam } from "/imports/api/groups/lib/isRole";
-import { isTeamRoleVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isPredefined } from "/imports/api/groups/lib/isRole";
 import { isParticipant } from "/imports/api/groups/lib/isRole";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/teamPermissions";
 
 export function Full({ group }: { group: GroupModel }) {
   const { t } = useTranslation();
@@ -53,8 +53,8 @@ export function Full({ group }: { group: GroupModel }) {
   const groupRoles = group.roles
     /* Show custom roles and predefined roles that exists in the region's roles */
     .filter((role) => !isPredefined(role) || regionRoles.some((r) => r.id === role.id))
-    /* Team role has special conditions to be visible */
-    .filter((role) => !isTeam(role) || isTeamRoleVisible(group, user));
+    /* Only show roles that can be manually subscribed or are already subscribed */
+    .filter((role) => isManualSubscriptionVisible(regionRoles, group, user, role));
 
   const groupRolesWithoutParticipant = groupRoles.filter((role) => !isParticipant(role));
 

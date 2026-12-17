@@ -32,9 +32,9 @@ import { OrganizationPromoters } from "/imports/utils/update-methods";
 import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
-import { isSameRole, isTeam } from "/imports/api/groups/lib/isRole";
-import { canAddToTeam, canRemoveFromTeam, canSubscribeToTeam } from "./lib/teamPermissions";
-import { predefinedRole, Role, RoleType, SystemRoles } from "/imports/api/groups/lib/Role";
+import { isPredefined, isSameRole } from "/imports/api/groups/lib/isRole";
+import { canAddToRole, canManuallySubscribeToRole, canRemoveFromRole } from "./lib/teamPermissions";
+import { predefinedRole, Role, RoleType } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";
 
@@ -136,7 +136,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
 
       const groupRoles: GroupRole[] = notDisabledRoles
         // add all not editable but preset predefined roles
-        .filter((r) => r.preset && !r.editable)
+        .filter((r) => r.behavior.preset && !r.behavior.editable)
         .map((r) => predefinedRole(r.id));
 
       groupRoles.push(
@@ -180,8 +180,9 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
           user: user._id,
           roles: uniqBy(
             [
-              SystemRoles.Participant,
-              SystemRoles.Team,
+              ...regionRoles
+                .filter((r) => r.behavior.subscription?.onPropose)
+                .map((r) => predefinedRole(r.id)),
               ...(changes.subs || []).map(predefinedRole),
             ],
             (role) => role.id,
@@ -214,7 +215,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
         if (!regionRole) {
           // not exists anymore in the settings
           return true;
-        } else if (!regionRole.editable) {
+        } else if (!regionRole.behavior?.editable) {
           // or it's not allowed to be removed
           return true;
         }
@@ -236,7 +237,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
               case RoleType.Predefined:
                 // allow predefined roles that are editable
                 return regionRoles.some(
-                  (regionRole) => regionRole.id === role.id && regionRole.editable,
+                  (regionRole) => regionRole.id === role.id && regionRole.behavior.editable,
                 );
 
               case RoleType.Custom:
@@ -521,6 +522,60 @@ export const editing = ServerMethod(
   },
 );
 
+/**
+ * For internal use only:
+ * Add a role to a member of the group, without any checks.
+ * Only use for manual subscriptions after `canManuallySubscribeToRole`
+ * or for automatic subscriptions (eg. `onRsvp`).
+ */
+async function addRoleToMember(
+  group: GroupModel,
+  userId: string,
+  role: GroupRole,
+  comment?: string | undefined,
+  notifyTeam?: boolean | undefined,
+) {
+  // Add the user as member if she's not listed yet
+  await Groups.updateAsync(
+    { _id: group._id, "members.user": { $ne: userId } },
+    { $addToSet: { members: { user: userId, roles: [] } } },
+  );
+
+  // Now that we're sure she's listed, add the role too
+  await Groups.updateAsync(
+    { _id: group._id, "members.user": userId },
+    { $addToSet: { "members.$.roles": { id: role.id, type: role.type } } },
+  );
+
+  if (comment) {
+    await Groups.updateAsync(
+      { _id: group._id, "members.user": userId },
+      { $set: { "members.$.comment": comment } },
+    );
+  }
+
+  // Update member related calculated fields
+  await interestedDenormalizer.afterSubscribeToRole(group._id);
+  await editorsDenormalizer.updateEditors(group._id);
+
+  await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
+  switch (role.type) {
+    case RoleType.Predefined:
+      await historyDenormalizer.afterSubscribeToRole(group._id, userId, role.id);
+      break;
+    case RoleType.Custom:
+      await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, role.label);
+      break;
+    default:
+      throw new Error("Unexpected value for role.type");
+  }
+
+  if (notifyTeam) {
+    // Send notification to team
+    await Notification.Join.record(group._id, userId, role, comment);
+  }
+}
+
 export const subscribeToRole = ServerMethod(
   "group.subscribeToRole",
   async (
@@ -547,66 +602,52 @@ export const subscribeToRole = ServerMethod(
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
     }
 
-    if (!isTeam(groupRole)) {
-      // Do not allow subscribing when already subscribed
-      if (group.userHasRole(user._id, role)) {
-        switch (groupRole.type) {
-          case RoleType.Predefined:
-            throw new ValidationError([], `Already subscribed as ${groupRole.id} (predefined).`);
-          case RoleType.Custom:
-            throw new ValidationError([], `Already subscribed as ${groupRole.label} (custom).`);
-          default:
-            throw new Error("Unexpected value for groupRole.type");
-        }
-      }
-    } else {
-      // The team role has special restrictions
-      if (!canSubscribeToTeam(group, user)) {
-        throw new ValidationError([], `Cannot subscribe to team role.`);
+    const regionRoles = await loadRoles(group.region);
+
+    // Do not allow subscribing when already subscribed
+    if (group.userHasRole(user._id, role)) {
+      switch (groupRole.type) {
+        case RoleType.Predefined:
+          throw new ValidationError([], `Already subscribed as ${groupRole.id} (predefined).`);
+        case RoleType.Custom:
+          throw new ValidationError([], `Already subscribed as ${groupRole.label} (custom).`);
+        default:
+          throw new Error("Unexpected value for groupRole.type");
       }
     }
 
-    // Add the user as member if she's not listed yet
-    await Groups.updateAsync(
-      { _id: group._id, "members.user": { $ne: user._id } },
-      { $addToSet: { members: { user: user._id, roles: [] } } },
-    );
-
-    // Now that we're sure she's listed, add the role too
-    await Groups.updateAsync(
-      { _id: group._id, "members.user": user._id },
-      { $addToSet: { "members.$.roles": { id: groupRole.id, type: groupRole.type } } },
-    );
-
-    if (comment) {
-      await Groups.updateAsync(
-        { _id: group._id, "members.user": user._id },
-        { $set: { "members.$.comment": comment } },
-      );
+    if (!canManuallySubscribeToRole(regionRoles, group, user, groupRole)) {
+      throw new ValidationError([], `Cannot subscribe to ${groupRole.type} role ${groupRole.id}.`);
     }
 
-    // Update member related calculated fields
-    await interestedDenormalizer.afterSubscribeToRole(group._id);
-    await editorsDenormalizer.updateEditors(group._id);
-
-    await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
-    switch (groupRole.type) {
-      case RoleType.Predefined:
-        await historyDenormalizer.afterSubscribeToRole(group._id, user._id, groupRole.id);
-        break;
-      case RoleType.Custom:
-        await historyDenormalizer.afterSubscribeToCustomRole(group._id, user._id, groupRole.label);
-        break;
-      default:
-        throw new Error("Unexpected value for groupRole.type");
-    }
-
-    if (notifyTeam) {
-      // Send notification to team
-      await Notification.Join.record(group._id, user._id, role, comment);
-    }
+    await addRoleToMember(group, user._id, groupRole, comment, notifyTeam);
   },
 );
+
+/**
+ * Subscribe the given user to all roles of the group that are marked with
+ * `behavior.subscription.onRsvp`. This is called when a user rsvps to an event
+ * of the group.
+ */
+export async function subscribeOnRsvp(group: GroupModel, userId: string) {
+  const regionRoles = await loadRoles(group.region);
+
+  // Only predefined roles are backed by a region role entity carrying the onRsvp behavior
+  const onRsvpRoles = group.roles.filter(
+    (groupRole) =>
+      isPredefined(groupRole) &&
+      regionRoles.find((regionRole) => regionRole.id === groupRole.id)?.behavior?.subscription
+        ?.onRsvp,
+  );
+
+  for (const role of onRsvpRoles) {
+    if (!group.userHasRole(userId, role)) {
+      // Automatic subscription on rsvp is not restricted by the `manual` setting
+      await addRoleToMember(group, userId, role);
+    }
+  }
+}
+
 export const unsubscribeFromRole = ServerMethod(
   "group.unsubscribeFromRole",
   async (groupId: string, role: Role) => {
@@ -667,6 +708,39 @@ export const unsubscribeFromRole = ServerMethod(
   },
 );
 
+/**
+ * Unsubscribe the user from all roles of the group, e.g. by following the
+ * unsubscribe link in a notification email.
+ */
+export const unsubscribeFromAllRoles = ServerMethod(
+  "group.unsubscribeFromAllRoles",
+  async (groupId: string) => {
+    check(groupId, NotEmptyString());
+
+    const userId = Meteor.userId();
+    if (!userId) {
+      throw new Meteor.Error(401, "please log in");
+    }
+
+    const group = await loadGroup(groupId);
+
+    const member = group.members.find((m) => m.user === userId);
+    if (!member || member.roles.length === 0) {
+      // if the user is not a member of the group or has no roles, there is nothing to do
+      return;
+    }
+
+    await Groups.updateAsync({ _id: group._id }, { $pull: { members: { user: userId } } });
+
+    // Update member related calculated fields
+    await interestedDenormalizer.afterUnsubscribeFromAllRole(group._id);
+    await editorsDenormalizer.updateEditors(group._id);
+    await timeLastEditDenormalizer.afterUnsubscribeFromAllRole(group._id);
+
+    await historyDenormalizer.afterUnsubscribeFromAllRoles(group, member);
+  },
+);
+
 export const updateMemberMessage = ServerMethod(
   "Groups.Message",
   async (groupId: string, message: string) => {
@@ -687,11 +761,12 @@ export const updateMemberMessage = ServerMethod(
   },
 );
 
-export const addMemberToTeam = ServerMethod(
-  "groups.addMemberToTeam",
-  async (groupId: string, userId: string) => {
+export const addMemberToRole = ServerMethod(
+  "groups.addMemberToRole",
+  async (groupId: string, userId: string, role: Role) => {
     check(groupId, NotEmptyString());
     check(userId, NotEmptyString());
+    check(role, RolePattern);
 
     const operator = await Meteor.userAsync();
     if (!operator) {
@@ -700,13 +775,21 @@ export const addMemberToTeam = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    if (!canAddToTeam(operator, group, userId)) {
-      throw new ValidationError([], `Cannot subscribe to team role.`);
+    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+
+    if (!groupRole) {
+      throw new ValidationError([], `No ${role.type} role ${role.id}`);
+    }
+
+    const regionRoles = await loadRoles(group.region);
+
+    if (!canAddToRole(regionRoles, operator, group, role, userId)) {
+      throw new ValidationError([], `Cannot subscribe to role.`);
     }
 
     await Groups.updateAsync(
       { _id: group._id, "members.user": userId },
-      { $addToSet: { "members.$.roles": SystemRoles.Team } },
+      { $addToSet: { "members.$.roles": role } },
     );
 
     // Update member related calculated fields
@@ -714,15 +797,26 @@ export const addMemberToTeam = ServerMethod(
     await editorsDenormalizer.updateEditors(group._id);
 
     await timeLastEditDenormalizer.afterSubscribeToRole(group._id);
-    await historyDenormalizer.afterSubscribeToRole(group._id, operator._id, SystemRoles.Team.id);
+
+    switch (groupRole.type) {
+      case RoleType.Predefined:
+        await historyDenormalizer.afterSubscribeToRole(group._id, userId, groupRole.id);
+        break;
+      case RoleType.Custom:
+        await historyDenormalizer.afterSubscribeToCustomRole(group._id, userId, groupRole.label);
+        break;
+      default:
+        throw new Error("Unexpected value for groupRole.type");
+    }
   },
 );
 
-export const removeMemberFromTeam = ServerMethod(
-  "groups.removeMemberFromTeam",
-  async (groupId: string, userId: string) => {
+export const removeMemberFromRole = ServerMethod(
+  "groups.removeMemberFromRole",
+  async (groupId: string, userId: string, role: Role) => {
     check(groupId, NotEmptyString());
     check(userId, NotEmptyString());
+    check(role, RolePattern);
 
     const operator = await Meteor.userAsync();
     if (!operator) {
@@ -731,13 +825,21 @@ export const removeMemberFromTeam = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    if (!canRemoveFromTeam(operator, group, userId)) {
-      throw new ValidationError([], `Cannot unsubscribe from team role.`);
+    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+
+    if (!groupRole) {
+      throw new ValidationError([], `No ${role.type} role ${role.id}`);
+    }
+
+    const regionRoles = await loadRoles(group.region);
+
+    if (!canRemoveFromRole(regionRoles, operator, group, role, userId)) {
+      throw new ValidationError([], `Cannot unsubscribe from role.`);
     }
 
     await Groups.updateAsync(
       { _id: group._id, "members.user": userId },
-      { $pull: { "members.$.roles": SystemRoles.Team } },
+      { $pull: { "members.$.roles": role } },
     );
 
     // Housekeeping: Remove members that have no role left
@@ -748,7 +850,21 @@ export const removeMemberFromTeam = ServerMethod(
     await editorsDenormalizer.updateEditors(group._id);
 
     await timeLastEditDenormalizer.afterUnsubscribeFromRole(group._id);
-    await historyDenormalizer.afterUnsubscribeFromRole(group._id, userId, SystemRoles.Team.id);
+
+    switch (groupRole.type) {
+      case RoleType.Predefined:
+        await historyDenormalizer.afterUnsubscribeFromRole(group._id, userId, groupRole.id);
+        break;
+      case RoleType.Custom:
+        await historyDenormalizer.afterUnsubscribeFromCustomRole(
+          group._id,
+          userId,
+          groupRole.label,
+        );
+        break;
+      default:
+        throw new Error("Unexpected value for groupRole.type");
+    }
   },
 );
 

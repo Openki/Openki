@@ -4,107 +4,229 @@ import merge from "deepmerge";
 
 import { Deprecated, Record, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue, LocalizedValuePattern } from "/imports/utils/getLocalizedValue";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
 
 export const RoleEntityPattern = {
-  /** A unique name for the role, e.g. "team". This is used to connect the role with i18n strings */
+  /** A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
   id: String,
-  /** Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
-  icon: String,
-  /**
-   * The role appears as "proposed only" in the member list.
-   * @default true
-   */
-  proposal: Match.Maybe(Boolean),
-  /**
-   * The role is always added to the group on creation.
-   * @default false
-   */
-  preset: Match.Maybe(Boolean),
-  /**
-   * The role can be edited (added/removed to the group) after a group has been created
-   * by the editors of a group.
-   * @default true
-   */
-  editable: Match.Maybe(Boolean),
-  /**
-   * Each role can have custom translations.
-   * You only need to include the keys you want to change.
-   * If a key is not defined in your overrides, the default translation from
-   * `i18n/roles/*.json` will be used instead.
-   */
-  translations: Match.Maybe({
-    /**
-     * A short label that appears next to the user or can be used in a text.
-     * If you define your own role and it is specified, it will be used when generating fallback strings.
-     */
-    short: Match.Maybe(LocalizedValuePattern),
-    /**
-     * A short description, shown on group create/edit.
-     *
-     * @default: "{ROLE_upperFirst}"
-     * @example: "a host that provides a place"
-     */
-    description: Match.Maybe(LocalizedValuePattern),
-    /**
-     * A call to action, shown on the button to subscribe as a role to a group.
-     *
-     * @default: "I can be {ROLE}"
-     * @example: "I have a place to host this"
-     */
-    subscribe: Match.Maybe(LocalizedValuePattern),
-    /**
-     * A message, shown after a user has subscribe. `\n` can be used to add a linebreak.
-     * The variable `{GUIDE}` can be used to show the link from the `groupGuideLink`
-     * setting from `settings.json`.
-     *
-     * @default: ""
-     * @example: "If not done already, please mention your experiences on the topic in your personal
-     *          message.\n\n{GUIDE}"
-     */
-    "group.firstSteps": Match.Maybe(LocalizedValuePattern),
-    /**
-     * A message send to the coordination team, after a user has subscribe. `\n` can be used to
-     * add a linebreak. The variable `{USER}` and `{GROUP}` are available.
-     *
-     * @default: "{USER} just joined {GROUP} as {ROLE}"
-     * @example: "{USER} just joined {GROUP} as mentor\n\nIf you like them to collaborate feel free
-     *          to contact them. You can give them rights to edit {GROUP} and make them part of the
-     *          coordination team by clicking the megaphone next to their name."
-     */
-    "notification.join.mail.intro": Match.Maybe(LocalizedValuePattern),
 
-    /*
-     * The following keys can be customized for each role, but this is not usually necessary and is
-     * only recommended if you wish to customize the role very specifically and precisely.
-     */
-    "group.messageInfo": Match.Maybe(LocalizedValuePattern),
-    subscribed: Match.Maybe(LocalizedValuePattern),
-    "find.roleNeeded": Match.Maybe(LocalizedValuePattern),
-    "groupList.statusTitle.roleNeeded": Match.Maybe(LocalizedValuePattern),
-    "groupList.statusTitle.roleOccupied": Match.Maybe(LocalizedValuePattern),
-    "groupList.statusTitle.roleOccupiedByUser": Match.Maybe(LocalizedValuePattern),
+  appearance: {
+    /** Icon class string from font-awesome ex: "fa-solid fa-bullhorn" */
+    icon: String,
 
-    /*
-     * The following keys can be customized for each role, but this is usually neither necessary
-     * nor recommended, as they already have good fallback options.
+    /**
+     * The role appears as "proposed only" in the member list.
+     * @default true
      */
-    "notification.join.mail.subject": Match.Maybe(LocalizedValuePattern),
-    "group.history.userSubscribed": Match.Maybe(LocalizedValuePattern),
-    "group.history.userUnsubscribed": Match.Maybe(LocalizedValuePattern),
-    "profile.myGroupListCurrent": Match.Maybe(LocalizedValuePattern),
-    "profile.myGroupListPast": Match.Maybe(LocalizedValuePattern),
-    "profile.userGroupListCurrent": Match.Maybe(LocalizedValuePattern),
-    "profile.userGroupListPast": Match.Maybe(LocalizedValuePattern),
-  }),
+    proposal: Match.Maybe(Boolean),
+
+    /**
+     * The role appears in the filter on the search view. Show all filters -> Roles -> Looking for a ...
+     * @default true
+     */
+    filter: Match.Maybe(Boolean),
+
+    /**
+     * Each role can have custom translations.
+     * You only need to include the keys you want to change.
+     * If a key is not defined in your overrides, the default translation from
+     * `i18n/roles/*.json` will be used instead.
+     */
+    translations: Match.Maybe({
+      /**
+       * A short label that appears next to the user or can be used in a text.
+       * If you define your own role and it is specified, it will be used when generating fallback strings.
+       */
+      short: Match.Maybe(LocalizedValuePattern),
+
+      /**
+       * A short description, shown on group create/edit.
+       *
+       * @default: "{ROLE_upperFirst}"
+       * @example: "a host that provides a place"
+       */
+      description: Match.Maybe(LocalizedValuePattern),
+
+      /**
+       * A call to action, shown on the button to subscribe as a role to a group.
+       *
+       * @default: "I can be {ROLE}"
+       * @example: "I have a place to host this"
+       */
+      subscribe: Match.Maybe(LocalizedValuePattern),
+
+      /**
+       * A message, shown after a user has subscribe. `\n` can be used to add a linebreak.
+       * The variable `{GUIDE}` can be used to show the link from the `groupGuideLink`
+       * setting from `settings.json`.
+       *
+       * @default: ""
+       * @example: "If not done already, please mention your experiences on the topic in your personal
+       *          message.\n\n{GUIDE}"
+       */
+      "group.firstSteps": Match.Maybe(LocalizedValuePattern),
+
+      /**
+       * A message send to the coordination team, after a user has subscribe. `\n` can be used to
+       * add a linebreak. The variable `{USER}` and `{GROUP}` are available.
+       *
+       * @default: "{USER} just joined {GROUP} as {ROLE}"
+       * @example: "{USER} just joined {GROUP} as mentor\n\nIf you like them to collaborate feel free
+       *          to contact them. You can give them rights to edit {GROUP} and make them part of the
+       *          coordination team by clicking the megaphone next to their name."
+       */
+      "notification.join.mail.intro": Match.Maybe(LocalizedValuePattern),
+
+      /*
+       * The following keys can be customized for each role, but this is not usually necessary and is
+       * only recommended if you wish to customize the role very specifically and precisely.
+       */
+      "group.messageInfo": Match.Maybe(LocalizedValuePattern),
+      subscribed: Match.Maybe(LocalizedValuePattern),
+      "find.roleNeeded": Match.Maybe(LocalizedValuePattern),
+      "groupList.statusTitle.roleNeeded": Match.Maybe(LocalizedValuePattern),
+      "groupList.statusTitle.roleOccupied": Match.Maybe(LocalizedValuePattern),
+      "groupList.statusTitle.roleOccupiedByUser": Match.Maybe(LocalizedValuePattern),
+
+      /*
+       * The following keys can be customized for each role, but this is usually neither necessary
+       * nor recommended, as they already have good fallback options.
+       */
+      "notification.join.mail.subject": Match.Maybe(LocalizedValuePattern),
+      "group.history.userSubscribed": Match.Maybe(LocalizedValuePattern),
+      "group.history.userUnsubscribed": Match.Maybe(LocalizedValuePattern),
+      "profile.myGroupListCurrent": Match.Maybe(LocalizedValuePattern),
+      "profile.myGroupListPast": Match.Maybe(LocalizedValuePattern),
+      "profile.userGroupListCurrent": Match.Maybe(LocalizedValuePattern),
+      "profile.userGroupListPast": Match.Maybe(LocalizedValuePattern),
+    }),
+  },
+
+  behavior: {
+    /**
+     * The role is always added to the group on creation.
+     * @default false
+     */
+    preset: Match.Maybe(Boolean),
+
+    /**
+     * The role can be edited (added/removed to the group) after a group has been created
+     * by the editors of a group.
+     * @default true
+     */
+    editable: Match.Maybe(Boolean),
+
+    /**
+     * All members of this role have a chat together.
+     * @default false
+     */
+    hasChat: Match.Maybe(Boolean),
+
+    subscription: Match.Maybe({
+      /**
+       * This setting specifies when the role is displayed in the group so that the user can subscribe to it.
+       * @default "always"
+       */
+      manual: Match.Maybe(
+        StringEnum(
+          /* Manual subscription is always possible. */
+          "always",
+          /* Manual subscription is only possible if no one else has already subscribed. */
+          "unless-occupied",
+        ),
+      ),
+
+      /**
+       * This role is given to a user when they propose a new group.
+       * `behavior.preset` needs also be `true` to get this working.
+       * @default false
+       */
+      onPropose: Match.Maybe(Boolean),
+
+      /**
+       * This role is given to a user on rsvp to a event.
+       * @default false
+       */
+      onRsvp: Match.Maybe(Boolean),
+    }),
+
+    notifications: Match.Maybe({
+      /**
+       * Get an notification if a user subscribe to the group.
+       * @default false
+       */
+      onJoin: Match.Maybe(Boolean),
+
+      /**
+       * Get an notification if a user rsvp to an event of the group.
+       * @default false
+       */
+      onRsvp: Match.Maybe(Boolean),
+
+      /**
+       * Get an notification if a user posts a comment in the group discussion.
+       * @default false
+       */
+      onComment: Match.Maybe(Boolean),
+    }),
+  },
+
+  permissions: {
+    /**
+     * Members of this role can edit the group (name, description, and other fields), create events,
+     * see detailed history (add/remove organizations) and send message to all participants from a event.
+     * @default false
+     */
+    editGroup: Match.Maybe(Boolean),
+
+    /**
+     * Members of this role can delete posts of other users in the group discussion.
+     * @default false
+     */
+    moderateDiscussion: Match.Maybe(Boolean),
+
+    /**
+     * Members of this role can send a message to all members of a group or to all participants
+     * in an event.
+     * @default false
+     */
+    notifyAllMembers: Match.Maybe(Boolean),
+
+    /**
+     * Have access to all role chats within a group.
+     * @default false
+     */
+    accessAllChats: Match.Maybe(Boolean),
+
+    /**
+     * Members of this role can assign other users to those roles. Use with caution: Depending on
+     * the settings, users may be able to grant themselves additional permissions by assigning
+     * themselves the role.
+     *
+     * For all custom roles use "CustomRole".
+     */
+    assignRoles: Match.Optional([String]),
+  },
 };
 
 export type RoleEntity = Type<typeof RoleEntityPattern>;
 
-export const RoleEntityDefault: Pick<RoleEntity, "proposal" | "preset" | "editable"> = {
-  proposal: true,
-  preset: false,
-  editable: true,
+export const RoleEntityDefault = {
+  appearance: {
+    proposal: true,
+    filter: true,
+  },
+  behavior: {
+    preset: false,
+    editable: true,
+    subscription: {
+      manual: "always" as NonNullable<
+        NonNullable<RoleEntity["behavior"]["subscription"]>["manual"]
+      >,
+      onPropose: false,
+      onRsvp: false,
+    },
+  },
+  permissions: {},
 };
 
 /** See `settings-example.jsonc` for full documentation */
@@ -197,13 +319,23 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
   matomo: Match.Maybe(
     Match.OneOf(
       {
+        /** Path to the matomo js script. */
         jsPath: String,
+        /** Path to the matomo php tracker. */
         phpPath: String,
       },
       {
         url: String,
         site: Match.Integer,
+        /**
+         * Path to the matomo js script, appended to the "url" setting.
+         * @default "js/"
+         */
         jsPath: String,
+        /**
+         * Path to the matomo php tracker, appended to the "url" setting.
+         * @default "js/"
+         */
         phpPath: String,
       },
     ),
@@ -438,7 +570,15 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
       }),
     },
   ]),
-  /** Default roles for all regions which can be overwritten per region via the `Region.roles` property */
+  /** 
+   * Default roles for all regions which can be overwritten per region via the `Region.roles` property 
+   * 
+   * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
+   * the only exception is the `editGroup` permission, which does not take effect until the next 
+   * denormalization. See: `updateDbCacheSchedule` setting
+   * 
+   * Please don't hesitate to contact us if you need help or more information: support[at]openki.net
+   */
   defaultRoles: [RoleEntityPattern],
 
   /** @default [] */
@@ -619,15 +759,6 @@ const defaults = {
     calendar: true,
     customEntries: [] as { link: string; icon: string; key?: string; text?: string }[],
   },
-  defaultRoles: [
-    {
-      id: "team",
-      icon: "fa-solid fa-bullhorn",
-      proposal: false,
-      preset: true,
-      editable: false,
-    },
-  ],
   footerLinks: [] as { link: string; key?: string; title_key?: string; text?: string }[],
   faqLink: "/info/faq",
   pricePolicyLink: {
@@ -655,23 +786,9 @@ publicSettings.feature.socialMediaButtons =
   rawPublicSettings.feature.socialMediaButtons ?? defaults.feature.socialMediaButtons;
 
 publicSettings.defaultRoles =
+  // set default value for undefined props
   // oxlint-disable-next-line no-map-spread
-  rawPublicSettings.defaultRoles.map((role: RoleEntity) => ({
-    // set default value for undefined props
-    ...RoleEntityDefault,
-    ...role,
-  })) ?? defaults.defaultRoles;
-
-if (
-  !publicSettings.defaultRoles?.some(
-    (role: PublicSettings["defaultRoles"][number]) => role.id === SystemRoles.Team.id,
-  )
-) {
-  throw new Error(
-    "The `team` role is missing in PublicSettings.defaultRoles, and is required by the system" +
-      JSON.stringify(publicSettings.defaultRoles),
-  );
-}
+  (rawPublicSettings.defaultRoles ?? []).map((role: RoleEntity) => merge(RoleEntityDefault, role));
 
 /**
  * Get access to some settings from the `Meteor.settings.public` enriched with default values.

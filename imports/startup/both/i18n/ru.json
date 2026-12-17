@@ -169,7 +169,7 @@
   "email.base.greeting.anoym": "Здравствуйте",
   "email.base.postscript": "С уважением, ваша команда \"{SITE}\"",
   "email.base.profileLink": "Перейдите в свой профиль",
-  "email.base.receiveNote.groupTeam": "Вы получили это сообщение, поскольку являетесь членом команды \"{GROUP}\".",
+  "email.base.receiveNote.groupRole": "Вы получили это сообщение, поскольку являетесь членом команды \"{GROUP}\".",
   "email.base.receiveNote.otherRecipients": "{OTHERRECIPIENTS} также получили это письмо.",
   "email.base.spamPrevention": "Чтобы наши письма не попадали в папку \"СПАМ\", добавьте {MAIL} в список контактов.",
   "email.base.unexpected": "Если вы не знаете, почему получили это письмо, проигнорируйте его или отправьте нам уведомление на адрес: {REPORTEMAIL}",
