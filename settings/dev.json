@@ -238,6 +238,67 @@
         }
       }
     ],
+    "groupTemplates": [
+      {
+        "name": {
+          "en": "Course",
+          "de": "Kurs"
+        },
+        "description": {
+          "en": "A course with an organizing team and one or more mentors.",
+          "de": "Ein Kurs mit einem organisierenden Team und einem oder mehreren Mentoren."
+        },
+        "roles": [
+          { "id": "team", "type": "predefined" },
+          { "id": "mentor", "type": "predefined" },
+          { "id": "participant", "type": "predefined" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Learning group",
+          "de": "Lerngruppe"
+        },
+        "description": {
+          "en": "A group that learns together on equal footing.",
+          "de": "Eine Gruppe, die auf Augenhöhe gemeinsam lernt."
+        },
+        "roles": [
+          { "id": "mentor", "type": "predefined" },
+          { "id": "participant", "type": "predefined" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Workshop / open lab",
+          "de": "Werkstatt / offenes Labor"
+        },
+        "description": {
+          "en": "A place that provides space and equipment for projects.",
+          "de": "Ein Ort, der Raum und Ausstattung für Projekte bietet."
+        },
+        "roles": [
+          { "id": "host", "type": "predefined" },
+          { "id": "participant", "type": "predefined" },
+          { "id": "", "label": "Keyholder", "type": "custom" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Project team",
+          "de": "Projektteam"
+        },
+        "description": {
+          "en": "A team that works together on a specific project.",
+          "de": "Ein Team, das gemeinsam an einem bestimmten Projekt arbeitet."
+        },
+        "roles": [
+          { "id": "team", "type": "predefined" },
+          { "id": "participant", "type": "predefined" },
+          { "id": "", "label": "Specialist", "type": "custom" }
+        ]
+      }
+    ],
     "footerLinks": [
       {
         "link": "https://about.openki.net/",

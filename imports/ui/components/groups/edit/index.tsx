@@ -13,6 +13,8 @@ import { useFindFilter as useOrganizationsFindFilter } from "/imports/api/organi
 import { useAll as useRegions } from "/imports/api/regions/publications";
 
 import { PublicSettings } from "/imports/utils/PublicSettings";
+import type { GroupTemplate } from "/imports/utils/PublicSettings";
+import { useLocalizedSetting } from "/imports/utils/getLocalizedValue";
 import * as StringTools from "/imports/utils/string-tools";
 import { useAccountTasks } from "/imports/ui/hooks/useAccountTasks";
 import { cx } from "/imports/utils/cx";
@@ -190,6 +192,14 @@ export function Edit({
 
   const [roles, setRoles] = useState(group.roles);
 
+  // NOTE: The generic type extraction from the settings pattern can not handle the role union,
+  // so the type is asserted here.
+  const groupTemplates = (PublicSettings.groupTemplates || []) as GroupTemplate[];
+  const showRoleTemplates = isNew && groupTemplates.length > 0;
+  // undefined: not chosen yet (template selection is shown); "custom": roles defined by the user
+  const [roleTemplate, setRoleTemplate] = useState<GroupTemplate | "custom" | undefined>(undefined);
+  const { getLocalizedValue: localized } = useLocalizedSetting();
+
   const [errors, checkValidity, addError] = useValidation(
     {
       noTitle: {
@@ -305,6 +315,15 @@ export function Edit({
   const handleRoleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSimpleSelectedRole(event.target.value);
   };
+
+  function selectRoleTemplate(template: GroupTemplate | "custom") {
+    // Clicking the already selected template again keeps the current roles.
+    if (roleTemplate === template) {
+      return;
+    }
+    setRoleTemplate(template);
+    setRoles(template === "custom" ? undefined : template.roles);
+  }
 
   async function handleSave(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -561,8 +580,50 @@ export function Edit({
               </div>
             )}
 
+            {!!selectedRegion && fullRoleSelection && showRoleTemplates && (
+              <div className="col-12">
+                <div className="form-label" id="group-edit-role-templates-label">
+                  {t("group.edit.roleTemplates", "Start with roles")}
+                </div>
+                <fieldset
+                  className="btn-group flex-wrap btn-group-sm gap-2"
+                  aria-labelledby="group-edit-role-templates-label"
+                >
+                  {groupTemplates.map((template) => (
+                    <button
+                      type="button"
+                      key={localized(template.name)}
+                      className={cx(
+                        "btn rounded-pill",
+                        roleTemplate === template ? "btn-add active" : "btn-edit",
+                      )}
+                      aria-pressed={roleTemplate === template}
+                      onClick={() => selectRoleTemplate(template)}
+                    >
+                      {localized(template.name)}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className={cx(
+                      "btn rounded-pill",
+                      roleTemplate === "custom" ? "btn-add active" : "btn-edit",
+                    )}
+                    aria-pressed={roleTemplate === "custom"}
+                    onClick={() => selectRoleTemplate("custom")}
+                  >
+                    {t("group.edit.roleTemplates.custom", "Define roles yourself")}
+                  </button>
+                </fieldset>
+                {roleTemplate && roleTemplate !== "custom" && roleTemplate.description && (
+                  <div className="form-text">{localized(roleTemplate.description)}</div>
+                )}
+              </div>
+            )}
+
             {!!selectedRegion && fullRoleSelection && (
               <RoleSelect
+                key={roleTemplate === "custom" ? "custom" : "template"}
                 regionId={selectedRegion}
                 organizations={organizations}
                 value={roles}
