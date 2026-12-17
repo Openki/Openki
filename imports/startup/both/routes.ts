@@ -925,9 +925,9 @@ RouterAsync.route("timetable", {
           roomRow.push(event);
           placed = true;
         }
-        if (!placed) {
-          roomRows.push([event]);
-        }
+      }
+      if (!placed) {
+        roomRows.push([event]);
       }
     }
 
