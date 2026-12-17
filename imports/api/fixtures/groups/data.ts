@@ -1637,18 +1637,19 @@ export const groups = [
 
 <h4>Try it out</h4>
 <ul>
-  <li><b>Propose a workshop:</b> Create a learning activity and select the roles you need. Try the <a href="/frame/propose?region=9JyFCoKWkxnf8LWPh&amp;neededRoles=participant,mentor">embedded propose frame</a>.</li>
-  <li><b>Find a group:</b> Explore <a href="/?region=9JyFCoKWkxnf8LWPh">groups looking for mentors</a>.</li>
-  <li><b>Create a group:</b> See how groups can define their own roles with <a href="/groups/propose">group proposals</a>.</li>
-  <li><b>Explore the data:</b> Access the <a href="/api/0/json/events?region=9JyFCoKWkxnf8LWPh">event list as JSON</a>.</li>
+  <li><b>Propose a workshop:</b> Create a learning activity and select the roles you need. Try the <a href="/frame/propose?region=9JyFCoKWkxnf8LWPh&amp;neededRoles=participant,mentor">embedded propose frame</a> for a simple role selection or <a href="/groups/propose?region=9JyFCoKWkxnf8LWPh">group proposals</a> to see how groups can define their own roles.</li>
+  <li><b>Find a group:</b> Explore <a href="/?region=9JyFCoKWkxnf8LWPh#:~:text=Looking%20for%20mentors">groups looking for mentors</a>.</li>
+  <li><b>Create a event:</b> See how groups can define their own roles with <a href="/groups/propose?region=9JyFCoKWkxnf8LWPh">group proposals</a>.</li>
+  <li><b>Explore the data:</b> Access the <a href="/api/0/json/groups?region=9JyFCoKWkxnf8LWPh">group list as JSON</a> for integration in other systems.</li>
 </ul>
 
 <h4>Featured features</h4>
 <ul>
   <li><b>Mentor and host matching</b> – People can offer their support as mentors or hosts, while groups can make these needs visible.</li>
   <li><b>Custom group roles</b> – Groups can define their own roles and responsibilities, adapting their structure to their needs.</li>
+  <li><b>Repeating events</b> – Create recurring events instead of entering every occurrence separately.</li>
   <li><b>Calendar subscriptions</b> – Subscribe to event calendars from <a href="/profile#my-events">profile</a> and keep track of upcoming activities in any calendar app.</li>
-  <li><b>JSON API</b> – Read events, groups, venues and more as structured data through the <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API.md">JSON API</a>.</li>
+  <li><b>JSON API</b> – Read events, groups, venues and more as structured data through the <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a>.</li>
 </ul>
 
 <h4>Roles configuration</h4>
@@ -1664,7 +1665,7 @@ export const groups = [
 
 <p>Additionally, <pre>allowUserCustomRoleCreation: true</pre> allows groups to define their own roles and distribute responsibilities among members.</p>
 
-<p>See the <a href="https://gitlab.com/Openki/Openki/-/wikis/Roles.md">Roles documentation</a> for details.</p>
+<p>See the <a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles documentation</a> for details.</p>
 
 <h4>Configuration</h4>
 <p>The region configuration combines the roles above with a dashboard that highlights:</p>
@@ -1674,14 +1675,19 @@ export const groups = [
   <li>New learning proposals.</li>
   <li>Groups looking for mentors or venues.</li>
   <li>An interactive event map.</li>
+  <li>...</li>
 </ul>
+
+<p>The dashboard/landing page is highly customizable. Have a look at the <a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">settings page</a> to see what’s possible.</p>
 
 <h4>Further documentation</h4>
 <ul>
-  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles.md">Roles and permissions</a></li>
-  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings.md">Dashboard settings</a></li>
-  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API.md">JSON API</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles and permissions</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a></li>
 </ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Learning">/fixtures/regions/data.ts</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -1707,7 +1713,7 @@ export const groups = [
 <p>The demo can be explored by logging in with the user <b>Kopf</b>.</p>
 
 <ul>
-  <li><b>Tenant overview:</b> Explore tenant management, its regions and members, and how administrators can invite new users.</li>
+  <li><b>Tenant overview:</b> Explore <a href="/tenant/a609f447ba?region=MPKEnGGC8T9XyCCRG">tenant management</a>, its regions and members, and how administrators can invite new users.</li>
 </ul>
 
 <h4>Featured features</h4>
@@ -1733,6 +1739,8 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/tenants">Tenants – management and invitations</a></li>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Tenants">/fixtures/regions/data.ts</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -1757,7 +1765,7 @@ export const groups = [
   <li><b>Explore the calendar:</b> Browse the <a href="/?region=J6GDhEEvdmdSMzPPF">Festival-Calendar region</a> and its event dashboard.</li>
   <li><b>Create an event:</b> Try <a href="/events/create?region=J6GDhEEvdmdSMzPPF">creating a new event</a>.</li>
   <li><b>Timeline view:</b> Explore the <a href="/kiosk/timetable/?region=J6GDhEEvdmdSMzPPF">timetable kiosk</a>, designed for displaying events in a chronological overview.</li>
-  <li><b>Event registration:</b> Open an event and try registering as a visitor, without creating an account.</li>
+  <li><b>Event registration:</b> Open an event from the <a href="/calendar?region=J6GDhEEvdmdSMzPPF">calendar view</a> and try registering as a visitor, without creating an account.</li>
 </ul>
 
 <h4>Featured features</h4>
@@ -1766,7 +1774,6 @@ export const groups = [
   <li><b>Flexible calendar range</b> – Configure the calendar's starting date, for example to always show the current week.</li>
   <li><b>Visitor registration</b> – Allow participants to register for events without creating an Openki account.</li>
   <li><b>Flexible booking options</b> – Enable or disable registration, limit the number of available places, and allow bookings for multiple people.</li>
-  <li><b>Repeating events</b> – Create recurring events instead of entering every occurrence separately.</li>
   <li><b>Dashboard</b> – Combine recent activities, an interactive event map and upcoming events in one overview.</li>
   <li><b>Timeline view</b> – Display events chronologically on shared screens, making it ideal for venues, public spaces and information displays.</li>
 </ul>
@@ -1793,6 +1800,8 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk/Timetable">Timetable view</a></li>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Festival-Calendar%20(NHW)">/fixtures/regions/data.ts</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: [],
@@ -1806,29 +1815,31 @@ export const groups = [
     organizations: ["Openki"],
     createdby: "Kopf",
     description: `
-<p>The <b>Share-a-Skill Week</b> region demonstrates how Openki can be adapted for a temporary learning festival. It combines event organization, customized communication and program publishing with integrations for websites, mobile apps and information screens at festival venues.</p>
+<p>The <b>Share-a-Skill Week</b> region demonstrates how Openki can bring a community-powered learning festival to life.</p>
+
+<p>People share their skills by proposing free workshops, while local venues offer spaces and an organizing team brings everything together into a public program. From the first proposals in spring to participant registration in late summer and the festival in autumn, Openki supports the entire journey – from collecting ideas to publishing and sharing the program across websites and information screens.</p>
 
 <h4>Try it out</h4>
 
 <ul>
-  <li><b>Propose an event:</b> Create a festival event using the <a href="/frame/propose?region=h4MnI3psRr8hSljk2">embedded propose frame</a>. No participant or mentor selection is required.</li>
-  <li><b>Explore the program:</b> Browse the <a href="/frame/program?region=h4MnI3psRr8hSljk2">festival program</a>.</li>
-  <li><b>View statistics:</b> Explore festival participation and activity through <a href="/stats">statistics</a>.</li>
-  <li><b>Venue information screens:</b> See how events can be displayed on <a href="/kiosk/events/?region=h4MnI3psRr8hSljk2">kiosk screens</a>.</li>
-  <li><b>Mobile schedule:</b> Access the <a href="/api/0/xml/schedule?region=h4MnI3psRr8hSljk2&amp;limit=999">Giggity-compatible schedule XML</a>.</li>
+  <li><b>Propose an event:</b> Create a festival event using the <a href="/frame/propose?region=h4MnI3psRr8hSljk2&amp;setCreatorsRoles=team">embedded propose frame</a> eg. on a specific festival website. No participant or mentor selection is required.</li>
+  <li><b>Explore the program:</b> Browse the <a href="/frame/program/?region=h4MnI3psRr8hSljk2&amp;lg=de&amp;count=400&amp;control=1&amp;hideCategories=1&amp;itembg=ffffff00&amp;filterOrganizations=6rSMTsSmXAj9rdPF6,Y6N5ymAtT8iH9NG2B,dmwtkos4TWYJ4pzPs,ZjdbyN3iRCyQTDmTG,oAKa3Es5T8piWAENg,b5N3to7cQpZgbdgMn,nakdPuAv53ezjcthr,5MiKEfwC8fyQLuPkp,42bNNenBx2Jbobm9r,2RYY82cFigyLs6etP,3rLCvz8TFLCwwcreF,dxQTANZsF6koGxqCW,Qxdoq84bqbwG3qvZk,BGKaKo49RKgbeAsNt,QeppkGZxMmihjbhZf,yJBGGe8K4Pb9ZLEoX,rscJDvWpSdoFNecXJ,F9aByF9suBzKEw5Wp,xRu2dnHG97ABFErJo">festival program</a>.</li>
+  <li><b>View statistics:</b> Explore festival participation and activity through <a href="/stats?region=h4MnI3psRr8hSljk2">statistics</a>.</li>
+  <li><b>Venue information screens:</b> See how events can be displayed on <a href="/kiosk/events/?region=h4MnI3psRr8hSljk2&amp;venue=xQ9aGZdCZ5ssEcAgH">kiosk screens</a> for a specific venue, eg. can be placed in the entrance of a venue on a touch screen.</li>
+  <li><b>Mobile schedule:</b> Access the <a href="/api/0/xml/schedule?region=h4MnI3psRr8hSljk2&amp;limit=999">schedule XML</a> eg. with <a href="https://wilmer.gaa.st/main.php/giggity.html">Giggity</a>.</li>
 </ul>
 
 <h4>Featured features</h4>
 
 <ul>
   <li><b>Festival-specific language</b> – Customize the interface language and terminology. For example, use a dedicated <pre>de-zuerich-lernt</pre> language variant to reflect the identity and vocabulary of the festival.</li>
-  <li><b>Custom categories and fields</b> – Define festival-specific categories and collect additional information through custom fields on group creation.</li>
-  <li><b>Custom communication</b> – Adapt role descriptions, instructions, notification messages and even email content to the festival's needs.</li>
+  <li><b>Custom categories and fields</b> – Define festival-specific categories and collect additional information through custom fields on propose.</li>
+  <li><b>Custom communication</b> – Adapt instructions, notification messages, role descriptions and even email content to the festival's needs.</li>
   <li><b>Simplified roles</b> – Restrict role selection to the coordination team instead of asking participants to choose between mentors and participants.</li>
   <li><b>Single events</b> – Organize a festival as individual events without requiring long-term group structures.</li>
   <li><b>Program integration</b> – Embed a filtered program view into an external website and choose the relevant time range.</li>
   <li><b>Venue organizations and info screens</b> – Organizations can represent festival venues. Their events can be displayed on information screens directly at the respective locations.</li>
-  <li><b>Print-friendly descriptions</b> – Limit group description length to keep program texts concise and suitable for printed festival schedules.</li>
+  <li><b>Print-friendly descriptions</b> – Limit proposals description length to keep program texts concise and suitable for printed festival schedules.</li>
 </ul>
 
 <h4>Configuration</h4>
@@ -1843,7 +1854,7 @@ export const groups = [
   <li>A customized dashboard highlighting new proposals, recent activities and upcoming events.</li>
 </ul>
 
-<p>The region also uses a dedicated tenant and a predefined coordination team.</p>
+<p>The region also uses a predefined coordination team that get edit rights to all proposals through the <pre>defaultTeamOrganizations</pre> setting.</p>
 
 <h4>Further documentation</h4>
 
@@ -1854,6 +1865,8 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Infoscreens and kiosk views</a></li>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/schedule-xml">Schedule XML and Giggity integration</a></li>
 </ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Share-a-Skill%20Week%20(ZL)">/fixtures/regions/data.ts</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team"],
@@ -1875,15 +1888,17 @@ export const groups = [
 <h4>Try it out</h4>
 
 <ul>
-  <li><b>Propose a project:</b> Create a project and explore the available roles in the <a href="/frame/propose?region=5JyFCoKwkxnf8LWoh">propose frame</a>.</li>
-  <li><b>Explore organizations:</b> <a href="/organization/create">Create an organization</a> and see how organizations can structure, coordinate and present projects.</li>
-  <li><b>Interactive screens:</b> Explore the <a href="/kiosk/dashboard/?region=5JyFCoKwkxnf8LWoh">interactive dashboard</a> and the <a href="/kiosk/rummage/?region=5JyFCoKwkxnf8LWoh">Rummage kiosk</a>.</li>
+  <li><b>Propose a project:</b> <a href="/groups/propose?region=5JyFCoKwkxnf8LWoh">Create a project</a> and explore the available roles.</li>
+  <li><b>Interactive screens:</b> Explore the <a href="/kiosk/dashboard/?region=5JyFCoKwkxnf8LWoh&amp;organization=326fa805ff">interactive dashboard</a> and the <a href="/kiosk/rummage/?region=5JyFCoKwkxnf8LWoh&amp;teamOrganization=cc1165e5ed&amp;linkedOrganizations=8ee1026b59,4154e3f1be">Rummage kiosk</a> for organizations.</li>
+  <li><b>Explore organizations:</b> <a href="/organization/create">Create an organization</a> and see how organizations can structure, coordinate and present projects. (Must be logged in)</li>
+  <li><b>Group chat:</b> Take a look at the <a href="/group/b60d87d88a/science-festival-installation-builders?region=5JyFCoKwkxnf8LWoh&amp;select=discussions">chat</a> to see how projects coordinate. (Must be logged in eg. as user "QuantumKite") Only member of a specific role (here team) can see the chat.</li>
 </ul>
 
 <h4>Featured features</h4>
 
 <ul>
   <li><b>Configurable roles</b> – Define roles that reflect the different contributions needed in a project. This example includes facilitators, builders, researchers, editors and organizers.</li>
+  <li><b>Group templates</b> – When proposing a project, users choose the type of project (exhibition, research project, garden project, campaign or app development) and it starts with the matching roles.</li>
   <li><b>Organizations</b> – Use organizations to structure projects, coordinate teams, categorize activities and add custom fields to project proposals.</li>
   <li><b>Configurable dashboards</b> – Customize landing pages for regions and organizations by combining modules such as project lists, events and maps.</li>
   <li><b>Interactive screens</b> – Make Openki accessible on shared touchscreens. The dashboard provides an overview, while Rummage offers an interactive way to discover and join projects.</li>
@@ -1913,6 +1928,8 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk2">Interactive screens</a></li>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/kiosk/rummage">Rummage kiosk</a></li>
 </ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Projects">/fixtures/regions/data.ts</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -1921,5 +1938,76 @@ export const groups = [
       { user: "greg", roles: ["participant"] },
     ],
     region: "Projects",
+  },
+  {
+    _id: "qZ8mTvRc5XnWk2LbJ",
+    name: "About Selforganized Conference",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p><b>Ideas in Motion – An Openki-powered Unconference</b></p>
+
+<p>The <b>Selforganized Conference</b> demonstrates how Openki can support an unconference where participants collaboratively create the program.</p>
+
+<p>Unlike a traditional BarCamp or Open Space, the process starts well before the conference. Participants can propose ideas, express interest, connect with others and start organizing sessions together. Happenings emerge collaboratively as people join proposals, take on organizational roles and agree on a time and place.</p>
+
+<p>The result is a living conference program shaped by its participants.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose a session:</b> Create a new proposal using the <a href="/frame/propose?region=SoC7nfpk9QmWd2xrq">embedded propose frame</a>.</li>
+  <li><b>Explore proposals:</b> Browse the <a href="/frame/grouplist?region=SoC7nfpk9QmWd2xrq">embedded group list</a> to discover ideas and find sessions to join.</li>
+  <li><b>Explore the calendar:</b> Integrate the <a href="/frame/calendar?region=SoC7nfpk9QmWd2xrq">calendar view</a> into a conference website.</li>
+  <li><b>Conference timetable:</b> Display the <a href="/kiosk/timetable?region=SoC7nfpk9QmWd2xrq">interactive timetable</a> to help participants navigate the conference.</li>
+  <li><b>Explore the data:</b> Access the <a href="/api/0/json/events?region=SoC7nfpk9QmWd2xrq">event list as JSON</a>.</li>
+  <li><b>Mobile schedule:</b> Export the program in <a href="/api/0/xml/schedule?region=SoC7nfpk9QmWd2xrq">Giggity-compatible schedule XML</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Collaborative program creation</b> – Participants propose sessions in advance, express interest and join the organization of emerging ideas. Sessions develop through collaboration rather than being defined by a central program committee.</li>
+  <li><b>Flexible roles</b> – Participants can take on organizational responsibilities, such as facilitating or hosting a session, without requiring a fixed organizational structure.</li>
+  <li><b>Session templates</b> – When proposing a session, users choose the type of session (workshop, discussion circle or talk) and the session starts with the matching roles, such as facilitator, host or documenter.</li>
+  <li><b>Custom fields</b> – Collect additional information with conference-specific fields on proposals, adapting the submission process to the event.</li>
+  <li><b>Website integration</b> – Embed group lists and calendar views into the conference website using Openki's iframe frames.</li>
+  <li><b>Interactive conference timetable</b> – Display the evolving program on information screens throughout the venue, helping participants find sessions and navigate the conference.</li>
+  <li><b>Custom venue maps</b> – Use a dedicated conference map to show rooms, locations and session venues.</li>
+  <li><b>Multiple data exports</b> – Provide the program as schedule XML for mobile schedule apps such as Giggity, or use the read-only <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a> to transfer conference data into other systems.</li>
+</ul>
+
+<h4>How it works</h4>
+
+<p>The conference uses individual events (<pre>singleEvents</pre>) instead of long-term groups.</p>
+
+<ol>
+  <li>Participants propose ideas for sessions.</li>
+  <li>Others express interest and join the proposals.</li>
+  <li>Participants take on organizational roles and collaborate on the session.</li>
+  <li>The group agrees on a time and venue.</li>
+  <li>The resulting events become part of the conference program and are published through the website, timetable screens and external integrations.</li>
+</ol>
+
+<p>This allows the program to evolve continuously, from the first ideas to the actual conference schedule.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Kiosk and information screens</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Selforganized%20Conference">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team", "participant"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Selforganized Conference",
   },
 ] as const satisfies FixtureGroup[];
