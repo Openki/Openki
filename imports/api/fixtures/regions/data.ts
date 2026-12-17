@@ -16,6 +16,8 @@ export const regions: RegionTemplate[] = [
     nameEn: "Learning",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
+    description:
+      "The Learning region demonstrates how Openki can support self-organized learning groups, workshops and events throughout the year. People can propose learning activities, find mentors and venues, and organize themselves in groups.",
     custom: {
       siteName: "Learning",
       siteStage: "by Openki",
@@ -195,6 +197,8 @@ export const regions: RegionTemplate[] = [
     nameEn: "Tenants",
     loc: [48.3416, 15.3561],
     tz: "Europe/Vienna",
+    description:
+      "The Tenants region demonstrates how Openki can be used within an institution. A tenant provides a private organizational space where regions and their content are only visible to authenticated users with access. Regions can represent different departments, locations or activities within an institution, making Openki suitable as an internal platform for organizing events, coordinating activities and sharing information.",
     tenant: "Verein Kopf",
     admin: "Kopf",
     custom: {
@@ -360,6 +364,8 @@ export const regions: RegionTemplate[] = [
     nameEn: "Projects",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
+    description:
+      "The Projects region demonstrates how Openki can support collaborative projects. People can contribute different skills, take on specific responsibilities and organize their work together.",
     custom: {
       siteName: "Projects",
       siteStage: "by Openki",
@@ -1621,6 +1627,8 @@ export const regions: RegionTemplate[] = [
     region: "ZH",
     loc: [47.3784, 8.5257],
     tz: "Europe/Zurich",
+    description:
+      "The Share-a-Skill Week region demonstrates how Openki can bring a community-powered learning festival to life. People share their skills by proposing free workshops, while local venues offer spaces and an organizing team brings everything together into a public program. From the first proposals in spring to participant registration in late summer and the festival in autumn, Openki supports the entire journey.",
     /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
     calendarStartDate: "twoDaysAgo",
     defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"] /* Zürich lernt 2024 */,
@@ -1685,6 +1693,8 @@ export const regions: RegionTemplate[] = [
     region: "ZH",
     loc: [47.3784, 8.5257],
     tz: "Europe/Zurich",
+    description:
+      "The Festival-Calendar region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.",
     /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
     calendarStartDate: "weekStart",
     custom: {
@@ -1723,6 +1733,8 @@ export const regions: RegionTemplate[] = [
     country: "FR",
     loc: [48.1737, 6.9205],
     tz: "Europe/Paris",
+    description:
+      "The Selforganized Conference demonstrates how Openki can support an unconference where participants collaboratively create the program. The process starts well before the conference: participants propose ideas, express interest, connect with others and start organizing sessions together. The result is a living conference program shaped by its participants.",
     /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
     calendarStartDate: "weekStart",
     defaultTeamOrganizations: ["Qw7SoC25xRt9YpLm2"] /* Selforganized Conference 2025 */,

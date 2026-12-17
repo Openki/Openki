@@ -6,6 +6,8 @@ export interface RegionTemplate {
   nameEn: string;
   loc?: [number, number];
   tz: string;
+  /** description for the user */
+  description?: string;
   calendarStartDate?: "twoDaysAgo" | "weekStart";
   defaultTeamOrganizations?: string[];
   singleEvents?: boolean;
