@@ -37,16 +37,6 @@ export const regions: RegionTemplate[] = [
         query: "internal=0",
       },
       {
-        entity: "group",
-        title: "Chaos Computer Club Zürich",
-        query: "organization=573edec5d6&internal=0",
-      },
-      {
-        entity: "event",
-        title: "Chaos Computer Club Zürich",
-        query: "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0",
-      },
-      {
         entity: "event",
         title: "dashboard.upcomingEvents.title",
         query: "after=now&sort=start&internal=0&canceled=0",
@@ -163,26 +153,6 @@ export const regions: RegionTemplate[] = [
       siteName: "Tenants",
       siteStage: "by Openki",
     },
-    map: {
-      crs: "Simple",
-      api: "c3nav",
-      apiUrl: "https://hack-mas24.c3nav.de/api/v2/",
-      layers: [
-        {
-          name: "Erdgeschoss",
-          level: 1,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/1/{z}/{x}/{y}/0.png",
-        },
-        {
-          name: "Obergeschoss",
-          level: 88,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/88/{z}/{x}/{y}/0.png",
-        },
-      ],
-      maxZoom: 5,
-      defaultLevel: 1,
-      attribution: "&copy; <a href='https://github.com/c3nav'>c3nav</a>",
-    },
     dashboard: [
       {
         entity: "groupWithoutPropose",
@@ -198,16 +168,6 @@ export const regions: RegionTemplate[] = [
         entity: "group",
         title: "dashboard.recentActivities.title",
         query: "internal=0",
-      },
-      {
-        entity: "group",
-        title: "Chaos Computer Club Zürich",
-        query: "organization=573edec5d6&internal=0",
-      },
-      {
-        entity: "event",
-        title: "Chaos Computer Club Zürich",
-        query: "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0",
       },
       {
         entity: "event",

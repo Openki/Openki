@@ -1419,9 +1419,14 @@ export const groups = [
       "This project focuses on designing large-scale interactive science installations for a public science festival in Projectistan. Instead of traditional classroom demonstrations, we want to build playful physical experiences that allow visitors to interact directly with scientific principles.\n\nPlanned installations include giant resonance pendulums, laser mazes, magnetic levitation sculptures, fluid dynamics experiments, sound tunnels, and solar-powered kinetic artworks. Every installation should combine scientific accuracy with artistic presentation so that visitors feel invited to explore and experiment.\n\nParticipants can contribute in many different ways. Some members focus on engineering, fabrication, electronics, coding, and structural design while others organize logistics, educational storytelling, documentation, or public outreach. We especially welcome people interested in visual design and creative communication because we want the festival to feel exciting rather than academic.\n\nThe team also plans to publish detailed open-source construction plans and educational guides online so schools and community organizations across Projectistan can reproduce or adapt the installations after the festival ends.",
     roles: ["team", "participant", "researcher", "builder", "organizer"],
     members: [
-      { user: "QuantumKite", roles: ["team", "organizer"] },
+      { user: "QuantumKite", roles: ["team"] },
+      {
+        user: "PrismWillow",
+        roles: ["team", "builder"],
+      },
+      { user: "FluxPetal", roles: ["team"] },
       { user: "LaserWave", roles: ["researcher"] },
-      { user: "KineticDust", roles: ["builder"] },
+      { user: "KineticDust", roles: ["builder"], comment: "I can weld the pendulum frames." },
       { user: "PhotonTrail", roles: ["participant"] },
       { user: "GravityLeaf", roles: ["participant"] },
       { user: "NovaSpark", roles: ["participant"] },
@@ -1703,7 +1708,6 @@ export const groups = [
 
 <ul>
   <li><b>Tenant overview:</b> Explore tenant management, its regions and members, and how administrators can invite new users.</li>
-  <li><b>Custom map:</b> Explore the venue map with its indoor navigation and multiple floors.</li>
 </ul>
 
 <h4>Featured features</h4>
@@ -1711,7 +1715,6 @@ export const groups = [
 <ul>
   <li><b>Tenant management and invitations</b> – Create a private space for an institution, manage administrators and members, and invite people by email or shareable invitation links. New users can create an account when joining.</li>
   <li><b>Private regions</b> – Use regions as organizational units within a tenant. Each region can have its own settings, dashboard, roles and activities while remaining accessible only to tenant members.</li>
-  <li><b>Custom maps</b> – Configure maps for specific venues instead of relying on standard geographic maps. Openki supports indoor navigation through integrations such as <a href="https://github.com/c3nav">c3nav</a>, including multiple floors and custom map layers.</li>
 </ul>
 
 <h4>Configuration</h4>
@@ -1724,14 +1727,11 @@ export const groups = [
   <li><b>Groups and events:</b> The activities organized by members within these regions.</li>
 </ul>
 
-<p>The example also uses a custom map, configured with two floors (ground floor and upper floor) of the venue.</p>
-
 <h4>Further documentation</h4>
 
 <ul>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/tenants">Tenants – management and invitations</a></li>
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
-  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings#change-map-from-openstreetmap-to-c3-nav">Custom maps configuration</a></li>
 </ul>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",

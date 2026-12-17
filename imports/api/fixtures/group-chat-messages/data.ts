@@ -162,4 +162,53 @@ export const fixtureGroupChatMessages = [
       },
     ],
   },
+  {
+    groupName: "Science Festival Installation Builders",
+    requiredMembers: [
+      { user: "QuantumKite", roles: ["team"] },
+      {
+        user: "PrismWillow",
+        roles: ["team", "builder"],
+      },
+      { user: "FluxPetal", roles: ["team"] },
+    ],
+    messages: [
+      {
+        content: "Welcome to the team! Let's get started!",
+        user: "QuantumKite",
+        roleId: "team",
+        createdAt: "2026-10-21T09:12:44.310Z",
+      },
+      {
+        content: "I can weld the pendulum frames next weekend if we get the steel delivered.",
+        user: "PrismWillow",
+        roleId: "team",
+        createdAt: "2026-10-21T10:03:18.905Z",
+      },
+      {
+        content: "I ordered the steel today, it should arrive on Thursday.",
+        user: "QuantumKite",
+        roleId: "team",
+        createdAt: "2026-10-21T12:41:55.120Z",
+      },
+      {
+        content: "I started the wiring plan for the laser maze, still need two more mirrors.",
+        user: "FluxPetal",
+        roleId: "team",
+        createdAt: "2026-10-22T08:27:36.774Z",
+      },
+      {
+        content: "There are spare mirrors in the workshop shelf, third drawer from the top.",
+        user: "PrismWillow",
+        roleId: "team",
+        createdAt: "2026-10-22T09:15:02.481Z",
+      },
+      {
+        content: "Found them, thanks! I will finish the wiring plan tonight.",
+        user: "FluxPetal",
+        roleId: "team",
+        createdAt: "2026-10-22T11:52:19.660Z",
+      },
+    ],
+  },
 ] as const satisfies FixtureGroupWithChatMessages[];
