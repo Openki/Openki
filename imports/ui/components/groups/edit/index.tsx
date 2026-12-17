@@ -391,6 +391,18 @@ export function Edit({
           Regions.findOne(changes.region)?.nameEn,
           totalFocusTime(),
         );
+
+        if (showRoleTemplates && roleTemplate) {
+          Analytics.trackEvent(
+            "Group format",
+            "Group format chosen",
+            roleTemplate === "custom"
+              ? t("group.edit.roleTemplates.custom", "Define roles yourself")
+              : typeof roleTemplate.name === "string"
+                ? roleTemplate.name
+                : roleTemplate.name["en"] || "Unknown format",
+          );
+        }
       }
 
       if (isFrame) {
