@@ -1,4 +1,4 @@
-import { RoleEntity } from "/imports/utils/PublicSettings";
+import { GroupTemplate, RoleEntity } from "/imports/utils/PublicSettings";
 
 export interface RegionTemplate {
   _id: string;
@@ -45,5 +45,6 @@ export interface RegionTemplate {
     attribution: string;
   };
   roles?: RoleEntity[];
+  groupTemplates?: GroupTemplate[];
   allowUserCustomRoleCreation: boolean;
 }

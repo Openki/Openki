@@ -215,10 +215,9 @@ export function RoleSelect({
   );
 
   return (
-    <div className="col-md">
+    <>
       <label className="form-label" htmlFor="group-edit-role-select">
         {t("group.edit.needs.role", "Roles")}
-        <small> {t("_inputField.optional")}</small>
       </label>
       {region?.allowUserCustomRoleCreation ? (
         <ReactSelectCreate
@@ -256,6 +255,6 @@ export function RoleSelect({
           "Define roles to share responsibilities among group members.",
         )}
       </div>
-    </div>
+    </>
   );
 }

@@ -140,6 +140,54 @@ export const regions: RegionTemplate[] = [
         },
       },
     ],
+    groupTemplates: [
+      {
+        name: { en: "Course", de: "Kurs" },
+        description: {
+          en: "A course with an organizing team and one or more mentors.",
+          de: "Ein Kurs mit einem organisierenden Team und einem oder mehreren Mentoren.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Learning group", de: "Lerngruppe" },
+        description: {
+          en: "A group that learns together on equal footing.",
+          de: "Eine Gruppe, die auf Augenhöhe gemeinsam lernt.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Workshop", de: "Workshop" },
+        description: {
+          en: "A hands-on workshop at a venue guided by a mentor.",
+          de: "Ein praktischer Workshop an einem Ort, begleitet von einem Mentor.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Talk", de: "Vortrag" },
+        description: {
+          en: "A talk or presentation with room for discussion.",
+          de: "Ein Vortrag oder eine Präsentation mit Raum für Diskussion.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Discussion circle", de: "Diskussionskreis" },
+        description: {
+          en: "A regular exchange on a topic, moderated by rotating members.",
+          de: "Ein regelmässiger Austausch zu einem Thema, moderiert von wechselnden Mitgliedern.",
+        },
+        roles: [{ id: "", label: "Moderator", type: "custom" }],
+      },
+    ],
   },
   {
     _id: "MPKEnGGC8T9XyCCRG",
@@ -271,6 +319,38 @@ export const regions: RegionTemplate[] = [
           accessAllChats: true,
           assignRoles: ["team"],
         },
+      },
+    ],
+    groupTemplates: [
+      {
+        name: { en: "Internal course", de: "Interner Kurs" },
+        description: {
+          en: "A course offered by staff for colleagues.",
+          de: "Ein Kurs, der von Mitarbeitenden für Kolleginnen und Kollegen angeboten wird.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Workshop", de: "Workshop" },
+        description: {
+          en: "A hands-on workshop at a venue guided by a mentor.",
+          de: "Ein praktischer Workshop an einem Ort, begleitet von einem Mentor.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Regular meeting", de: "Regelmässiges Treffen" },
+        description: {
+          en: "A recurring meeting open to all members.",
+          de: "Ein wiederkehrendes Treffen, offen für alle Mitglieder.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "", label: "Protokollführung", type: "custom" },
+        ],
       },
     ],
   },
@@ -1469,6 +1549,68 @@ export const regions: RegionTemplate[] = [
         permissions: {},
       },
     ],
+    groupTemplates: [
+      {
+        name: { en: "Exhibition", de: "Ausstellung", fr: "Exposition" },
+        description: {
+          en: "A project that curates and builds an exhibition.",
+          de: "Ein Projekt, das eine Ausstellung kuratiert und aufbaut.",
+          fr: "Un projet qui organise et construit une exposition.",
+        },
+        roles: [
+          { id: "curator", type: "predefined" },
+          { id: "builder", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Research project", de: "Forschungsprojekt", fr: "Projet de recherche" },
+        description: {
+          en: "A project that investigates a question and documents the findings.",
+          de: "Ein Projekt, das einer Frage nachgeht und die Erkenntnisse dokumentiert.",
+          fr: "Un projet qui étudie une question et documente les résultats.",
+        },
+        roles: [{ id: "researcher", type: "predefined" }],
+      },
+      {
+        name: { en: "Garden project", de: "Gartenprojekt", fr: "Projet de jardin" },
+        description: {
+          en: "A project that designs and maintains a shared garden.",
+          de: "Ein Projekt, das einen gemeinsamen Garten gestaltet und pflegt.",
+          fr: "Un projet qui conçoit et entretient un jardin partagé.",
+        },
+        roles: [{ id: "builder", type: "predefined" }],
+      },
+      {
+        name: { en: "Campaign", de: "Kampagne", fr: "Campagne" },
+        description: {
+          en: "A project that plans and runs a public campaign.",
+          de: "Ein Projekt, das eine öffentliche Kampagne plant und umsetzt.",
+          fr: "Un projet qui planifie et mène une campagne publique.",
+        },
+        roles: [
+          { id: "editor", type: "predefined" },
+          { id: "designer", type: "predefined" },
+          { id: "", label: "Spokesperson", type: "custom" },
+        ],
+      },
+      {
+        name: {
+          en: "App development",
+          de: "App-Entwicklung",
+          fr: "Développement d'application",
+        },
+        description: {
+          en: "A project that develops an app together.",
+          de: "Ein Projekt, das gemeinsam eine App entwickelt.",
+          fr: "Un projet qui développe ensemble une application.",
+        },
+        roles: [
+          { id: "developer", type: "predefined" },
+          { id: "designer", type: "predefined" },
+          { id: "tester", type: "predefined" },
+        ],
+      },
+    ],
     allowUserCustomRoleCreation: true,
   },
   {
@@ -1789,6 +1931,42 @@ export const regions: RegionTemplate[] = [
           accessAllChats: true,
           assignRoles: ["team"],
         },
+      },
+    ],
+    groupTemplates: [
+      {
+        name: { en: "Workshop", de: "Workshop", fr: "Atelier" },
+        description: {
+          en: "A hands-on session in a room, guided by a facilitator.",
+          de: "Eine praktische Session in einem Raum, begleitet von einer Moderatorin oder einem Moderator.",
+          fr: "Une session pratique dans une salle, guidée par un·e animateur·rice.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "facilitator", type: "predefined" },
+          { id: "", label: "Timekeeper", type: "custom" },
+        ],
+      },
+      {
+        name: { en: "Discussion circle", de: "Diskussionsrunde", fr: "Cercle de discussion" },
+        description: {
+          en: "An open exchange on a topic, facilitated by one or more participants.",
+          de: "Ein offener Austausch zu einem Thema, moderiert von einem oder mehreren Teilnehmenden.",
+          fr: "Un échange ouvert sur un sujet, animé par un ou plusieurs participants.",
+        },
+        roles: [{ id: "facilitator", type: "predefined" }],
+      },
+      {
+        name: { en: "Talk", de: "Vortrag", fr: "Conférence" },
+        description: {
+          en: "A talk or presentation that gets documented for the program.",
+          de: "Ein Vortrag oder eine Präsentation, die für das Programm dokumentiert wird.",
+          fr: "Une conférence ou présentation qui est documentée pour le programme.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "documenter", type: "predefined" },
+        ],
       },
     ],
   },

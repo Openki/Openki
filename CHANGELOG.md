@@ -7,6 +7,7 @@
 - **Configurable role subscription**: It is now configurable per role whether subscribing requires manual approval and whether group proposers automatically subscribe to the proposed group.
 - **Configurable role notifications**: The email notifications for new members, RSVPs and comments can now be enabled per role instead of always going to the team.
 - **Unsubscribe from all via email**: Unsubscribing via an email link now unsubscribes the user from all groups and events.
+- **Group templates**: When creating a group, users can now choose the type of group (e.g. course, workshop or project) and the group starts with the roles of the chosen template. Templates are configured with the `groupTemplates` setting and can be overridden per region. See [settings-example.jsonc](settings/settings-example.jsonc) for details.
 
 ## Fixes
 

@@ -514,9 +514,9 @@ export function Edit({
             />
           </div>
           {hasPricePolicy() && <PricePolicy dismissible wrap="mb-3" />}
-          <div className="row gap-3 mb-3">
+          <div className="row mb-3">
             {!(isFrame && hideCategories) && (
-              <div className="col-md">
+              <div className="col-md mb-3">
                 {!editingCategories ? (
                   <>
                     {!!group.categories?.length && (
@@ -581,56 +581,60 @@ export function Edit({
               </div>
             )}
 
-            {!!selectedRegion && fullRoleSelection && showRoleTemplates && (
-              <div className="col-12">
-                <div className="form-label" id="group-edit-role-templates-label">
-                  {t("group.edit.roleTemplates", "Start with roles")}
-                </div>
-                <fieldset
-                  className="btn-group flex-wrap btn-group-sm gap-2"
-                  aria-labelledby="group-edit-role-templates-label"
-                >
-                  {groupTemplates.map((template) => (
-                    <button
-                      type="button"
-                      key={localized(template.name)}
-                      className={cx(
-                        "btn rounded-pill",
-                        roleTemplate === template ? "btn-add active" : "btn-edit",
-                      )}
-                      aria-pressed={roleTemplate === template}
-                      onClick={() => selectRoleTemplate(template)}
+            {!!selectedRegion && fullRoleSelection && (
+              <div className="col-md-8">
+                {showRoleTemplates && (
+                  <div className="mb-3">
+                    <div className="form-label" id="group-edit-role-templates-label">
+                      {t("group.edit.roleTemplates", "Choose type of group")}
+                      <small> {t("_inputField.optional")}</small>
+                    </div>
+                    <fieldset
+                      className="btn-group flex-wrap btn-group-sm gap-2"
+                      aria-labelledby="group-edit-role-templates-label"
                     >
-                      {localized(template.name)}
-                    </button>
-                  ))}
-                  <button
-                    type="button"
-                    className={cx(
-                      "btn rounded-pill",
-                      roleTemplate === "custom" ? "btn-add active" : "btn-edit",
+                      {groupTemplates.map((template) => (
+                        <button
+                          type="button"
+                          key={localized(template.name)}
+                          className={cx(
+                            "btn rounded-pill",
+                            roleTemplate === template ? "btn-add active" : "btn-edit",
+                          )}
+                          aria-pressed={roleTemplate === template}
+                          onClick={() => selectRoleTemplate(template)}
+                        >
+                          {localized(template.name)}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        className={cx(
+                          "btn rounded-pill",
+                          roleTemplate === "custom" ? "btn-add active" : "btn-edit",
+                        )}
+                        aria-pressed={roleTemplate === "custom"}
+                        onClick={() => selectRoleTemplate("custom")}
+                      >
+                        {t("group.edit.roleTemplates.custom", "Define roles yourself")}
+                      </button>
+                    </fieldset>
+                    {roleTemplate && roleTemplate !== "custom" && roleTemplate.description && (
+                      <div className="form-text">{localized(roleTemplate.description)}</div>
                     )}
-                    aria-pressed={roleTemplate === "custom"}
-                    onClick={() => selectRoleTemplate("custom")}
-                  >
-                    {t("group.edit.roleTemplates.custom", "Define roles yourself")}
-                  </button>
-                </fieldset>
-                {roleTemplate && roleTemplate !== "custom" && roleTemplate.description && (
-                  <div className="form-text">{localized(roleTemplate.description)}</div>
+                  </div>
+                )}
+                {(!showRoleTemplates || !!roleTemplate) && (
+                  <RoleSelect
+                    key={roleTemplate === "custom" ? "custom" : "template"}
+                    regionId={selectedRegion}
+                    organizations={organizations}
+                    value={roles}
+                    onChange={setRoles}
+                    isNewGroup={isNew}
+                  />
                 )}
               </div>
-            )}
-
-            {!!selectedRegion && fullRoleSelection && (
-              <RoleSelect
-                key={roleTemplate === "custom" ? "custom" : "template"}
-                regionId={selectedRegion}
-                organizations={organizations}
-                value={roles}
-                onChange={setRoles}
-                isNewGroup={isNew}
-              />
             )}
           </div>
           <EditCustomFields
