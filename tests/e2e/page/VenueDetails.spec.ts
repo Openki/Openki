@@ -1,5 +1,5 @@
 beforeEach(() => {
-  cy.visitOpenki("/venue/3701eb4ea7");
+  cy.visitOpenki("/venue/78096d109a");
 });
 
 describe("venue details page", () => {

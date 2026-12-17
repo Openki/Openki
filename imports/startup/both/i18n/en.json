@@ -467,6 +467,8 @@
   "group.edit.propose": "Propose new group",
   "group.edit.proposeInOrganization": "Propose new group in organization {ORGANIZATION}",
   "group.edit.region": "Region",
+  "group.edit.roleTemplates": "Choose type of group",
+  "group.edit.roleTemplates.custom": "Define roles yourself",
   "group.edit.savedMessage": "Your proposal has been saved!",
   "group.edit.title": "Title",
   "group.event.edit.add": "Create event",

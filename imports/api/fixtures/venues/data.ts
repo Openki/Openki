@@ -1,5 +1,49 @@
 import { VenueTemplate } from "./create";
 
+const mycelia: Omit<VenueTemplate, "region"> = {
+  name: "Mycelia (Openki office)",
+  short: "Openki",
+  address: "Sihlquai 131, 8005 Zürich",
+  route:
+    "The brick building is located directly on the Sihlquai. The entrance is on the left side, towards building 125 and the main station.\n\nBy public transport, on foot or by bike from Limmatplatz station: In front of the post office turn left into Ausstellungsstrasse, then just after the curve at the orange IAC wall enter the inner courtyard. It is the brick building straight ahead labelled Auer&Co. The entrance is around the corner to the right, past the wooden terrace.",
+  description:
+    '<p><b>Learning space and space for exchange</b></p><p>Our <a href="http://about.openki.net/?page_id=965" rel="nofollow">headquarters in Zurich downtown</a> is open to be used for all kinds of knowledge and experience exchange.<br /><br />A cat lives here. Please do not bring dogs.</p>',
+  website: "http://about.openki.net/?page_id=965",
+  maxPeople: 40,
+  maxWorkplaces: 20,
+  loc: {
+    type: "Point",
+    coordinates: [8.53386, 47.38484],
+  },
+  facilities: {
+    projector: true,
+    screen: true,
+    audio: true,
+    blackboard: true,
+    whiteboard: true,
+    flipchart: true,
+    wifi: true,
+    kitchen: true,
+    wheelchairs: true,
+  },
+  otherFacilities:
+    "Wheelchair accessible. The lift is at the back entrance (next to Auer&Co at the wooden ramp). Wheelchair accessible toilet in the attic.",
+  bookingIcal:
+    "https://sync.infomaniak.com/calendars/US00874/d39e03a6-c3f4-43dd-997c-666c25c56895?export",
+  allowParallelEvents: false,
+  createdby: "Kopf",
+  editor: "Kopf",
+  editOrganization: "Openki",
+};
+
+const myceliaRegions = [
+  "9JyFCoKWkxnf8LWPh" /* Learning */,
+  "MPKEnGGC8T9XyCCRG" /* Tenants */,
+  "J6GDhEEvdmdSMzPPF" /* Festival-Calendar (NHW) */,
+  "h4MnI3psRr8hSljk2" /* Share-a-Skill Week (ZL) */,
+  "5JyFCoKwkxnf8LWoh" /* Projects */,
+];
+
 export const venues: VenueTemplate[] = [
   {
     name: "Kasama",
@@ -132,4 +176,8 @@ export const venues: VenueTemplate[] = [
     name: "Kaffee Zähringer",
     address: "Zähringerplatz 11, 8001 Zürich, Schweiz",
   },
+  ...myceliaRegions.map((region) => ({
+    region,
+    ...mycelia,
+  })),
 ];

@@ -23,10 +23,6 @@
   padding-bottom: 10px;
 }
 
-.filter-remove-btn-text {
-  display: inline;
-}
-
 .filter-component ~ .filter-component {
   @include media-breakpoint-down(md) {
     margin-top: 15px;
@@ -113,9 +109,4 @@
   &:hover {
     cursor: default;
   }
-}
-
-.filter-actions {
-  margin-top: 5px;
-  text-align: end;
 }

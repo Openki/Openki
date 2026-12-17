@@ -9,10 +9,13 @@ import { GroupModel, FindParams } from "/imports/api/groups/groups";
 import { isPrivate } from "/imports/api/groups/lib/isPrivate";
 import * as GroupsMethods from "/imports/api/groups/methods";
 import { Regions } from "/imports/api/regions/regions";
+import { extractGroupTemplates } from "/imports/api/regions/extractGroupTemplates";
 import { useFindFilter as useOrganizationsFindFilter } from "/imports/api/organizations/publications";
 import { useAll as useRegions } from "/imports/api/regions/publications";
 
 import { PublicSettings } from "/imports/utils/PublicSettings";
+import type { GroupTemplate } from "/imports/utils/PublicSettings";
+import { useLocalizedSetting } from "/imports/utils/getLocalizedValue";
 import * as StringTools from "/imports/utils/string-tools";
 import { useAccountTasks } from "/imports/ui/hooks/useAccountTasks";
 import { cx } from "/imports/utils/cx";
@@ -190,6 +193,14 @@ export function Edit({
 
   const [roles, setRoles] = useState(group.roles);
 
+  // NOTE: The generic type extraction from the settings pattern can not handle the role union,
+  // so the type is asserted in `extractGroupTemplates`.
+  const groupTemplates = extractGroupTemplates(regions.find((r) => r._id === selectedRegion));
+  const showRoleTemplates = isNew && groupTemplates.length > 0;
+  // undefined: not chosen yet (template selection is shown); "custom": roles defined by the user
+  const [roleTemplate, setRoleTemplate] = useState<GroupTemplate | "custom" | undefined>(undefined);
+  const { getLocalizedValue: localized } = useLocalizedSetting();
+
   const [errors, checkValidity, addError] = useValidation(
     {
       noTitle: {
@@ -306,6 +317,15 @@ export function Edit({
     setSimpleSelectedRole(event.target.value);
   };
 
+  function selectRoleTemplate(template: GroupTemplate | "custom") {
+    // Clicking the already selected template again keeps the current roles.
+    if (roleTemplate === template) {
+      return;
+    }
+    setRoleTemplate(template);
+    setRoles(template === "custom" ? undefined : template.roles);
+  }
+
   async function handleSave(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -371,6 +391,18 @@ export function Edit({
           Regions.findOne(changes.region)?.nameEn,
           totalFocusTime(),
         );
+
+        if (showRoleTemplates && roleTemplate) {
+          Analytics.trackEvent(
+            "Group format",
+            "Group format chosen",
+            roleTemplate === "custom"
+              ? t("group.edit.roleTemplates.custom", "Define roles yourself")
+              : typeof roleTemplate.name === "string"
+                ? roleTemplate.name
+                : roleTemplate.name["en"] || "Unknown format",
+          );
+        }
       }
 
       if (isFrame) {
@@ -494,9 +526,9 @@ export function Edit({
             />
           </div>
           {hasPricePolicy() && <PricePolicy dismissible wrap="mb-3" />}
-          <div className="row gap-3 mb-3">
+          <div className="row mb-3">
             {!(isFrame && hideCategories) && (
-              <div className="col-md">
+              <div className="col-md mb-3">
                 {!editingCategories ? (
                   <>
                     {!!group.categories?.length && (
@@ -562,13 +594,59 @@ export function Edit({
             )}
 
             {!!selectedRegion && fullRoleSelection && (
-              <RoleSelect
-                regionId={selectedRegion}
-                organizations={organizations}
-                value={roles}
-                onChange={setRoles}
-                isNewGroup={isNew}
-              />
+              <div className="col-md-8">
+                {showRoleTemplates && (
+                  <div className="mb-3">
+                    <div className="form-label" id="group-edit-role-templates-label">
+                      {t("group.edit.roleTemplates", "Choose type of group")}
+                      <small> {t("_inputField.optional")}</small>
+                    </div>
+                    <fieldset
+                      className="btn-group flex-wrap btn-group-sm gap-2"
+                      aria-labelledby="group-edit-role-templates-label"
+                    >
+                      {groupTemplates.map((template) => (
+                        <button
+                          type="button"
+                          key={localized(template.name)}
+                          className={cx(
+                            "btn rounded-pill",
+                            roleTemplate === template ? "btn-add active" : "btn-edit",
+                          )}
+                          aria-pressed={roleTemplate === template}
+                          onClick={() => selectRoleTemplate(template)}
+                        >
+                          {localized(template.name)}
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        className={cx(
+                          "btn rounded-pill",
+                          roleTemplate === "custom" ? "btn-add active" : "btn-edit",
+                        )}
+                        aria-pressed={roleTemplate === "custom"}
+                        onClick={() => selectRoleTemplate("custom")}
+                      >
+                        {t("group.edit.roleTemplates.custom", "Define roles yourself")}
+                      </button>
+                    </fieldset>
+                    {roleTemplate && roleTemplate !== "custom" && roleTemplate.description && (
+                      <div className="form-text">{localized(roleTemplate.description)}</div>
+                    )}
+                  </div>
+                )}
+                {(!showRoleTemplates || !!roleTemplate) && (
+                  <RoleSelect
+                    key={roleTemplate === "custom" ? "custom" : "template"}
+                    regionId={selectedRegion}
+                    organizations={organizations}
+                    value={roles}
+                    onChange={setRoles}
+                    isNewGroup={isNew}
+                  />
+                )}
+              </div>
             )}
           </div>
           <EditCustomFields

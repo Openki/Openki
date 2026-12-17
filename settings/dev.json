@@ -34,10 +34,9 @@
     "rummageLogoLink": "https://do-do-do.ch/",
     "publicTenants": ["8410c099a7", "6815333b85", "defb99e69a"],
     "regionSelection": {
-      "minNumber": 5,
+      "minNumber": 4,
       "aboutLink": {
-        "en": "/info/faq#what-is-an-openki-region",
-        "de": "/info/faq#was-ist-eine-openki-region"
+        "en": "/info/faq#what-is-an-openki-region"
       }
     },
     "i18nHelpLink_commented": "https://gitlab.com/Openki/Openki/-/wikis/translation",
@@ -84,96 +83,6 @@
       "calendar": true,
       "customEntries": []
     },
-    "regionDashboardDefault": [
-      {
-        "entity": "groupWithoutPropose",
-        "title": "dashboard.userInvolvedIn.title",
-        "query": "userInvolved={currentUser}"
-      },
-      {
-        "entity": "event",
-        "title": "dashboard.userRegistredFor.title",
-        "query": "participant={currentUser}&after=now&sort=start"
-      },
-      {
-        "entity": "group",
-        "title": "dashboard.recentActivities.title",
-        "query": "internal=0"
-      },
-      {
-        "entity": "group",
-        "title": "Chaos Computer Club Zürich",
-        "query": "organization=573edec5d6&internal=0"
-      },
-      {
-        "entity": "event",
-        "title": "Chaos Computer Club Zürich",
-        "query": "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0"
-      },
-      {
-        "entity": "event",
-        "title": "dashboard.upcomingEvents.title",
-        "query": "after=now&sort=start&internal=0&canceled=0"
-      },
-      {
-        "entity": "group",
-        "title": "dashboard.newProposals.title",
-        "query": "state=proposal&internal=0&sort=-time_created"
-      },
-      {
-        "entity": "groupWithoutPropose",
-        "title": "dashboard.lookingForMentors.title",
-        "query": "needsRole=mentor&state=proposal,resting&internal=0"
-      },
-      {
-        "entity": "groupWithoutPropose",
-        "title": "dashboard.lookingForVenues.title",
-        "query": "needsRole=host&state=proposal,resting&internal=0"
-      },
-      {
-        "entity": "eventsMap",
-        "title": "dashboard.eventsMap.title",
-        "query": "after=now&internal=0&canceled=0"
-      },
-      {
-        "entity": "propose"
-      }
-    ],
-    "organizationDashboardDefault": [
-      {
-        "entity": "groupModern",
-        "title": "dashboard.recentActivities.title",
-        "query": ""
-      },
-      {
-        "entity": "event",
-        "title": "dashboard.upcomingEvents.title",
-        "query": "after=now&sort=start&canceled=0"
-      },
-      {
-        "entity": "groupModern",
-        "title": "dashboard.newProposals.title",
-        "query": "state=proposal&sort=-time_created"
-      },
-      {
-        "entity": "groupModernWithoutPropose",
-        "title": "dashboard.lookingForMentors.title",
-        "query": "needsRole=mentor&state=proposal,resting"
-      },
-      {
-        "entity": "groupModernWithoutPropose",
-        "title": "dashboard.lookingForVenues.title",
-        "query": "needsRole=host&state=proposal,resting"
-      },
-      {
-        "entity": "eventsMap",
-        "title": "dashboard.eventsMap.title",
-        "query": "after=now"
-      },
-      {
-        "entity": "propose"
-      }
-    ],
     "defaultRoles": [
       {
         "id": "participant",
@@ -236,6 +145,67 @@
           "accessAllChats": true,
           "assignRoles": ["team"]
         }
+      }
+    ],
+    "groupTemplates": [
+      {
+        "name": {
+          "en": "Course",
+          "de": "Kurs"
+        },
+        "description": {
+          "en": "A course with an organizing team and one or more mentors.",
+          "de": "Ein Kurs mit einem organisierenden Team und einem oder mehreren Mentoren."
+        },
+        "roles": [
+          { "id": "team", "type": "predefined" },
+          { "id": "mentor", "type": "predefined" },
+          { "id": "participant", "type": "predefined" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Learning group",
+          "de": "Lerngruppe"
+        },
+        "description": {
+          "en": "A group that learns together on equal footing.",
+          "de": "Eine Gruppe, die auf Augenhöhe gemeinsam lernt."
+        },
+        "roles": [
+          { "id": "mentor", "type": "predefined" },
+          { "id": "participant", "type": "predefined" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Workshop / open lab",
+          "de": "Werkstatt / offenes Labor"
+        },
+        "description": {
+          "en": "A place that provides space and equipment for projects.",
+          "de": "Ein Ort, der Raum und Ausstattung für Projekte bietet."
+        },
+        "roles": [
+          { "id": "host", "type": "predefined" },
+          { "id": "participant", "type": "predefined" },
+          { "id": "", "label": "Keyholder", "type": "custom" }
+        ]
+      },
+      {
+        "name": {
+          "en": "Project team",
+          "de": "Projektteam"
+        },
+        "description": {
+          "en": "A team that works together on a specific project.",
+          "de": "Ein Team, das gemeinsam an einem bestimmten Projekt arbeitet."
+        },
+        "roles": [
+          { "id": "team", "type": "predefined" },
+          { "id": "participant", "type": "predefined" },
+          { "id": "", "label": "Specialist", "type": "custom" }
+        ]
       }
     ],
     "footerLinks": [

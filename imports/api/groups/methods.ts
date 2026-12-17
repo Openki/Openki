@@ -33,7 +33,7 @@ import { resizeImage } from "../../utils/resize-image";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
 import { isPredefined, isSameRole } from "/imports/api/groups/lib/isRole";
-import { canAddToRole, canManuallySubscribeToRole, canRemoveFromRole } from "./lib/teamPermissions";
+import { canAddToRole, canManuallySubscribeToRole, canRemoveFromRole } from "./lib/rolePermissions";
 import { predefinedRole, Role, RoleType } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";

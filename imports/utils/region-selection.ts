@@ -47,7 +47,7 @@ function useAsRegion(regions: RegionModel[], regionIdOrName: string) {
     return true;
   }
 
-  // Special case by name so you can do ?region=Spilistan
+  // Special case by name so you can do ?region=Learning
   const region = regions.find((r) => r.name === regionIdOrName);
   if (region) {
     persistRegion(region._id);

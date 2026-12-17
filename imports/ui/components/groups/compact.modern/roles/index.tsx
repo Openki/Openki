@@ -8,7 +8,7 @@ import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { useTranslation } from "react-i18next";
 import { SystemRoles } from "/imports/api/groups/lib/Role";
 import { isParticipant, isPredefined } from "/imports/api/groups/lib/isRole";
-import { isManualSubscriptionVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/rolePermissions";
 
 export function Roles({ group }: { group: GroupModel }) {
   const { t } = useTranslation();

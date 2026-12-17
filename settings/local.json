@@ -29,8 +29,7 @@
     "regionSelection": {
       "minNumber": 5,
       "aboutLink": {
-        "en": "/info/faq#what-is-an-openki-region",
-        "de": "/info/faq#was-ist-eine-openki-region"
+        "en": "/info/faq#what-is-an-openki-region"
       }
     },
     "i18nHelpLink_commented": "https://gitlab.com/Openki/Openki/-/wikis/translation",
@@ -92,16 +91,6 @@
         "entity": "group",
         "title": "dashboard.recentActivities.title",
         "query": "internal=0"
-      },
-      {
-        "entity": "group",
-        "title": "Chaos Computer Club Zürich",
-        "query": "organization=573edec5d6&internal=0"
-      },
-      {
-        "entity": "event",
-        "title": "Chaos Computer Club Zürich",
-        "query": "organization=573edec5d6&after=now&sort=start&internal=0&canceled=0"
       },
       {
         "entity": "event",

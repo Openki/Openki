@@ -1,6 +1,6 @@
 import { GroupMember } from "../groups/groups";
 import { UserModel } from "../users/users";
-import { hasPermission } from "../groups/lib/teamPermissions";
+import { hasPermission } from "../groups/lib/rolePermissions";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 
 export function canDeletePost(

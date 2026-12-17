@@ -2,7 +2,7 @@ import { Match } from "meteor/check";
 import { Meteor } from "meteor/meteor";
 import merge from "deepmerge";
 
-import { Deprecated, Record, StringEnum, Type } from "/imports/utils/CustomChecks";
+import { Deprecated, NotEmptyString, Record, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue, LocalizedValuePattern } from "/imports/utils/getLocalizedValue";
 
 export const RoleEntityPattern = {
@@ -209,6 +209,62 @@ export const RoleEntityPattern = {
 };
 
 export type RoleEntity = Type<typeof RoleEntityPattern>;
+
+/**
+ * A role reference as it is used in a group. Predefined roles come from the instance/region
+ * settings, custom roles are created for the group only.
+ * Mirrors `GroupRolePattern` from `imports/api/groups/groups.ts`.
+ */
+export const GroupTemplateRolePattern = Match.OneOf(
+  {
+    /** The id of a predefined role, e.g. "team". This key is used to connect the role with i18n strings */
+    id: NotEmptyString(),
+    type: StringEnum("predefined"),
+  },
+  {
+    /** For custom roles the id is not used and can be empty */
+    id: String,
+    /** The label shown to the users */
+    label: NotEmptyString(),
+    type: StringEnum("custom"),
+  },
+);
+
+export const GroupTemplatePattern = {
+  /**
+   * The name of the template.
+   * The value can be a translation key from i18next defined in code, a string or a object
+   * with key & values for every language eg. `{ "en": "...", "de": "...", ... }`
+   */
+  name: LocalizedValuePattern,
+
+  /**
+   * The description of the template.
+   * The value can be a translation key from i18next defined in code, a string or a object
+   * with key & values for every language eg. `{ "en": "...", "de": "...", ... }`
+   */
+  description: Match.Maybe(LocalizedValuePattern),
+
+  /** The roles the group gets when the template is chosen */
+  roles: [GroupTemplateRolePattern] as [typeof GroupTemplateRolePattern],
+};
+
+/**
+ * A role reference as it is used in a group, see `GroupRole` from `imports/api/groups/groups.ts`.
+ */
+export type GroupTemplateRole =
+  | { id: string; type: "predefined" }
+  | {
+      id: string;
+      label: string;
+      type: "custom";
+    };
+
+export interface GroupTemplate {
+  name: LocalizedValue;
+  description?: LocalizedValue | undefined | null;
+  roles: GroupTemplateRole[];
+}
 
 export const RoleEntityDefault = {
   appearance: {
@@ -570,16 +626,27 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
       }),
     },
   ]),
-  /** 
-   * Default roles for all regions which can be overwritten per region via the `Region.roles` property 
-   * 
-   * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
-   * the only exception is the `editGroup` permission, which does not take effect until the next 
+  /**
+   * Default roles for all regions which can be overwritten per region via the `Region.roles` property
+   *
+   * Note: If these settings are changed, they take effect immediately for all roles in the groups;
+   * the only exception is the `editGroup` permission, which does not take effect until the next
    * denormalization. See: `updateDbCacheSchedule` setting
-   * 
+   *
    * Please don't hesitate to contact us if you need help or more information: support[at]openki.net
    */
   defaultRoles: [RoleEntityPattern],
+
+  /**
+   * Templates for the role selection shown when a new group is created. Each template has a
+   * name and description (both localized) and a list of roles (predefined and/or custom roles)
+   * that the group gets when the template is chosen.
+   * These are the defaults for all regions and can be overwritten per region via the
+   * `Region.groupTemplates` property.
+   * If no templates are configured, the role selection is shown directly.
+   * @default []
+   */
+  groupTemplates: Match.Maybe([GroupTemplatePattern]),
 
   /** @default [] */
   footerLinks: [
@@ -789,6 +856,10 @@ publicSettings.defaultRoles =
   // set default value for undefined props
   // oxlint-disable-next-line no-map-spread
   (rawPublicSettings.defaultRoles ?? []).map((role: RoleEntity) => merge(RoleEntityDefault, role));
+
+publicSettings.groupTemplates = (rawPublicSettings.groupTemplates ?? []) as unknown as NonNullable<
+  PublicSettings["groupTemplates"]
+>;
 
 /**
  * Get access to some settings from the `Meteor.settings.public` enriched with default values.

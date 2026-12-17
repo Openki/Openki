@@ -1,9 +1,9 @@
 beforeEach(() => {
-  cy.visitOpenki("/search", { region: "9JyFCoKWkxnf8LWPh" /* Testistan */ });
+  cy.visitOpenki("/search", { region: "9JyFCoKWkxnf8LWPh" /* Learning */ });
 });
 
 describe("Group list component", function () {
-  it("should list 5 groups for unauthenticated user (Testistan)", async () => {
+  it("should list 5 groups for unauthenticated user (Learning)", async () => {
     cy.get('.group-compact-title [href="/group/c294d35055/deutschkurs"]').should("be.visible");
     cy.get('.group-compact-title [href="/group/26daa40373/schweissen"]').should("be.visible");
     cy.get('.group-compact-title [href="/group/f59a1e7855/lerne-russisch-in-2-stunden"]').should(

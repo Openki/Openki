@@ -23,10 +23,9 @@
     "emailLogo": "emails/openki.png",
     "publicTenants": ["8410c099a7", "6815333b85", "defb99e69a"],
     "regionSelection": {
-      "minNumber": 5,
+      "minNumber": 4,
       "aboutLink": {
-        "en": "/info/faq#what-is-an-openki-region",
-        "de": "/info/faq#was-ist-eine-openki-region"
+        "en": "/info/faq#what-is-an-openki-region"
       }
     },
     "feature": {
@@ -38,7 +37,7 @@
         "appearance": {
           "icon": "fa-solid fa-thumbs-up",
           "proposal": false,
-          "filter": true
+          "filter": false
         },
         "behavior": {
           "preset": true,

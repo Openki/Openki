@@ -18,7 +18,7 @@ import { Roles } from "./roles";
 import { isPredefined } from "/imports/api/groups/lib/isRole";
 import { isParticipant } from "/imports/api/groups/lib/isRole";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
-import { isManualSubscriptionVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/rolePermissions";
 
 export function Full({ group }: { group: GroupModel }) {
   const { t } = useTranslation();

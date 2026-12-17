@@ -113,13 +113,13 @@ describe("API", () => {
     });
 
     it("filters by region", () => {
-      const testistan = "9JyFCoKWkxnf8LWPh";
-      cy.request(`/api/0/json/venues?region=${testistan}`)
+      const learning = "9JyFCoKWkxnf8LWPh";
+      cy.request(`/api/0/json/venues?region=${learning}`)
         .should(assertGoodHeaders)
         .its("body.data")
         .should("not.be.empty")
         .each((v: any) => {
-          expect(v.region).to.eq(testistan);
+          expect(v.region).to.eq(learning);
         });
     });
 

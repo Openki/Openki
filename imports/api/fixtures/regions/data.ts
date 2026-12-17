@@ -1,59 +1,30 @@
-import { RoleEntity } from "/imports/utils/PublicSettings";
+import { RegionTemplate } from "/imports/api/fixtures/regions/RegionTemplate";
 
-export const regions: {
-  _id: string;
-  name: string;
-  nameEn: string;
-  loc?: [number, number];
-  tz: string;
-  calendarStartDate?: true;
-  defaultTeamOrganizations?: string[];
-  singleEvents?: boolean;
-  country?: string;
-  region?: string;
-  tenant?: string;
-  admin?: string;
-  custom?: {
-    siteName?: string;
-    siteStage?: string;
-    headerLogo?: { src: string; alt: string };
-    emailLogo?: string;
-  };
-  dashboard?: {
-    entity: "organization" | "group" | "groupWithoutPropose" | "event" | "eventsMap" | "propose";
-    title?: string;
-    query?: string;
-    showAll?: { link?: string; text?: string };
-  }[];
-  map?: {
-    crs?: "Simple";
-    api: "c3nav";
-    apiUrl: string;
-    layers: { name: string; level: number; tileUrl: string }[];
-    defaultLevel: number;
-    maxZoom: number;
-    attribution: string;
-  };
-  roles?: RoleEntity[];
-  allowUserCustomRoleCreation: boolean;
-}[] = [
+/*
+ * This file contains test data and example configurations showing how Openki can be used.
+ * These can be explored, for example, at sandbox.openki.net
+ *
+ * A complete list of all configuration options for a region can be found in /imports/api/regions/regions.ts
+ *
+ * A complete list of all configuration options for your own instance can be found in /settings/settings-example.jsonc
+ */
+
+export const regions: RegionTemplate[] = [
   {
     _id: "9JyFCoKWkxnf8LWPh",
-    name: "Testistan",
-    nameEn: "Testland",
+    name: "Learning",
+    nameEn: "Learning",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    _id: "EZqQLGL4PtFCxCNrp",
-    name: "Spilistan",
-    nameEn: "Spilistan",
-    loc: [47.05, 8.3],
-    tz: "Europe/Andorra",
+    description:
+      "The Learning region demonstrates how Openki can support self-organized learning groups, workshops and events throughout the year. People can propose learning activities, find mentors and venues, and organize themselves in groups.",
+    custom: {
+      siteName: "Learning",
+      siteStage: "by Openki",
+    },
     dashboard: [
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.userInvolvedIn.title",
         query: "userInvolved={currentUser}",
       },
@@ -62,7 +33,11 @@ export const regions: {
         title: "dashboard.userRegistredFor.title",
         query: "participant={currentUser}&after=now&sort=start",
       },
-      { entity: "group", title: "dashboard.recentActivities.title", query: "internal=0" },
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
       {
         entity: "event",
         title: "dashboard.upcomingEvents.title",
@@ -74,12 +49,12 @@ export const regions: {
         query: "state=proposal&internal=0&sort=-time_created",
       },
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.lookingForMentors.title",
         query: "needsRole=mentor&state=proposal,resting&internal=0",
       },
       {
-        entity: "group",
+        entity: "groupWithoutPropose",
         title: "dashboard.lookingForVenues.title",
         query: "needsRole=host&state=proposal,resting&internal=0",
       },
@@ -88,147 +63,313 @@ export const regions: {
         title: "dashboard.eventsMap.title",
         query: "after=now&internal=0&canceled=0",
       },
-      { entity: "propose" },
+      {
+        entity: "propose",
+      },
     ],
     allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "mentor",
+        appearance: {
+          icon: "fa-solid fa-graduation-cap",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+    groupTemplates: [
+      {
+        name: { en: "Course", de: "Kurs" },
+        description: {
+          en: "A course with an organizing team and one or more mentors.",
+          de: "Ein Kurs mit einem organisierenden Team und einem oder mehreren Mentoren.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Learning group", de: "Lerngruppe" },
+        description: {
+          en: "A group that learns together on equal footing.",
+          de: "Eine Gruppe, die auf Augenhöhe gemeinsam lernt.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Workshop", de: "Workshop" },
+        description: {
+          en: "A hands-on workshop at a venue guided by a mentor.",
+          de: "Ein praktischer Workshop an einem Ort, begleitet von einem Mentor.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Talk", de: "Vortrag" },
+        description: {
+          en: "A talk or presentation with room for discussion.",
+          de: "Ein Vortrag oder eine Präsentation mit Raum für Diskussion.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Discussion circle", de: "Diskussionskreis" },
+        description: {
+          en: "A regular exchange on a topic, moderated by rotating members.",
+          de: "Ein regelmässiger Austausch zu einem Thema, moderiert von wechselnden Mitgliedern.",
+        },
+        roles: [{ id: "", label: "Moderator", type: "custom" }],
+      },
+    ],
   },
   {
     _id: "MPKEnGGC8T9XyCCRG",
-    name: "Englistan",
-    nameEn: "Englistan",
-    loc: [40, -100],
-    tz: "America/Denver",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    _id: "4Je2iee208aLHS1Km",
-    name: "Yogyakarta",
-    nameEn: "Yogyakarta",
-    country: "ID",
-    loc: [-7.8014, 110.3644],
-    tz: "Asia/Jakarta",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    _id: "Siifr2P7drkv66FNA",
-    name: "Bern",
-    nameEn: "Bern",
-    country: "CH",
-    region: "BE",
-    loc: [46.9511, 7.4386],
-    tz: "Europe/Zurich",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    _id: "J6GDhEEvdmdSMzPPF",
-    name: "Zürich (NHW)",
-    nameEn: "Zurich (NHW)",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    allowUserCustomRoleCreation: false,
-  },
-  {
-    _id: "doR7JQH0jDE7Uunp3",
-    name: "Frauenfeld",
-    nameEn: "Frauenfield",
-    country: "CH",
-    region: "TG",
-    loc: [47.556, 8.8965],
-    tz: "Europe/Zurich",
-    allowUserCustomRoleCreation: true,
-  },
-  {
-    name: "Online",
-    nameEn: "Online",
-    _id: "987sdfgnDSDf238dd",
-    tz: "Europe/Zurich",
+    name: "Tenants",
+    nameEn: "Tenants",
+    loc: [48.3416, 15.3561],
+    tz: "Europe/Vienna",
+    description:
+      "The Tenants region demonstrates how Openki can be used within an institution. A tenant provides a private organizational space where regions and their content are only visible to authenticated users with access. Regions can represent different departments, locations or activities within an institution, making Openki suitable as an internal platform for organizing events, coordinating activities and sharing information.",
+    tenant: "Verein Kopf",
+    admin: "Kopf",
     custom: {
-      siteName: "Jitsiland",
-      siteStage: "Online",
-      headerLogo: {
-        src: "sveb_logo.png",
-        alt: "Online Logo",
-      },
-      emailLogo: "emails/sveb.png",
-    },
-    allowUserCustomRoleCreation: false,
-  },
-  {
-    _id: "h4MnI3psRr8hSljk2",
-    name: "Zürich (Lernt)",
-    nameEn: "Zurich (Lernt)",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    calendarStartDate: true,
-    defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"],
-    singleEvents: true,
-    tenant: "Zuerich Lernt",
-    admin: "Support",
-    custom: {
-      siteName: "Zürich Lernt",
-      siteStage: "Platform",
+      siteName: "Tenants",
+      siteStage: "by Openki",
     },
     dashboard: [
       {
-        entity: "group",
-        title: "dashboard.newProposals.title",
-        query: "state=proposal&internal=0&sort=-time_created",
+        entity: "groupWithoutPropose",
+        title: "dashboard.userInvolvedIn.title",
+        query: "userInvolved={currentUser}",
       },
-      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
+      {
+        entity: "event",
+        title: "dashboard.userRegistredFor.title",
+        query: "participant={currentUser}&after=now&sort=start",
+      },
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
       {
         entity: "event",
         title: "dashboard.upcomingEvents.title",
         query: "after=now&sort=start&internal=0&canceled=0",
       },
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForMentors.title",
+        query: "needsRole=mentor&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForVenues.title",
+        query: "needsRole=host&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "propose",
+      },
     ],
-    allowUserCustomRoleCreation: false,
-  },
-  {
-    _id: "h4MnI3psRddhSljk2",
-    name: "CCC",
-    nameEn: "CCC",
-    country: "CH",
-    region: "ZH",
-    loc: [47.3784, 8.5257],
-    tz: "Europe/Zurich",
-    tenant: "CCC",
-    admin: "Hacker1",
-    custom: {
-      siteName: "CCC",
-      siteStage: "Hack",
-    },
-    map: {
-      crs: "Simple",
-      api: "c3nav",
-      apiUrl: "https://hack-mas24.c3nav.de/api/v2/",
-      layers: [
-        {
-          name: "Erdgeschoss",
-          level: 1,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/1/{z}/{x}/{y}/0.png",
-        },
-        {
-          name: "Obergeschoss",
-          level: 88,
-          tileUrl: "https://tiles.hack-mas24.c3nav.de/88/{z}/{x}/{y}/0.png",
-        },
-      ],
-      maxZoom: 5,
-      defaultLevel: 1,
-      attribution: "&copy; <a href='https://github.com/c3nav'>c3nav</a>",
-    },
     allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "mentor",
+        appearance: {
+          icon: "fa-solid fa-graduation-cap",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+    groupTemplates: [
+      {
+        name: { en: "Internal course", de: "Interner Kurs" },
+        description: {
+          en: "A course offered by staff for colleagues.",
+          de: "Ein Kurs, der von Mitarbeitenden für Kolleginnen und Kollegen angeboten wird.",
+        },
+        roles: [{ id: "mentor", type: "predefined" }],
+      },
+      {
+        name: { en: "Workshop", de: "Workshop" },
+        description: {
+          en: "A hands-on workshop at a venue guided by a mentor.",
+          de: "Ein praktischer Workshop an einem Ort, begleitet von einem Mentor.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "mentor", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Regular meeting", de: "Regelmässiges Treffen" },
+        description: {
+          en: "A recurring meeting open to all members.",
+          de: "Ein wiederkehrendes Treffen, offen für alle Mitglieder.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "", label: "Protokollführung", type: "custom" },
+        ],
+      },
+    ],
   },
   {
     _id: "5JyFCoKwkxnf8LWoh",
-    name: "Projectistan",
-    nameEn: "Projectistan",
+    name: "Projects",
+    nameEn: "Projects",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
+    description:
+      "The Projects region demonstrates how Openki can support collaborative projects. People can contribute different skills, take on specific responsibilities and organize their work together.",
+    custom: {
+      siteName: "Projects",
+      siteStage: "by Openki",
+    },
     roles: [
       {
         id: "participant",
@@ -1414,6 +1555,431 @@ export const regions: {
         permissions: {},
       },
     ],
+    groupTemplates: [
+      {
+        name: { en: "Exhibition", de: "Ausstellung", fr: "Exposition" },
+        description: {
+          en: "A project that curates and builds an exhibition.",
+          de: "Ein Projekt, das eine Ausstellung kuratiert und aufbaut.",
+          fr: "Un projet qui organise et construit une exposition.",
+        },
+        roles: [
+          { id: "curator", type: "predefined" },
+          { id: "builder", type: "predefined" },
+        ],
+      },
+      {
+        name: { en: "Research project", de: "Forschungsprojekt", fr: "Projet de recherche" },
+        description: {
+          en: "A project that investigates a question and documents the findings.",
+          de: "Ein Projekt, das einer Frage nachgeht und die Erkenntnisse dokumentiert.",
+          fr: "Un projet qui étudie une question et documente les résultats.",
+        },
+        roles: [{ id: "researcher", type: "predefined" }],
+      },
+      {
+        name: { en: "Garden project", de: "Gartenprojekt", fr: "Projet de jardin" },
+        description: {
+          en: "A project that designs and maintains a shared garden.",
+          de: "Ein Projekt, das einen gemeinsamen Garten gestaltet und pflegt.",
+          fr: "Un projet qui conçoit et entretient un jardin partagé.",
+        },
+        roles: [{ id: "builder", type: "predefined" }],
+      },
+      {
+        name: { en: "Campaign", de: "Kampagne", fr: "Campagne" },
+        description: {
+          en: "A project that plans and runs a public campaign.",
+          de: "Ein Projekt, das eine öffentliche Kampagne plant und umsetzt.",
+          fr: "Un projet qui planifie et mène une campagne publique.",
+        },
+        roles: [
+          { id: "editor", type: "predefined" },
+          { id: "designer", type: "predefined" },
+          { id: "", label: "Spokesperson", type: "custom" },
+        ],
+      },
+      {
+        name: {
+          en: "App development",
+          de: "App-Entwicklung",
+          fr: "Développement d'application",
+        },
+        description: {
+          en: "A project that develops an app together.",
+          de: "Ein Projekt, das gemeinsam eine App entwickelt.",
+          fr: "Un projet qui développe ensemble une application.",
+        },
+        roles: [
+          { id: "developer", type: "predefined" },
+          { id: "designer", type: "predefined" },
+          { id: "tester", type: "predefined" },
+        ],
+      },
+    ],
     allowUserCustomRoleCreation: true,
+  },
+  {
+    _id: "h4MnI3psRr8hSljk2",
+    name: "Share-a-Skill Week (ZL)",
+    nameEn: "Share-a-Skill Week (ZL)",
+    country: "CH",
+    region: "ZH",
+    loc: [47.3784, 8.5257],
+    tz: "Europe/Zurich",
+    description:
+      "The Share-a-Skill Week region demonstrates how Openki can bring a community-powered learning festival to life. People share their skills by proposing free workshops, while local venues offer spaces and an organizing team brings everything together into a public program. From the first proposals in spring to participant registration in late summer and the festival in autumn, Openki supports the entire journey.",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "twoDaysAgo",
+    defaultTeamOrganizations: ["Hx7iiRX5Fg3Pf2xne"] /* Zürich lernt 2024 */,
+    singleEvents: true,
+    tenant: "Zuerich Lernt",
+    admin: "Support",
+    custom: {
+      siteName: "Share-a-Skill Week",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+    ],
+    allowUserCustomRoleCreation: false,
+    roles: [
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+  },
+  {
+    _id: "J6GDhEEvdmdSMzPPF",
+    name: "Festival-Calendar (NHW)",
+    nameEn: "Festival-Calendar (NHW)",
+    country: "CH",
+    region: "ZH",
+    loc: [47.3784, 8.5257],
+    tz: "Europe/Zurich",
+    description:
+      "The Festival-Calendar region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "weekStart",
+    custom: {
+      siteName: "Festival-Calendar",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.recentActivities.title",
+        query: "internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "event",
+        title: "dashboard.userRegistredFor.title",
+        query: "participant={currentUser}&after=now&sort=start",
+      },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+    ],
+    allowUserCustomRoleCreation: false,
+    roles: [],
+  },
+  {
+    _id: "SoC7nfpk9QmWd2xrq",
+    name: "Selforganized Conference",
+    nameEn: "Selforganized Conference",
+    country: "FR",
+    loc: [48.1737, 6.9205],
+    tz: "Europe/Paris",
+    description:
+      "The Selforganized Conference demonstrates how Openki can support an unconference where participants collaboratively create the program. The process starts well before the conference: participants propose ideas, express interest, connect with others and start organizing sessions together. The result is a living conference program shaped by its participants.",
+    /* This is normally a specific date. Only for test data can ‘weekStart’ | ‘twoDaysAgo’ be used. */
+    calendarStartDate: "weekStart",
+    defaultTeamOrganizations: ["Qw7SoC25xRt9YpLm2"] /* Selforganized Conference 2025 */,
+    singleEvents: true,
+    custom: {
+      siteName: "Selforganized Conference",
+      siteStage: "by Openki",
+    },
+    dashboard: [
+      {
+        entity: "group",
+        title: "dashboard.newProposals.title",
+        query: "state=proposal&internal=0&sort=-time_created",
+      },
+      { entity: "group", title: "dashboard.recentActivities.title", query: "" },
+      {
+        entity: "event",
+        title: "dashboard.upcomingEvents.title",
+        query: "after=now&sort=start&internal=0&canceled=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForFacilitators.title",
+        query: "needsRole=facilitator&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "groupWithoutPropose",
+        title: "dashboard.lookingForVenues.title",
+        query: "needsRole=host&state=proposal,resting&internal=0",
+      },
+      {
+        entity: "eventsMap",
+        title: "dashboard.eventsMap.title",
+        query: "after=now&internal=0&canceled=0",
+      },
+      {
+        entity: "propose",
+      },
+    ],
+    allowUserCustomRoleCreation: true,
+    roles: [
+      {
+        id: "participant",
+        appearance: {
+          icon: "fa-solid fa-thumbs-up",
+          proposal: false,
+          filter: false,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          subscription: {
+            onPropose: true,
+            onRsvp: true,
+          },
+        },
+        permissions: {},
+      },
+      {
+        id: "facilitator",
+        appearance: {
+          icon: "fa-solid fa-chalkboard-user",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "host",
+        appearance: {
+          icon: "fa-solid fa-house",
+          proposal: true,
+          filter: true,
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "documenter",
+        appearance: {
+          icon: "fa-solid fa-pen-nib",
+          proposal: true,
+          filter: true,
+          translations: {
+            short: {
+              en: "documenter",
+            },
+            subscribe: {
+              en: "I can document the session",
+            },
+            subscribed: {
+              en: "You are listed as documenter",
+            },
+            description: {
+              en: "a documenter",
+            },
+            "find.roleNeeded": {
+              en: "Looking for a documenter",
+            },
+            "groupList.statusTitle.roleNeeded": {
+              en: "Needs a documenter",
+            },
+            "groupList.statusTitle.roleOccupied": {
+              en: "Has a documenter",
+            },
+            "groupList.statusTitle.roleOccupiedByUser": {
+              en: "You are a documenter",
+            },
+            "notification.join.mail.intro": {
+              en: "{USER} just joined {GROUP} as documenter\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
+            },
+            "group.firstSteps": {
+              en: "If not done already, please mention in your personal message how you want to document the session (notes, protocol, recording).\n\n{GUIDE}",
+            },
+            "group.messageInfo": {
+              en: "Leave a message about how you want to document the session. The message will appear next to your name.",
+            },
+          },
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "tech",
+        appearance: {
+          icon: "fa-solid fa-screwdriver-wrench",
+          proposal: true,
+          filter: true,
+          translations: {
+            short: {
+              en: "tech support",
+            },
+            subscribe: {
+              en: "I can provide tech support",
+            },
+            subscribed: {
+              en: "You are listed as tech support",
+            },
+            description: {
+              en: "a tech support",
+            },
+            "find.roleNeeded": {
+              en: "Looking for tech support",
+            },
+            "groupList.statusTitle.roleNeeded": {
+              en: "Needs tech support",
+            },
+            "groupList.statusTitle.roleOccupied": {
+              en: "Has tech support",
+            },
+            "groupList.statusTitle.roleOccupiedByUser": {
+              en: "You are the tech support",
+            },
+            "notification.join.mail.intro": {
+              en: "{USER} just joined {GROUP} as tech support\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
+            },
+            "group.firstSteps": {
+              en: "If not done already, please mention in your personal message which equipment you can provide or set up.\n\n{GUIDE}",
+            },
+            "group.messageInfo": {
+              en: "Leave a message about which equipment you can provide. The message will appear next to your name.",
+            },
+          },
+        },
+        behavior: {
+          preset: false,
+          editable: true,
+        },
+        permissions: {},
+      },
+      {
+        id: "team",
+        appearance: {
+          icon: "fa-solid fa-bullhorn",
+          proposal: false,
+          filter: true,
+        },
+        behavior: {
+          preset: true,
+          editable: false,
+          hasChat: true,
+          subscription: {
+            manual: "unless-occupied",
+            onPropose: true,
+          },
+          notifications: {
+            onJoin: true,
+            onRsvp: true,
+            onComment: true,
+          },
+        },
+        permissions: {
+          editGroup: true,
+          moderateDiscussion: true,
+          notifyAllMembers: true,
+          accessAllChats: true,
+          assignRoles: ["team"],
+        },
+      },
+    ],
+    groupTemplates: [
+      {
+        name: { en: "Workshop", de: "Workshop", fr: "Atelier" },
+        description: {
+          en: "A hands-on session in a room, guided by a facilitator.",
+          de: "Eine praktische Session in einem Raum, begleitet von einer Moderatorin oder einem Moderator.",
+          fr: "Une session pratique dans une salle, guidée par un·e animateur·rice.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "facilitator", type: "predefined" },
+          { id: "", label: "Timekeeper", type: "custom" },
+        ],
+      },
+      {
+        name: { en: "Discussion circle", de: "Diskussionsrunde", fr: "Cercle de discussion" },
+        description: {
+          en: "An open exchange on a topic, facilitated by one or more participants.",
+          de: "Ein offener Austausch zu einem Thema, moderiert von einem oder mehreren Teilnehmenden.",
+          fr: "Un échange ouvert sur un sujet, animé par un ou plusieurs participants.",
+        },
+        roles: [{ id: "facilitator", type: "predefined" }],
+      },
+      {
+        name: { en: "Talk", de: "Vortrag", fr: "Conférence" },
+        description: {
+          en: "A talk or presentation that gets documented for the program.",
+          de: "Ein Vortrag oder eine Präsentation, die für das Programm dokumentiert wird.",
+          fr: "Une conférence ou présentation qui est documentée pour le programme.",
+        },
+        roles: [
+          { id: "host", type: "predefined" },
+          { id: "documenter", type: "predefined" },
+        ],
+      },
+    ],
   },
 ];

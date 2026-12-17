@@ -8,7 +8,7 @@ import { unsubscribeFromAllRoles } from "/imports/api/groups/methods";
 
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
-import { isManualSubscriptionVisible } from "/imports/api/groups/lib/teamPermissions";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/rolePermissions";
 import { useSearchParams } from "/imports/ui/hooks/react-meteor-router";
 
 import { Role } from "./role";

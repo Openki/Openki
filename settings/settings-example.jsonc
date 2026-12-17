@@ -363,11 +363,11 @@
       },
     ],
 
-    /* 
-     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property 
+    /*
+     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property
      *
-     * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
-     * the only exception is the `editGroup` permission, which does not take effect until the next 
+     * Note: If these settings are changed, they take effect immediately for all roles in the groups;
+     * the only exception is the `editGroup` permission, which does not take effect until the next
      * denormalization. See: `updateDbCacheSchedule` setting
      */
     "defaultRoles": [
@@ -597,6 +597,55 @@
           "accessAllChats": true,
           "assignRoles": ["team"],
         },
+      },
+    ],
+
+    /*
+     * Templates for the role selection shown when a new group is created. Each template has a
+     * name and description (both localized) and a list of roles that the group gets when the
+     * template is chosen. The roles are the same as in a group: predefined roles (defined by
+     * the instance/region via `defaultRoles` or `Region.roles`) and custom roles with a label.
+     * These are the defaults for all regions and can be overwritten per region via the
+     * `Region.groupTemplates` property.
+     * If no templates are configured, the role selection is shown directly.
+     *
+     * Default: []
+     */
+    "groupTemplates": [
+      {
+        /*
+         * The name of the template.
+         * The value can be a translation key from i18next defined in code, a string or a object
+         * with key & values for every language eg. `{ "en": "...", "de": "...", ... }`
+         */
+        "name": {
+          "en": "Club",
+          "de": "Verein",
+        },
+        /*
+         * The description of the template (optional).
+         * The value can be a translation key from i18next defined in code, a string or a object
+         * with key & values for every language eg. `{ "en": "...", "de": "...", ... }`
+         */
+        "description": {
+          "en": "A group with a team that organizes the activities.",
+          "de": "Eine Gruppe mit einem Team, das die Aktivitäten organisiert.",
+        },
+        /*
+         * The roles the group gets when the template is chosen.
+         * Predefined roles need an id, custom roles need a label.
+         */
+        "roles": [
+          {
+            "id": "team",
+            "type": "predefined",
+          },
+          {
+            "id": "",
+            "label": "Host",
+            "type": "custom",
+          },
+        ],
       },
     ],
 
