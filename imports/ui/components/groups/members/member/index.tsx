@@ -67,7 +67,10 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
   }
 
   return (
-    <div className={cx("group-member", memberIsCurrentUser && "bg-user")}>
+    <div
+      className={cx("group-member", memberIsCurrentUser && "bg-user")}
+      data-test={`group-member-${member.user}`}
+    >
       <div className="d-flex flex-wrap align-items-center">
         <div className="me-1">
           <ProfileLink userId={member.user} />
@@ -115,7 +118,7 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
                   canAddToRole(regionRoles, currentUser, group, role, member.user) && (
                     <Button
                       key={`${role.id}${role.type}-add`}
-                      id={`group-member-${member.user}-add-to-${role.id}${role.type}-btn`}
+                      id={`group-member-${member.user}-add-to-${role.id}-${role.type}-btn`}
                       className="btn-sm btn-add add-to-role-btn"
                       data-bs-title={t("group.roles.maketeam", "Add as {ROLE}", {
                         ROLE: roleShort(role),

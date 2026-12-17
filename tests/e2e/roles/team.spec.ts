@@ -21,10 +21,10 @@ describe("team role", () => {
   });
 
   it("should be able to delete messages", () => {
-    cy.visitOpenki("/group/623062d6cf", { username: "31337" });
+    cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
     cy.get(".discussion-conversation:nth-child(4) .discussion-delete-btn").click();
     cy.get(".discussion-conversation:nth-child(4) button.discussion-delete-comment").click();
-    cy.get("#discussion button:nth-child(5)").should("have.text", "Show all 8 comments");
+    cy.get("#discussion button:nth-child(5)").should("have.text", "Show all 4 comments");
     cy.get("#discussion > button:nth-child(1)").click();
     cy.get("#discussion div.richtext").click();
     cy.get("#discussion div.richtext").type("back");
@@ -32,22 +32,18 @@ describe("team role", () => {
   });
 
   it("should be able to write to all users", () => {
-    cy.visitOpenki("/group/623062d6cf", { username: "31337" });
-    cy.get("#discussion button.page-component-btn").click();
+    cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
+    cy.get("#discussion-write-comment").click();
     cy.get("#discussion-post-edit-notify-all").check();
     cy.get("#discussion-post-edit-notify-all").should("be.checked");
   });
 
   it("should be able to make other users team members", () => {
-    cy.visitOpenki("/group/623062d6cf", { username: "31337" });
-    cy.get('[data-test="group-details"] .group-members .add-to-role-btn').should("be.visible");
-    cy.get('[data-test="group-details"] .group-members .add-to-role-btn').click();
-    cy.get(
-      '[data-test="group-details"] .group-members .group-member:nth-child(2) .role-short',
-    ).should("include.text", "team");
-    cy.get(
-      '[data-test="group-details"] .group-members .group-member:nth-child(2) button[aria-label="Remove as team"]',
-    ).click();
-    cy.get('[data-test="group-details"] .group-members ul.show button.btn').click();
+    cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
+    
+    cy.get('[data-test="group-member-06ec1170e4"] #group-member-06ec1170e4-add-to-team-predefined-btn').click();
+    cy.get('[data-test="group-member-06ec1170e4"] .role-short').should('have.text', 'team');
+    cy.get('[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team-dropdown"]').click();
+    cy.get('[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team"]').click();
   });
 });

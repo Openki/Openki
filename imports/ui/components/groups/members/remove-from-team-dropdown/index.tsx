@@ -35,6 +35,7 @@ export function RemoveFromRoleDropdown({ regionRoles, member, role, onClick }: P
       ref={tooltipRef}
     >
       <button
+        data-test={`member-${member.user}-remove-from-${role.id}-dropdown`}
         type="button"
         className="btn btn-sm btn-close"
         data-bs-theme={!isProposalRole ? "dark" : "light"}
@@ -64,7 +65,12 @@ export function RemoveFromRoleDropdown({ regionRoles, member, role, onClick }: P
           </li>
         )}
         <li className="dialog-dropdown-btn">
-          <button type="button" className="btn btn-danger" onClick={onClick}>
+          <button
+            data-test={`member-${member.user}-remove-from-${role.id}`}
+            type="button"
+            className="btn btn-danger"
+            onClick={onClick}
+          >
             {t("group.organizationList.remove", "Remove")}
           </button>
         </li>

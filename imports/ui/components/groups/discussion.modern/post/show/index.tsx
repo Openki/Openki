@@ -58,12 +58,12 @@ export function Show({ post, onEdit }: Props) {
   return isNewPost(post) ? (
     post.parentId ? (
       <div className="list-group-item ps-5">
-        <button type="button" className="btn btn-secondary" onClick={onEdit}>
+        <button id="discussion-reply" type="button" className="btn btn-secondary" onClick={onEdit}>
           {t("group.discussion.comment_answer", "Reply")}
         </button>
       </div>
     ) : (
-      <button type="button" className="btn btn-secondary mb-3" onClick={onEdit}>
+      <button id="discussion-write-comment"  type="button" className="btn btn-secondary mb-3" onClick={onEdit}>
         {t("group.discussion.write_comment", "Write a comment")}
       </button>
     )
