@@ -4,7 +4,6 @@ import merge from "deepmerge";
 
 import { Deprecated, Record, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue, LocalizedValuePattern } from "/imports/utils/getLocalizedValue";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
 
 export const RoleEntityPattern = {
   /** A unique name for the role, e.g. "team". This key is used to connect the role with i18n strings */
