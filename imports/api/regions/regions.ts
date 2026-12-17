@@ -9,7 +9,12 @@ import { UserModel } from "/imports/api/users/users";
 
 import * as Predicates from "/imports/utils/predicates";
 import { Filtering } from "/imports/utils/filtering";
-import { PublicSettings, RoleEntity, RoleEntityDefault } from "/imports/utils/PublicSettings";
+import {
+  PublicSettings,
+  RoleEntity,
+  RoleEntityDefault,
+  GroupTemplate,
+} from "/imports/utils/PublicSettings";
 import { FieldSort, FieldSortPattern } from "/imports/utils/sort-spec";
 import { Type } from "/imports/utils/CustomChecks";
 import { CleanedRegion } from "/imports/ui/lib/cleaned-region";
@@ -46,6 +51,8 @@ export interface RegionEntity {
   description: string;
   /** Region-specific roles to override the default settings */
   roles?: RoleEntity[];
+  /** Region-specific group templates to override the default settings */
+  groupTemplates?: GroupTemplate[];
   /** Allow user on group propose/edit to create custom roles. */
   allowUserCustomRoleCreation?: boolean;
   /**

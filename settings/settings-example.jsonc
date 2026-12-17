@@ -363,11 +363,11 @@
       },
     ],
 
-    /* 
-     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property 
+    /*
+     * Default roles for all regions. Can be overwritten per region by setting the `Region.roles` property
      *
-     * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
-     * the only exception is the `editGroup` permission, which does not take effect until the next 
+     * Note: If these settings are changed, they take effect immediately for all roles in the groups;
+     * the only exception is the `editGroup` permission, which does not take effect until the next
      * denormalization. See: `updateDbCacheSchedule` setting
      */
     "defaultRoles": [
@@ -605,7 +605,9 @@
      * name and description (both localized) and a list of roles that the group gets when the
      * template is chosen. The roles are the same as in a group: predefined roles (defined by
      * the instance/region via `defaultRoles` or `Region.roles`) and custom roles with a label.
-     * If no templates are configured, the role selection is shown directly as before.
+     * These are the defaults for all regions and can be overwritten per region via the
+     * `Region.groupTemplates` property.
+     * If no templates are configured, the role selection is shown directly.
      *
      * Default: []
      */

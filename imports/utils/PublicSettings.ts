@@ -626,13 +626,13 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
       }),
     },
   ]),
-  /** 
-   * Default roles for all regions which can be overwritten per region via the `Region.roles` property 
-   * 
-   * Note: If these settings are changed, they take effect immediately for all roles in the groups; 
-   * the only exception is the `editGroup` permission, which does not take effect until the next 
+  /**
+   * Default roles for all regions which can be overwritten per region via the `Region.roles` property
+   *
+   * Note: If these settings are changed, they take effect immediately for all roles in the groups;
+   * the only exception is the `editGroup` permission, which does not take effect until the next
    * denormalization. See: `updateDbCacheSchedule` setting
-   * 
+   *
    * Please don't hesitate to contact us if you need help or more information: support[at]openki.net
    */
   defaultRoles: [RoleEntityPattern],
@@ -641,7 +641,9 @@ export const PublicSettingsPattern = Match.ObjectIncluding({
    * Templates for the role selection shown when a new group is created. Each template has a
    * name and description (both localized) and a list of roles (predefined and/or custom roles)
    * that the group gets when the template is chosen.
-   * If no templates are configured, the role selection is shown directly as before.
+   * These are the defaults for all regions and can be overwritten per region via the
+   * `Region.groupTemplates` property.
+   * If no templates are configured, the role selection is shown directly.
    * @default []
    */
   groupTemplates: Match.Maybe([GroupTemplatePattern]),

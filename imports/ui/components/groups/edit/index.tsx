@@ -9,6 +9,7 @@ import { GroupModel, FindParams } from "/imports/api/groups/groups";
 import { isPrivate } from "/imports/api/groups/lib/isPrivate";
 import * as GroupsMethods from "/imports/api/groups/methods";
 import { Regions } from "/imports/api/regions/regions";
+import { extractGroupTemplates } from "/imports/api/regions/extractGroupTemplates";
 import { useFindFilter as useOrganizationsFindFilter } from "/imports/api/organizations/publications";
 import { useAll as useRegions } from "/imports/api/regions/publications";
 
@@ -193,8 +194,8 @@ export function Edit({
   const [roles, setRoles] = useState(group.roles);
 
   // NOTE: The generic type extraction from the settings pattern can not handle the role union,
-  // so the type is asserted here.
-  const groupTemplates = (PublicSettings.groupTemplates || []) as GroupTemplate[];
+  // so the type is asserted in `extractGroupTemplates`.
+  const groupTemplates = extractGroupTemplates(regions.find((r) => r._id === selectedRegion));
   const showRoleTemplates = isNew && groupTemplates.length > 0;
   // undefined: not chosen yet (template selection is shown); "custom": roles defined by the user
   const [roleTemplate, setRoleTemplate] = useState<GroupTemplate | "custom" | undefined>(undefined);
