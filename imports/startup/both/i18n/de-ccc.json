@@ -400,7 +400,6 @@
   "group.delete.confirm.button": "Lösche {GROUP} und seine Veranstaltungen",
   "group.delete.confirm.buttonZero": "{GROUP} löschen",
   "group.description.placeholder": "Beschreibe deine Idee, damit mehr Leute deinen Vorschlag finden und wissen was sie erwartet.",
-  "group.detail.remove.other.team": "Diese Person aus dem Organisationsteam entfernen?",
   "group.detail.remove.yourself.team": "Dich selbst aus dem Oranisationsteam nehmen? Nur andere Mitglieder können dich wieder hinzufügen.",
   "group.details.eventsLoadingHeader": "Veranstaltungen",
   "group.details.is-proposalTag": "Vorschlag",

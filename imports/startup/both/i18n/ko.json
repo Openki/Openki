@@ -287,7 +287,6 @@
   "group.delete.confirm.archiveButton": "삭제 대신 보관",
   "group.delete.confirm.button": "{GROUP}와 이벤트들 삭제",
   "group.description.placeholder": "사람들이 이 코스가 무엇인지 읽고, 찾을 수 있도록 당신의 아이디어를 설명하세요.",
-  "group.detail.remove.other.team": "이 멤버를 팀에서 제거할까요?",
   "group.detail.remove.yourself.team": "당신을 팀의 멤버에서 제거할까요? 다른 멤버만이 당신을 다시 추가할 수 있어요.",
   "group.details.eventsLoadingHeader": "이벤트",
   "group.details.is-proposalTag": "제안",

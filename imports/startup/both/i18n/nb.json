@@ -185,7 +185,6 @@
   "group.delete.confirm.archiveButton": "Vil heller arkivere",
   "group.delete.confirm.button": "Slett dette faget og dets begivenheter",
   "group.description.placeholder": "Beskriv din idé, slik at flere vil finne den og vite hva de kan forvente.",
-  "group.detail.remove.other.team": "Fjern dette medlemmet fra laget?",
   "group.detail.remove.yourself.team": "Fjern deg selv fra laget? Kun et annet medlem kan legge deg til igjen.",
   "group.details.eventsLoadingHeader": "Begivenheter",
   "group.details.is-proposalTag": "Forslag",

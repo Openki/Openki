@@ -362,7 +362,6 @@
   "group.delete.confirm.archiveButton": "Лучше архивировать",
   "group.delete.confirm.button": "Удалить {GROUP} и его мероприятия",
   "group.description.placeholder": "Опишите свою идею, чтобы больше людей нашли её и знали, чего ожидать.",
-  "group.detail.remove.other.team": "Удалить этого участника из команды?",
   "group.detail.remove.yourself.team": "Удалить себя из команды? Только другой участник может добавить вас обратно.",
   "group.details.eventsLoadingHeader": "события",
   "group.details.is-proposalTag": "Предложение",

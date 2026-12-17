@@ -399,7 +399,6 @@
   "group.delete.confirm.archiveButton": "Rather archive",
   "group.delete.confirm.button": "Delete {GROUP} and its events",
   "group.description.placeholder": "Describe your idea, so more people find it and know what to expect.",
-  "group.detail.remove.other.team": "Remove this member from the team?",
   "group.detail.remove.yourself.team": "Remove yourself from the team? Only another member can add you back.",
   "group.details.eventsLoadingHeader": "Events",
   "group.details.is-proposalTag": "Proposal",

@@ -370,7 +370,6 @@
   "group.delete.confirm.archiveButton": "Archiver plutôt",
   "group.delete.confirm.button": "Supprime  {GROUP} et ses évènements",
   "group.description.placeholder": "Explique ton idée pour que plus de personnes puissent trouver ton cours et sachent à quoi s'attendre.",
-  "group.detail.remove.other.team": "Supprimer ce membre de ton équipe ?",
   "group.detail.remove.yourself.team": "Te retires-tu de l'équipe ? Seul un autre membre pourra te réintégrer.",
   "group.details.eventsLoadingHeader": "Evènements",
   "group.details.is-proposalTag": "Proposé",
