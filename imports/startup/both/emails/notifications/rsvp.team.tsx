@@ -13,7 +13,10 @@ import { RsvpTeam, Props } from "../../../../emails/notifications/RsvpTeam";
 
 import { getSiteName } from "/imports/utils/getSiteName";
 import { LocalTime } from "/imports/utils/local-time";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
+import { loadRoles } from "/imports/api/regions/loadRoles";
+import { RoleEntity } from "/imports/utils/PublicSettings";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 export const ModelName = "Rsvp.Team";
 
@@ -48,6 +51,16 @@ export async function record(eventId: string, participantId: string) {
     throw new Meteor.Error(`No group entry for ${event.groupId}`);
   }
 
+  let roles: RoleEntity[] | undefined;
+  if (group.region) {
+    roles = await loadRoles(group.region);
+  }
+  if (!roles) {
+    throw new Meteor.Error(`Roles could not be loaded for region ${group.region}`);
+  }
+
+  const rolesWithNotificationOn = rolesWith(roles, (r) => r.behavior.notifications?.onRsvp);
+
   const body: Body = {
     eventId: event._id,
     groupId: group._id,
@@ -55,7 +68,7 @@ export async function record(eventId: string, participantId: string) {
 
     // Don't send to new member, they know
     recipients: group
-      .membersWithRole(SystemRoles.Team)
+      .membersWithRole(...rolesWithNotificationOn)
       .map((m) => m.user)
       .filter((r) => r !== participantId),
     model: ModelName,
@@ -75,6 +88,11 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
     region = await Regions.findOneAsync(event.region);
   }
 
+  let roles: RoleEntity[] | undefined;
+  if (group?.region) {
+    roles = await loadRoles(group.region);
+  }
+
   return {
     accepted(actualRecipient: UserModel) {
       if (actualRecipient.notifications === false) {
@@ -82,7 +100,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
       }
     },
 
-    async vars(locale: string, _actualRecipient: UserModel, unsubToken: string) {
+    async vars(locale: string, actualRecipient: UserModel, unsubToken: string) {
       const t = i18next.getFixedT(locale);
       const campaign = "rsvpTeamNotify";
 
@@ -98,6 +116,15 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
       if (!region) {
         throw new Error("Region does not exist (0.o)");
       }
+      if (!roles) {
+        throw new Error("Roles could not be loaded (0.o)");
+      }
+
+      const { roleShort } = getRoleDisplay(i18next, roles);
+
+      const userNotificationRoles = rolesWith(roles, (r) => r.behavior.notifications?.onRsvp)
+        .filter((r) => group.userHasRole(actualRecipient._id, r))
+        .map((r) => roleShort(r));
 
       // Show dates in local time and in users locale
       const regionZone = await LocalTime.zoneAsync(event.region);
@@ -144,6 +171,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
         customEmailLogo: emailLogo,
         unsubscribe: { type: "automatedNotifications", token: unsubToken },
         campaign,
+        userNotificationRoles,
       };
     },
     template: (props) => <RsvpTeam {...props} />,

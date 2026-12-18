@@ -2,23 +2,28 @@ import { Mongo } from "meteor/mongo";
 
 import { GroupEntity, Groups } from "./groups";
 import * as eventOrganizationsAndEditorsDenormalizer from "../events/organizationsAndEditorsDenormalizer";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
+import { loadRoles } from "/imports/api/regions/loadRoles";
 
 /**
  * Recalculate the editors field
  */
 export async function updateEditors(groupIdOrSelector: string | Mongo.Selector<GroupEntity>) {
   for (const group of await Groups.find(groupIdOrSelector).fetchAsync()) {
+    const regionRoles = await loadRoles(group.region);
+
     const editors = group.teamOrganizations.slice();
 
-    editors.push(...group.membersWithRole(SystemRoles.Team).map((m) => m.user));
+    // Members of a role with the `editGroup` permission can edit the group
+    const rolesThatCanEditGroup = rolesWith(regionRoles, (r) => r.permissions?.editGroup);
+
+    editors.push(...group.membersWithRole(...rolesThatCanEditGroup).map((m) => m.user));
 
     const update = { $set: { editors } };
 
     await Groups.updateAsync({ _id: group._id }, update);
 
     // At some point we'll have to figure out a proper caching hierarchy
-
     await eventOrganizationsAndEditorsDenormalizer.updateOrganizationsAndEditors({
       groupId: group._id,
     });

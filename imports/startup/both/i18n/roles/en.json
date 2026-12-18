@@ -61,7 +61,7 @@
   "subscribe": "I can be {ROLE}",
   "group.messageInfo": "If you want leave a message about your experience as {ROLE}. The message will appear next to your name.",
   "subscribed": "You are listed as {ROLE}",
-  "group.firstSteps": "",
+  "group.firstSteps": " ",
   "notification.join.mail.intro": "{USER} just joined {GROUP} as {ROLE}",
   "find.roleNeeded": "Looking for {ROLE}",
   "groupList.statusTitle.roleNeeded": "Needs: {ROLE_upperFirst}",

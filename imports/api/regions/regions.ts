@@ -3,12 +3,18 @@ import { Mongo } from "meteor/mongo";
 import { assignIn } from "es-toolkit/compat";
 import { Match, check } from "meteor/check";
 import { Session } from "meteor/session";
+import merge from "deepmerge";
 
 import { UserModel } from "/imports/api/users/users";
 
 import * as Predicates from "/imports/utils/predicates";
 import { Filtering } from "/imports/utils/filtering";
-import { PublicSettings, RoleEntity, RoleEntityDefault } from "/imports/utils/PublicSettings";
+import {
+  PublicSettings,
+  RoleEntity,
+  RoleEntityDefault,
+  GroupTemplate,
+} from "/imports/utils/PublicSettings";
 import { FieldSort, FieldSortPattern } from "/imports/utils/sort-spec";
 import { Type } from "/imports/utils/CustomChecks";
 import { CleanedRegion } from "/imports/ui/lib/cleaned-region";
@@ -45,6 +51,8 @@ export interface RegionEntity {
   description: string;
   /** Region-specific roles to override the default settings */
   roles?: RoleEntity[];
+  /** Region-specific group templates to override the default settings */
+  groupTemplates?: GroupTemplate[];
   /** Allow user on group propose/edit to create custom roles. */
   allowUserCustomRoleCreation?: boolean;
   /**
@@ -159,11 +167,9 @@ export class RegionsCollection extends Mongo.Collection<RegionEntity, RegionMode
         const regionModel = assignIn(new Region(), regionEntity);
 
         if (regionModel.roles) {
-          regionModel.roles = regionModel.roles.map((role) => ({
-            // set default value for undefined props
-            ...RoleEntityDefault,
-            ...role,
-          }));
+          // set default value for undefined props
+          // oxlint-disable-next-line no-map-spread
+          regionModel.roles = regionModel.roles.map((role) => merge(RoleEntityDefault, role));
         }
 
         return regionModel;

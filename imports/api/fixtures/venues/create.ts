@@ -1,12 +1,12 @@
 import { assignIn } from "es-toolkit/compat";
 
 import { ensure } from "/imports/api/fixtures/ensureFixture";
-import { createSeededRNG } from "../createSeededRNG";
 import { Regions } from "/imports/api/regions/regions";
 import { FacilityOption, Venues } from "/imports/api/venues/venues";
 
 import { venues as venuesBase } from "./data";
 import { venues as zuerichlerntVenues } from "./zuerichlernt";
+import { venues as conferenceVenues } from "./selforganized-conference";
 import { Log } from "../../log/log";
 
 export interface VenueTemplate {
@@ -23,39 +23,33 @@ export interface VenueTemplate {
     type: string;
     coordinates: number[];
   };
-  otherFacilities?: "";
+  otherFacilities?: string;
   description?: string;
   website?: string;
   facilities?: Partial<Record<FacilityOption, boolean>>;
+  bookingIcal?: string;
+  allowParallelEvents?: boolean;
+  editOrganization?: string;
   createdby?: string;
   editor?: string;
   restrictedUse?: boolean;
 }
 
 export async function create() {
-  const prng = createSeededRNG("loadLocations");
-
-  const venues = [...venuesBase, ...zuerichlerntVenues];
-  const testRegions = (
-    await Promise.all([
-      Regions.findOneAsync("9JyFCoKWkxnf8LWPh"),
-      Regions.findOneAsync("EZqQLGL4PtFCxCNrp"),
-    ])
-  ).map((r) => {
-    if (!r) {
-      throw new Error("Unexpected undefined");
-    }
-    return r._id;
-  });
+  const venues = [...venuesBase, ...zuerichlerntVenues, ...conferenceVenues];
+  const testRegion = await Regions.findOneAsync("9JyFCoKWkxnf8LWPh");
+  if (!testRegion) {
+    throw new Error("Unexpected undefined");
+  }
 
   for (const template of venues) {
     const venueData = { ...template };
 
-    venueData.region = template.region
-      ? template.region
-      : prng() > 0.85
-        ? testRegions[0]
-        : testRegions[1];
+    venueData.region = template.region ? template.region : testRegion._id;
+
+    if (venueData.editOrganization) {
+      venueData.editOrganization = await ensure.organization(venueData.editOrganization);
+    }
 
     const venue = await ensure.venue(venueData.name, venueData.region, venueData._id);
 
@@ -70,7 +64,7 @@ export async function create() {
       venue.name += " (only Hosts)";
     }
 
-    venue.allowParallelEvents = true;
+    venue.allowParallelEvents = venueData.allowParallelEvents ?? true;
 
     await Venues.updateAsync(venue._id, venue);
   }

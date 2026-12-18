@@ -7,10 +7,15 @@ import {
 import { ensure } from "../ensureFixture";
 import { organizations as baseOrganizations } from "./data";
 import { organizations as zuerichlerntOrganizations } from "./zuerichlernt";
+import { organizations as conferenceOrganizations } from "./selforganized-conference";
 import { Log } from "../../log/log";
 
 export async function create() {
-  const organizations = [...baseOrganizations, ...zuerichlerntOrganizations];
+  const organizations = [
+    ...baseOrganizations,
+    ...zuerichlerntOrganizations,
+    ...conferenceOrganizations,
+  ];
   for (const template of organizations) {
     const organization = {
       _id: template._id || ensure.fixedId([template.name, template.description]),

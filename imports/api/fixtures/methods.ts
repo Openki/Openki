@@ -18,6 +18,7 @@ import { create as eventsDataCreate } from "./events/create";
 import { generate as eventsDataGenerate } from "./events/generate";
 import { create as organizationsDataCreate } from "./organizations/create";
 import { create as venuesDataCreate } from "./venues/create";
+import { create as groupDiscussionsDataCreate } from "./group-discussions/create";
 import { generate as groupDiscussionsDataGenerate } from "./group-discussions/generate";
 import { create as groupChatMessagesDataCreate } from "./group-chat-messages/create";
 import { create as regionsDataCreate } from "./regions/create";
@@ -108,6 +109,7 @@ export async function serverOnlyCreateFixtures() {
     }
 
     if ((await GroupDiscussions.countDocuments()) === 0) {
+      await groupDiscussionsDataCreate();
       await groupDiscussionsDataGenerate();
       shouldUpdateDBCache = true;
     }

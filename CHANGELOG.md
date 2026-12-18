@@ -1,3 +1,22 @@
+# v0.16.0 - 2026-12-18
+
+## Highlights
+
+- **Role permissions**: Roles can now be configured with granular permissions (`editGroup`, `moderateDiscussion`, `notifyAllMembers`, `accessAllChats`, `assignRoles`), letting members take on responsibility without being in the team.
+- **Role chats for all roles**: Any role can now have its own group chat, and roles with the `accessAllChats` permission can participate in all role chats.
+- **Configurable role subscription**: It is now configurable per role whether subscribing requires manual approval and whether group proposers automatically subscribe to the proposed group.
+- **Configurable role notifications**: The email notifications for new members, RSVPs and comments can now be enabled per role instead of always going to the team.
+- **Unsubscribe from all via email**: Unsubscribing via an email link now unsubscribes the user from all groups and events.
+- **Group templates**: When creating a group, users can now choose the type of group (e.g. course, workshop or project) and the group starts with the roles of the chosen template. Templates are configured with the `groupTemplates` setting and can be overridden per region. See [settings-example.jsonc](settings/settings-example.jsonc) for details.
+
+## Fixes
+
+- **Role shown in history**: The role of a member is now shown in the group history.
+
+## Breaking changes
+
+- **Role settings restructured:** Role fields are now grouped under `appearance`, `behavior` and `permissions`, and the `team` system role is now defined like any other role. Existing deployments with custom role settings need to update their settings file when upgrading. See [settings-example.jsonc](settings/settings-example.jsonc) for the new structure.
+
 # v0.15.3 - 2026-12-14
 
 ## Highlights

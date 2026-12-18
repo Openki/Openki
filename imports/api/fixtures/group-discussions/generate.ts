@@ -34,6 +34,16 @@ export async function generate() {
 
   const userCount = await Users.countDocuments();
   for (const group of await Groups.find().fetchAsync()) {
+    // Handled separately: the info group gets no generated comments
+    if (group.name.startsWith("About ")) {
+      continue;
+    }
+
+    // Groups with deterministic discussion fixtures are not extended with generated comments
+    if (await GroupDiscussions.findOneAsync({ groupId: group._id }, { projection: { _id: 1 } })) {
+      continue;
+    }
+
     const createCount = Math.floor((prng() * 2) ** 4);
     const groupMembers = group.members.length;
     let { description } = group;

@@ -3,7 +3,7 @@ import { type groups } from "../groups/data";
 
 export interface FixtureGroupWithChatMessages {
   /** Used to find the right group */
-  groupName: (typeof groups)[number]["name"];
+  groupName: (typeof groups)[number]["name"] | string;
   /**
    * These members need to be in the group and have the specific roles.
    *
@@ -112,6 +112,102 @@ export const fixtureGroupChatMessages = [
         user: "IvanZ",
         roleId: "team",
         createdAt: "2026-10-20T16:53:51.347Z",
+      },
+    ],
+  },
+  {
+    groupName: "Collective Kitchen: Cooking for 100",
+    requiredMembers: [
+      { user: "Marigold", roles: ["team", "facilitator", "host"] },
+      { user: "Bramble", roles: ["team"] },
+    ],
+    messages: [
+      {
+        content: "Welcome to the kitchen team! The shopping list draft is pinned at the info desk.",
+        user: "Marigold",
+        roleId: "team",
+        createdAt: "2026-10-19T07:31:12.220Z",
+      },
+      {
+        content: "I can do the Tuesday vegetable run if someone comes along to carry.",
+        user: "Bramble",
+        roleId: "team",
+        createdAt: "2026-10-19T08:02:47.881Z",
+      },
+      {
+        content: "I join you! The market opens at seven, we are back by nine.",
+        user: "Marigold",
+        roleId: "team",
+        createdAt: "2026-10-19T08:15:30.514Z",
+      },
+      {
+        content:
+          "Heads up: the big pots are still in the basement of the Caserne, I put the key back at the infopoint.",
+        user: "Marigold",
+        roleId: "team",
+        createdAt: "2026-10-19T19:44:03.106Z",
+      },
+      {
+        content: "Two more people signed up for the Wednesday shift after seeing the proposal.",
+        user: "Bramble",
+        roleId: "team",
+        createdAt: "2026-10-20T09:27:19.730Z",
+      },
+      {
+        content:
+          "Perfect, then we can split into a chopping and a serving team. See you at the kitchen!",
+        user: "Marigold",
+        roleId: "team",
+        createdAt: "2026-10-20T10:05:56.442Z",
+      },
+    ],
+  },
+  {
+    groupName: "Science Festival Installation Builders",
+    requiredMembers: [
+      { user: "QuantumKite", roles: ["team"] },
+      {
+        user: "PrismWillow",
+        roles: ["team", "builder"],
+      },
+      { user: "FluxPetal", roles: ["team"] },
+    ],
+    messages: [
+      {
+        content: "Welcome to the team! Let's get started!",
+        user: "QuantumKite",
+        roleId: "team",
+        createdAt: "2026-10-21T09:12:44.310Z",
+      },
+      {
+        content: "I can weld the pendulum frames next weekend if we get the steel delivered.",
+        user: "PrismWillow",
+        roleId: "team",
+        createdAt: "2026-10-21T10:03:18.905Z",
+      },
+      {
+        content: "I ordered the steel today, it should arrive on Thursday.",
+        user: "QuantumKite",
+        roleId: "team",
+        createdAt: "2026-10-21T12:41:55.120Z",
+      },
+      {
+        content: "I started the wiring plan for the laser maze, still need two more mirrors.",
+        user: "FluxPetal",
+        roleId: "team",
+        createdAt: "2026-10-22T08:27:36.774Z",
+      },
+      {
+        content: "There are spare mirrors in the workshop shelf, third drawer from the top.",
+        user: "PrismWillow",
+        roleId: "team",
+        createdAt: "2026-10-22T09:15:02.481Z",
+      },
+      {
+        content: "Found them, thanks! I will finish the wiring plan tonight.",
+        user: "FluxPetal",
+        roleId: "team",
+        createdAt: "2026-10-22T11:52:19.660Z",
       },
     ],
   },

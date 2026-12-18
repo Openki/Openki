@@ -6,7 +6,7 @@ describe("Visitor", () => {
     // If this test fails in the future again, we could consider navigating to
     // `cy.visitOpenki("/calendar")` and then click the first available event, trying to reserve a seat
     // or navigating back and trying the next event until we find an event which has registrations enabled
-    cy.visitOpenki("/event/eb386e8309/Schweissen", { region: "" });
+    cy.visitOpenki("/event/81f57ec563", { region: "" });
     // Wait for the full page to render before continuing.
     // NOTE: Once we replace `iron:router`, we should try to remove this artificial delay.
     cy.wait(4000);

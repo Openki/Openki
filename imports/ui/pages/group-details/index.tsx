@@ -10,8 +10,6 @@ import { GroupModel } from "/imports/api/groups/groups";
 import { isPrivate } from "/imports/api/groups/lib/isPrivate";
 import * as GroupsMethods from "/imports/api/groups/methods";
 import { Regions } from "/imports/api/regions/regions";
-import { hasRole } from "/imports/api/groups/lib/hasRole";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
 
 import * as Analytics from "/imports/ui/lib/analytics";
 import { ScssVars } from "/imports/ui/lib/scss-vars";
@@ -33,7 +31,9 @@ import { Submenu } from "./submenu";
 import { ActionResult } from "/imports/ui/components/ActionResult";
 import { Report } from "/imports/ui/components/report";
 import { GroupCategories } from "/imports/ui/components/groups/categories";
-import { isCustom, isTeam } from "/imports/api/groups/lib/isRole";
+import { isManualSubscriptionVisible } from "/imports/api/groups/lib/rolePermissions";
+import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
+import { RoleEntity } from "/imports/utils/PublicSettings";
 
 import "./styles.scss";
 
@@ -43,19 +43,14 @@ export interface Props {
   select: string;
 }
 
-function canShare(group: GroupModel) {
+function canShare(regionRoles: RoleEntity[], group: GroupModel) {
   if (isPrivate(group)) {
     return false;
   }
 
   // only show share a group if there is a role to subscribe
   if (
-    // there is a normal role that a user can subscribe
-    group.roles.some((r) => !isTeam(r)) ||
-    // theres is a team role that a user can subscribe
-    (group.roles.some(isTeam) && !hasRole(group.members, SystemRoles.Team)) ||
-    // there is custom role that a user can subscribe
-    group.roles.some(isCustom)
+    group.roles.some((role) => isManualSubscriptionVisible(regionRoles, group, undefined, role))
   ) {
     return true;
   }
@@ -91,6 +86,8 @@ function groupStateClasses(group: GroupModel) {
 export function GroupDetailsPage({ edit, group, select }: Props) {
   const { t } = useTranslation();
   const user = useUser();
+  const [isLoading, regionRoles] = useRegionRoles(group.region);
+
   const viewport = useViewportSize();
   const searchParams = useSearchParams();
   const [isBusy, setIsBusy] = useState(false);
@@ -221,7 +218,7 @@ export function GroupDetailsPage({ edit, group, select }: Props) {
               text: t("message.groupCreated.addImage", "Add an image"),
               href: "#files-tab",
             },
-            canShare(group)
+            !isLoading() && canShare(regionRoles, group)
               ? { text: t("message.groupCreated.share", "Invite your friends"), href: "#share" }
               : undefined,
             {
@@ -260,7 +257,7 @@ export function GroupDetailsPage({ edit, group, select }: Props) {
                       </div>
                     )}
 
-                    {canShare(group) && (
+                    {!isLoading() && canShare(regionRoles, group) && (
                       <div className="p-3 sharing-wrapper text-end ms-auto" id="share">
                         <h5>
                           {t("sharing.title", "Invite your friends")}{" "}

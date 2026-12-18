@@ -95,7 +95,7 @@
   "email.base.greeting.anoym": "Sali",
   "email.base.postscript": "Liebi Grüss, dis {SITE} Team",
   "email.base.profileLink": "Dis Profil aluege",
-  "email.base.receiveNote.groupTeam": "Du bechunsnch die Nochricht, will du im Team {GROUP} bisch.",
+  "email.base.receiveNote.groupRole": "Du bechunsnch die Nochricht, will du im Team {GROUP} bisch.",
   "email.base.receiveNote.otherRecipients": "{OTHERRECIPIENTS} het die E-Mail au becho.",
   "email.base.spamPrevention": "Zum sichergo, dass eusi E-Mails nit in dim Spam-Ordner lande, due bitte {MAIL} zu dine Kontäkt hinzuefüege.",
   "email.base.unexpected": "Falls du nit sicher bisch, warum du die E-Mail becho hesch, due se bitte ignoriere und kontaktier eus unter: {REPORTEMAIL}",

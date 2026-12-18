@@ -96,15 +96,15 @@ export function GroupOrganizationList({ group }: { group: GroupModel }) {
       ),
   );
 
-  function isTeam(id: string) {
+  function isTeamOrganization(id: string) {
     return group.teamOrganizations.includes(id);
   }
 
   const organizations = visibleOrganizations
-    .filter((o) => !isTeam(o))
+    .filter((o) => !isTeamOrganization(o))
     .map((o) => ({ id: o, readonly: false }));
   const teamOrganizations = visibleOrganizations
-    .filter(isTeam)
+    .filter(isTeamOrganization)
     .map((o) => ({ id: o, readonly: false }));
   const organizationsToAdd = (user && difference(user.organizations, visibleOrganizations)) || [];
 

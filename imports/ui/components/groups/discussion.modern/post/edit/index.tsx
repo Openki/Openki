@@ -7,6 +7,7 @@ import { cx } from "/imports/utils/cx";
 import { GroupDiscussionEntity } from "/imports/api/group-discussions/group-discussions";
 import * as GroupDiscussionsMethods from "/imports/api/group-discussions/methods";
 import { EditCommentFields, PostCommentFields } from "/imports/api/group-discussions/methods";
+import * as GroupDiscussionUtils from "/imports/api/group-discussions/utils";
 import * as Alert from "/imports/api/alerts/alert";
 import * as Groups from "/imports/api/groups/publications";
 
@@ -15,7 +16,7 @@ import { Richtext } from "/imports/ui/components/richtext";
 import { ButtonCancel } from "/imports/ui/components/Buttons";
 import { UserName } from "/imports/ui/components/UserName";
 import { FormCheck } from "/imports/ui/components/FormCheck";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 
 import { type NewPost, isNewPost } from "../../new-post";
 
@@ -36,6 +37,7 @@ export function Edit({ post, onSave, onCancel }: Props) {
   const [isBusy, setIsBusy] = useState(false);
 
   const [isLoading, group] = Groups.useDetails(post.groupId);
+  const [isRolesLoading, regionRoles] = useRegionRoles(group?.region);
 
   function getNotifyAllDefaultValue() {
     if (!isNewPost(post)) {
@@ -78,18 +80,15 @@ export function Edit({ post, onSave, onCancel }: Props) {
       return false;
     }
 
-    if (user?.hasPrivilege("admin")) {
-      return true;
-    }
-
-    if (isLoading()) {
+    if (isLoading() || isRolesLoading()) {
       return false;
     }
 
-    return !!(
-      group?.userHasRole(user?._id, SystemRoles.Team) ||
-      user?.organizations.some((o) => group?.teamOrganizations.includes(o))
-    );
+    if (!group) {
+      throw new Error("Unexpected falsy: group");
+    }
+
+    return GroupDiscussionUtils.canNotifyAll(user, regionRoles, group);
   }
   function richtextAttr() {
     return {

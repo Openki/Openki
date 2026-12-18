@@ -13,7 +13,7 @@ describe("Events save", () => {
       {
         title: "spring dance",
         description: "go to the park and dance",
-        region: "9JyFCoKWkxnf8LWPh", // Testistan
+        region: "9JyFCoKWkxnf8LWPh", // Learning
 
         startLocal: new Date(new Date().valueOf() + 60 * 1000).toISOString(),
         endLocal: new Date(new Date().valueOf() + 2 * 60 * 1000).toISOString(),
@@ -28,7 +28,7 @@ describe("Events save", () => {
       {
         title: "spring dance",
         description: "go to the park and dance",
-        region: "9JyFCoKWkxnf8LWPh", // Testistan
+        region: "9JyFCoKWkxnf8LWPh", // Learning
         venue: { name: "every where" },
         startLocal: new Date(new Date().valueOf() + 60 * 1000).toISOString(),
         endLocal: new Date(new Date().valueOf() + 2 * 60 * 1000).toISOString(),

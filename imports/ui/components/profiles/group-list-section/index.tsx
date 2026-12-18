@@ -9,7 +9,7 @@ import { RoleEntity } from "/imports/utils/PublicSettings";
 import { isPredefined } from "/imports/api/groups/lib/isRole";
 import { ScssVars } from "/imports/ui/lib/scss-vars";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
-import { predefinedRole, SystemRoles } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 import { GroupList } from "/imports/ui/components/groups/List";
 import { LoadingPage } from "/imports/ui/pages/loading";
@@ -18,7 +18,9 @@ import { RoleIcon } from "/imports/ui/components/RoleIcon";
 import "./styles.scss";
 
 function showArchived(role: RoleEntity) {
-  return role.id === SystemRoles.Team.id;
+  // show only archived groups for roles with group edit permissions so this user has the option to
+  // unarchive the group
+  return role.permissions.editGroup;
 }
 
 export function GroupListSection({
@@ -86,77 +88,64 @@ export function GroupListSection({
           ) : (
             <>
               <div>
-                {regionRoles
-                  .filter((regionRole) => groupsByRoleCount(regionRole.id, false))
-                  .map((regionRole) => {
-                    const role = predefinedRole(regionRole.id);
-                    return (
-                      <Fragment key={role.id}>
-                        <a
-                          className="badge role-label"
-                          href={`#section-${region?._id}-${role.id}`}
-                          onClick={(event) => {
-                            event.preventDefault();
-                            const rolePosition =
-                              document.querySelector<HTMLElement>(
-                                event.currentTarget.getAttribute("href") || "",
-                              )?.offsetTop || 0;
+                {rolesWith(regionRoles, (r) => !!groupsByRoleCount(r.id, false)).map((role) => (
+                  <Fragment key={role.id}>
+                    <a
+                      className="badge role-label"
+                      href={`#section-${region?._id}-${role.id}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        const rolePosition =
+                          document.querySelector<HTMLElement>(
+                            event.currentTarget.getAttribute("href") || "",
+                          )?.offsetTop || 0;
 
-                            window.scrollTo({
-                              // Subtract the amount of pixels of the height of the navbar
-                              top: rolePosition - ScssVars.navbarHeight,
-                              behavior: "smooth",
-                            });
-                          }}
-                        >
-                          <RoleIcon role={role} regionRoles={regionRoles} /> {roleShort(role)}{" "}
-                          <i className="fa-solid fa-arrow-down fa-fw" />
-                          {groupsByRoleCount(role.id, false)}
-                        </a>{" "}
-                      </Fragment>
-                    );
-                  })}
+                        window.scrollTo({
+                          // Subtract the amount of pixels of the height of the navbar
+                          top: rolePosition - ScssVars.navbarHeight,
+                          behavior: "smooth",
+                        });
+                      }}
+                    >
+                      <RoleIcon role={role} regionRoles={regionRoles} /> {roleShort(role)}{" "}
+                      <i className="fa-solid fa-arrow-down fa-fw" />
+                      {groupsByRoleCount(role.id, false)}
+                    </a>{" "}
+                  </Fragment>
+                ))}
               </div>
-              {regionRoles
-                .filter((regionRole) => groupsByRoleCount(regionRole.id, false))
-                .map((regionRole) => {
-                  const role = predefinedRole(regionRole.id);
-                  return (
-                    <Fragment key={role.id}>
-                      <h3 id={`section-${region?._id}-${role.id}`}>
-                        <div className="badge">
-                          <RoleIcon role={role} regionRoles={regionRoles} />
-                        </div>{" "}
-                        {ownProfile
-                          ? roleProfileMyGroupListCurrent(role)
-                          : roleProfileUserGroupListCurrent(role, user.getDisplayName())}
-                      </h3>
-                      <GroupList groups={groupsByRole(role.id, false)} small={true} />
-                    </Fragment>
-                  );
-                })}
+              {rolesWith(regionRoles, (r) => !!groupsByRoleCount(r.id, false)).map((role) => {
+                return (
+                  <Fragment key={role.id}>
+                    <h3 id={`section-${region?._id}-${role.id}`}>
+                      <div className="badge">
+                        <RoleIcon role={role} regionRoles={regionRoles} />
+                      </div>{" "}
+                      {ownProfile
+                        ? roleProfileMyGroupListCurrent(role)
+                        : roleProfileUserGroupListCurrent(role, user.getDisplayName())}
+                    </h3>
+                    <GroupList groups={groupsByRole(role.id, false)} small={true} />
+                  </Fragment>
+                );
+              })}
 
-              {regionRoles
-                .filter(
-                  (regionRole) =>
-                    groupsByRoleCount(regionRole.id, true) && showArchived(regionRole),
-                )
-                .map((regionRole) => {
-                  const role = predefinedRole(regionRole.id);
-                  return (
-                    <Fragment key={role.id}>
-                      <h3 id={`section-${region?._id}-${role.id}-archived`}>
-                        <div className="badge is-archived">
-                          <RoleIcon role={role} regionRoles={regionRoles} />
-                        </div>{" "}
-                        {ownProfile
-                          ? roleProfileMyGroupListPast(role)
-                          : roleProfileUserGroupListPast(role, user.getDisplayName())}
-                      </h3>
-                      <GroupList groups={groupsByRole(role.id, true)} small={true} />
-                    </Fragment>
-                  );
-                })}
+              {rolesWith(
+                regionRoles,
+                (r) => !!groupsByRoleCount(r.id, true) && showArchived(r),
+              ).map((role) => (
+                <Fragment key={role.id}>
+                  <h3 id={`section-${region?._id}-${role.id}-archived`}>
+                    <div className="badge is-archived">
+                      <RoleIcon role={role} regionRoles={regionRoles} />
+                    </div>{" "}
+                    {ownProfile
+                      ? roleProfileMyGroupListPast(role)
+                      : roleProfileUserGroupListPast(role, user.getDisplayName())}
+                  </h3>
+                  <GroupList groups={groupsByRole(role.id, true)} small={true} />
+                </Fragment>
+              ))}
             </>
           )}
         </>
