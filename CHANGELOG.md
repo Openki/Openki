@@ -1,4 +1,4 @@
-# Upcoming
+# v0.16.0 - 2026-12-18
 
 ## Highlights
 
