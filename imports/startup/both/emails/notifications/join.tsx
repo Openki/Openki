@@ -16,7 +16,7 @@ import { Join, Props } from "/imports/emails/notifications/Join";
 import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { RoleEntity } from "/imports/utils/PublicSettings";
-import { predefinedRole, Role } from "/imports/api/groups/lib/Role";
+import { Role, rolesWith } from "/imports/api/groups/lib/Role";
 import { isSameRole } from "/imports/api/groups/lib/isRole";
 
 export const ModelName = "Join";
@@ -60,9 +60,7 @@ export async function record(
   if (!roles) {
     throw new Meteor.Error(`Roles could not be loaded for region ${group.region}`);
   }
-  const rolesWithNotificationOn = roles
-    .filter((r) => r.behavior.notifications?.onJoin)
-    .map((r) => predefinedRole(r.id));
+  const rolesWithNotificationOn = rolesWith(roles, (r) => r.behavior.notifications?.onJoin);
 
   const participant = await Users.findOneAsync(participantId);
   if (!participant) {
@@ -128,9 +126,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
       const { roleShort, roleNotificationJoinEmailSubject, roleNotificationJoinEmailIntro } =
         getRoleDisplay(i18next, roles);
 
-      const userNotificationRoles = roles
-        ?.filter((r) => r.behavior.notifications?.onJoin)
-        .map((r) => predefinedRole(r.id))
+      const userNotificationRoles = rolesWith(roles, (r) => r.behavior.notifications?.onJoin)
         .filter((r) => group.userHasRole(actualRecipient._id, r))
         .map((r) => roleShort(r));
 

@@ -4,7 +4,7 @@ import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { cx } from "/imports/utils/cx";
 
 import { GroupModel } from "/imports/api/groups/groups";
-import { isPredefined } from "/imports/api/groups/lib/isRole";
+import { isSameRole } from "/imports/api/groups/lib/isRole";
 import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 import { hasRole } from "/imports/api/groups/lib/hasRole";
@@ -95,11 +95,11 @@ export function GroupCompact({
   function filterPreviewClasses() {
     const classes = [];
 
-    const roles = regionRoles.map((role) => role.id);
+    const roles = regionRoles.map((role) => predefinedRole(role.id));
 
     roles.forEach((role) => {
-      const roleDisengaged = !hasRole(group.members, predefinedRole(role));
-      if (group.roles.some((r) => r.id === role && isPredefined(r)) && roleDisengaged) {
+      const roleDisengaged = !hasRole(group.members, role);
+      if (group.roles.some((r) => isSameRole(r, role)) && roleDisengaged) {
         classes.push(`needs-role-${role}`);
       }
     });

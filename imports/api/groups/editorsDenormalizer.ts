@@ -3,7 +3,7 @@ import { Mongo } from "meteor/mongo";
 import { GroupEntity, Groups } from "./groups";
 import * as eventOrganizationsAndEditorsDenormalizer from "../events/organizationsAndEditorsDenormalizer";
 import { isSameRole } from "/imports/api/groups/lib/isRole";
-import { predefinedRole } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 
 /**
@@ -16,9 +16,7 @@ export async function updateEditors(groupIdOrSelector: string | Mongo.Selector<G
     const editors = group.teamOrganizations.slice();
 
     // Members of a role with the `editGroup` permission can edit the group
-    const rolesThatCanEditGroup = regionRoles
-      .filter((regionRole) => regionRole.permissions?.editGroup)
-      .map((regionRole) => predefinedRole(regionRole.id));
+    const rolesThatCanEditGroup = rolesWith(regionRoles, (r) => r.permissions?.editGroup);
 
     editors.push(
       ...group.members

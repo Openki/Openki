@@ -16,7 +16,7 @@ import { LocalTime } from "/imports/utils/local-time";
 import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { RoleEntity } from "/imports/utils/PublicSettings";
-import { predefinedRole } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 export const ModelName = "Rsvp.Team";
 
@@ -58,9 +58,8 @@ export async function record(eventId: string, participantId: string) {
   if (!roles) {
     throw new Meteor.Error(`Roles could not be loaded for region ${group.region}`);
   }
-  const rolesWithNotificationOn = roles
-    .filter((r) => r.behavior.notifications?.onRsvp)
-    .map((r) => predefinedRole(r.id));
+
+  const rolesWithNotificationOn = rolesWith(roles, (r) => r.behavior.notifications?.onRsvp);
 
   const body: Body = {
     eventId: event._id,
@@ -123,9 +122,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
 
       const { roleShort } = getRoleDisplay(i18next, roles);
 
-      const userNotificationRoles = roles
-        .filter((r) => r.behavior.notifications?.onRsvp)
-        .map((r) => predefinedRole(r.id))
+      const userNotificationRoles = rolesWith(roles, (r) => r.behavior.notifications?.onRsvp)
         .filter((r) => group.userHasRole(actualRecipient._id, r))
         .map((r) => roleShort(r));
 

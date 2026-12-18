@@ -34,7 +34,7 @@ import { loadRoles } from "/imports/api/regions/loadRoles";
 import { ValidationError } from "/imports/utils/validation-error";
 import { isPredefined, isSameRole } from "/imports/api/groups/lib/isRole";
 import { canAddToRole, canManuallySubscribeToRole, canRemoveFromRole } from "./lib/rolePermissions";
-import { predefinedRole, Role, RoleType } from "/imports/api/groups/lib/Role";
+import { predefinedRole, Role, rolesWith, RoleType } from "/imports/api/groups/lib/Role";
 import { RolePattern } from "./lib/RolePattern";
 import { uniqGroupRole } from "./lib/uniqGroupRole";
 
@@ -134,10 +134,11 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
         (regionRole) => !disabledRoles.includes(regionRole.id),
       );
 
-      const groupRoles: GroupRole[] = notDisabledRoles
-        // add all not editable but preset predefined roles
-        .filter((r) => r.behavior.preset && !r.behavior.editable)
-        .map((r) => predefinedRole(r.id));
+      // add all not editable but preset predefined roles
+      const groupRoles: GroupRole[] = rolesWith(
+        notDisabledRoles,
+        (r) => r.behavior.preset && !r.behavior.editable,
+      );
 
       groupRoles.push(
         ...changedRoles
@@ -180,9 +181,7 @@ export const save = ServerMethod("group.save", async (groupId: string, changes: 
           user: user._id,
           roles: uniqBy(
             [
-              ...regionRoles
-                .filter((r) => r.behavior.subscription?.onPropose)
-                .map((r) => predefinedRole(r.id)),
+              ...rolesWith(regionRoles, (r) => r.behavior.subscription?.onPropose),
               ...(changes.subs || []).map(predefinedRole),
             ],
             (role) => role.id,

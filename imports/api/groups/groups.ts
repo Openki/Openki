@@ -18,7 +18,7 @@ import { NotEmptyString, StringEnum, Type } from "/imports/utils/CustomChecks";
 import { LocalizedValue } from "/imports/utils/getLocalizedValue";
 import { runBackgroundTasks } from "/imports/utils/background-tasks";
 import { isSameRole } from "/imports/api/groups/lib/isRole";
-import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
+import { predefinedRole, rolesWith, RoleType } from "/imports/api/groups/lib/Role";
 import { type RoleEntity } from "/imports/utils/PublicSettings";
 
 export const GroupPredefinedRolePattern = {
@@ -212,9 +212,7 @@ export class Group {
     regionRoles: RoleEntity[],
     role: GroupRoleRef,
   ): GroupMember[] {
-    const rolesThatCanAccessAllChats = regionRoles
-      .filter((regionRole) => regionRole.permissions?.accessAllChats)
-      .map((r) => predefinedRole(r.id));
+    const rolesThatCanAccessAllChats = rolesWith(regionRoles, (r) => r.permissions?.accessAllChats);
 
     return this.members.filter((m) =>
       m.roles.some(

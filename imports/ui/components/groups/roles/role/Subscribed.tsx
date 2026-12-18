@@ -5,7 +5,7 @@ import * as Alert from "/imports/api/alerts/alert";
 import { GroupModel, GroupRole } from "/imports/api/groups/groups";
 import { Regions } from "/imports/api/regions/regions";
 import { unsubscribeFromRole } from "/imports/api/groups/methods";
-import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
+import { rolesWith, RoleType } from "/imports/api/groups/lib/Role";
 
 import * as Analytics from "/imports/ui/lib/analytics";
 import { routerAutoscroll } from "/imports/ui/lib/router-autoscroll";
@@ -141,9 +141,8 @@ export function Subscribed({ role, group, showFirstSteps, onToggle }: Props) {
           )}
           <br />
           {t("group.roles.firstSteps.allMembersInformed", "{ROLES} will be informed.", {
-            ROLES: regionRoles
-              .filter((r) => r.behavior.notifications?.onComment)
-              .map((r) => roleShort(predefinedRole(r.id)))
+            ROLES: rolesWith(regionRoles, (r) => r.behavior.notifications?.onComment)
+              .map((r) => roleShort(r))
               .join(", "),
           })}
           <div className="text-end mt-1">

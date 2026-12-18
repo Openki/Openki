@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useDetails } from "/imports/api/groups/publications";
 import { type GroupRole, type GroupModel } from "/imports/api/groups/groups";
-import { predefinedRole } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 import { GeneralGroupDiscussion } from "/imports/ui/components/groups/discussion/general-group-discussion";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
@@ -34,13 +34,9 @@ function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
     return [];
   }
 
-  const rolesWithChatEnabled: GroupRole[] = regionRoles
-    .filter((r) => r.behavior.hasChat)
-    .map((r) => predefinedRole(r.id));
+  const rolesWithChatEnabled: GroupRole[] = rolesWith(regionRoles, (r) => r.behavior.hasChat);
 
-  const rolesThatCanAccessAllChats = regionRoles
-    .filter((regionRole) => regionRole.permissions?.accessAllChats)
-    .map((r) => predefinedRole(r.id));
+  const rolesThatCanAccessAllChats = rolesWith(regionRoles, (r) => r.permissions?.accessAllChats);
 
   const availableRoleChats = group.roles.filter((groupRole) =>
     rolesWithChatEnabled.some(

@@ -17,7 +17,7 @@ import { Events } from "/imports/api/events/events";
 import { getRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { loadRoles } from "/imports/api/regions/loadRoles";
 import { RoleEntity } from "/imports/utils/PublicSettings";
-import { predefinedRole } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 export const ModelName = "Comment";
 
@@ -65,9 +65,7 @@ export async function record(commentId: string) {
     if (!roles) {
       throw new Meteor.Error(`Roles could not be loaded for region ${group.region}`);
     }
-    const rolesWithNotificationOn = roles
-      .filter((r) => r.behavior.notifications?.onComment)
-      .map((r) => predefinedRole(r.id));
+    const rolesWithNotificationOn = rolesWith(roles, (r) => r.behavior.notifications?.onComment);
 
     recipients.push(...group.membersWithRole(...rolesWithNotificationOn).map((m) => m.user));
 
@@ -147,9 +145,7 @@ export async function Model(entry: { body: Body }): Promise<NotificationModel<Pr
 
       const { roleShort } = getRoleDisplay(i18next, roles);
 
-      const userNotificationRoles = roles
-        .filter((r) => r.behavior.notifications?.onComment)
-        .map((r) => predefinedRole(r.id))
+      const userNotificationRoles = rolesWith(roles, (r) => r.behavior.notifications?.onComment)
         .filter((r) => group.userHasRole(actualRecipient._id, r))
         .map((r) => roleShort(r));
 
