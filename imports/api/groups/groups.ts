@@ -214,13 +214,7 @@ export class Group {
   ): GroupMember[] {
     const rolesThatCanAccessAllChats = rolesWith(regionRoles, (r) => r.permissions?.accessAllChats);
 
-    return this.members.filter((m) =>
-      m.roles.some(
-        (r) =>
-          isSameRole(r, role) ||
-          rolesThatCanAccessAllChats.some((regionRole) => isSameRole(regionRole, r)),
-      ),
-    );
+    return this.membersWithRole(role, ...rolesThatCanAccessAllChats);
   }
 
   userHasRole(this: GroupModel, userId: string | undefined | null, role: GroupRoleRef) {
