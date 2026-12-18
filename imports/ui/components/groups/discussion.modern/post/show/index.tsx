@@ -63,7 +63,12 @@ export function Show({ post, onEdit }: Props) {
         </button>
       </div>
     ) : (
-      <button id="discussion-write-comment"  type="button" className="btn btn-secondary mb-3" onClick={onEdit}>
+      <button
+        id="discussion-write-comment"
+        type="button"
+        className="btn btn-secondary mb-3"
+        onClick={onEdit}
+      >
         {t("group.discussion.write_comment", "Write a comment")}
       </button>
     )

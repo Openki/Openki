@@ -40,10 +40,16 @@ describe("team role", () => {
 
   it("should be able to make other users team members", () => {
     cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
-    
-    cy.get('[data-test="group-member-06ec1170e4"] #group-member-06ec1170e4-add-to-team-predefined-btn').click();
-    cy.get('[data-test="group-member-06ec1170e4"] .role-short').should('have.text', 'team');
-    cy.get('[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team-dropdown"]').click();
-    cy.get('[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team"]').click();
+
+    cy.get(
+      '[data-test="group-member-06ec1170e4"] #group-member-06ec1170e4-add-to-team-predefined-btn',
+    ).click();
+    cy.get('[data-test="group-member-06ec1170e4"] .role-short').should("have.text", "team");
+    cy.get(
+      '[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team-dropdown"]',
+    ).click();
+    cy.get(
+      '[data-test="group-member-06ec1170e4"] [data-test="member-06ec1170e4-remove-from-team"]',
+    ).click();
   });
 });
