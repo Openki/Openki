@@ -19,10 +19,7 @@ export async function updateEditors(groupIdOrSelector: string | Mongo.Selector<G
     const rolesThatCanEditGroup = rolesWith(regionRoles, (r) => r.permissions?.editGroup);
 
     editors.push(
-      ...group.members
-        .filter((m) =>
-          m.roles.some((r) => rolesThatCanEditGroup.some((role) => isSameRole(role, r))),
-        )
+      ...group.membersWithRole(...rolesThatCanEditGroup)
         .map((m) => m.user),
     );
 

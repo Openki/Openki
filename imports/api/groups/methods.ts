@@ -595,7 +595,7 @@ export const subscribeToRole = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+    const groupRole = group.roles?.find((r) => isSameRole(r, role));
 
     if (!groupRole) {
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
@@ -660,7 +660,7 @@ export const unsubscribeFromRole = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+    const groupRole = group.roles?.find((r) => isSameRole(r, role));
 
     if (!groupRole) {
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
@@ -774,7 +774,7 @@ export const addMemberToRole = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+    const groupRole = group.roles?.find((r) => isSameRole(r, role));
 
     if (!groupRole) {
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
@@ -824,7 +824,7 @@ export const removeMemberFromRole = ServerMethod(
 
     const group = await loadGroup(groupId);
 
-    const groupRole = group.roles?.find((r) => r.id === role.id && r.type === role.type);
+    const groupRole = group.roles?.find((r) => isSameRole(r, role));
 
     if (!groupRole) {
       throw new ValidationError([], `No ${role.type} role ${role.id}`);
