@@ -1307,6 +1307,7 @@ function buildSessions(): GeneratedSession[] {
   });
 }
 
-export const groups: FixtureConferenceGroup[] = buildGroups();
-
-export const generatedSessions: GeneratedSession[] = buildSessions();
+/* Lazily built by the server-side fixture create() functions: this module is
+ * also part of the client bundle (through the admin test data page), where
+ * node:crypto is only a stub and the RNG must not run at module load. */
+export { buildGroups, buildSessions };

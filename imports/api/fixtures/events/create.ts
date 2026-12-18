@@ -4,7 +4,7 @@ import { Log } from "../../log/log";
 import { ensure } from "../ensureFixture";
 import { events as eventsNhw } from "./nachhaltigkeitswoche";
 import { events as eventsZuerichlernt } from "./zuerichlernt";
-import { events as eventsConference } from "./selforganized-conference";
+import { buildEvents, type FixtureConferenceEvent } from "./selforganized-conference";
 import { LocalTime } from "/imports/utils/local-time";
 import { PublicSettings } from "/imports/utils/PublicSettings";
 import * as StringTools from "/imports/utils/string-tools";
@@ -173,7 +173,9 @@ export async function create() {
     await Events.insertAsync(event);
   }
 
-  await createSelforganizedConference();
+  const eventsConference = buildEvents();
+
+  await createSelforganizedConference(eventsConference);
 
   Log.record("testdata", ["Events"], {
     message: `Inserted ${
@@ -188,7 +190,7 @@ export async function create() {
  * next one on weekends), keeping the weekday and time so the conference
  * timetable always shows a full program.
  */
-async function createSelforganizedConference() {
+async function createSelforganizedConference(eventsConference: FixtureConferenceEvent[]) {
   const weekstart = new Date();
   weekstart.setHours(0);
   weekstart.setMinutes(0);

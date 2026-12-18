@@ -9,7 +9,7 @@ import {
   groups as groupsConference,
   type FixtureConferenceGroup,
 } from "./selforganized-conference";
-import { groups as groupsConferenceSessions } from "./selforganized-conference-sessions";
+import { buildGroups as buildConferenceSessionGroups } from "./selforganized-conference-sessions";
 import { Log } from "../../log/log";
 import { type PRNG } from "seedrandom";
 import { predefinedRole, RoleType } from "/imports/api/groups/lib/Role";
@@ -30,11 +30,12 @@ async function mapSync<T, U>(
 
 export async function create() {
   const prng = createSeededRNG("createCourses");
+  const groupsConferenceSessions = buildConferenceSessionGroups();
 
   await Promise.all([
     createBase(prng),
     createZuerichLernt(prng),
-    createSelforganizedConference(prng),
+    createSelforganizedConference(prng, groupsConferenceSessions),
   ]);
 
   Log.record("testdata", ["Groups"], {
@@ -151,7 +152,10 @@ async function createZuerichLernt(prng: PRNG) {
   }
 }
 
-async function createSelforganizedConference(prng: PRNG) {
+async function createSelforganizedConference(
+  prng: PRNG,
+  groupsConferenceSessions: FixtureConferenceGroup[],
+) {
   for (const template of [
     ...groupsConference,
     ...groupsConferenceSessions,

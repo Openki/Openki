@@ -22,8 +22,8 @@ describe("team role", () => {
 
   it("should be able to delete messages", () => {
     cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
-    cy.get(".discussion-conversation:nth-child(4) .discussion-delete-btn").click();
-    cy.get(".discussion-conversation:nth-child(4) button.discussion-delete-comment").click();
+    cy.get(".discussion-conversation:nth-child(3) .discussion-delete-btn").click();
+    cy.get(".discussion-conversation:nth-child(3) button.discussion-delete-comment").click();
     cy.get("#discussion button:nth-child(5)").should("have.text", "Show all 4 comments");
     cy.get("#discussion > button:nth-child(1)").click();
     cy.get("#discussion div.richtext").click();
