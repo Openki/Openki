@@ -318,8 +318,10 @@ export function Edit({
   };
 
   function selectRoleTemplate(template: GroupTemplate | "custom") {
-    // Clicking the already selected template again keeps the current roles.
+    // Clicking the already selected template again deselects it and resets the roles.
     if (roleTemplate === template) {
+      setRoleTemplate(undefined);
+      setRoles(undefined);
       return;
     }
     setRoleTemplate(template);
