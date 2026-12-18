@@ -530,7 +530,7 @@ export function Edit({
           {hasPricePolicy() && <PricePolicy dismissible wrap="mb-3" />}
           <div className="row mb-3">
             {!(isFrame && hideCategories) && (
-              <div className="col-md mb-3">
+              <div className="col-md-4 mb-3">
                 {!editingCategories ? (
                   <>
                     {!!group.categories?.length && (
@@ -559,7 +559,7 @@ export function Edit({
             )}
 
             {showMoreInfo() && (
-              <div className="col-md">
+              <div className="col-md-8">
                 {showRegionSelection() && (
                   <div className="mb-3">
                     <RegionSelect
