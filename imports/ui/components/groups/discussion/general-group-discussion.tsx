@@ -111,7 +111,11 @@ export function GeneralGroupDiscussion({ select, groupId, eventId }: Props) {
         <>
           <Post {...newPostAttr()} />
           {discussions().map((post) => (
-            <div key={post._id} className="discussion-conversation">
+            <div
+              key={post._id}
+              className="discussion-conversation"
+              data-test={`discussion-conversation-${post._id}`}
+            >
               <Post post={post} responses={responses(post._id)} />
             </div>
           ))}
@@ -119,6 +123,7 @@ export function GeneralGroupDiscussion({ select, groupId, eventId }: Props) {
             <button
               className="btn btn-add page-component-btn"
               type="button"
+              data-test="discussion-show-all-comments"
               onClick={() => setLimit(0)}
             >
               <i className="fa-solid fa-chevron-down fa-fw" />

@@ -1,4 +1,5 @@
 // file://./../../../imports/ui/pages/group-details/index.tsx
+// file://./../../../imports/api/fixtures/group-discussions/data.ts
 //
 // Tests for the "team" custom role.
 // Relevant settings (settings.json -> public.defaultRoles -> id: "team"):
@@ -21,11 +22,38 @@ describe("team role", () => {
   });
 
   it("should be able to delete messages", () => {
+    // Reset the deterministic discussion fixtures of the group so this test is
+    // repeatable without resetting the DB (see
+    // imports/api/fixtures/group-discussions/data.ts).
+    cy.login("greg");
+    cy.window({ log: false }).then(async (window) => {
+      // Since we have logged in at this point, the window object should have the Meteor and Accounts globals available.
+      // @ts-expect-error Don't care about the missing type.
+      const token = window.Accounts._storedLoginToken();
+
+      // The group id has to be statically duplicated inside this callback
+      // because this function is executed separately without access to the parent scopes.
+      // "5dbf3bec62" = groupId for "Elektronik" in region "Learning"
+      const response = await fetch(`/_test_only/group-discussions/reset/5dbf3bec62`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (!response.ok) {
+        throw new Error("Failed to reset the group discussions", { cause: response });
+      }
+    });
+
     cy.visitOpenki("/group/5dbf3bec62", { username: "LeOnI" });
-    cy.get(".discussion-conversation:nth-child(3) .discussion-delete-btn").click();
-    cy.get(".discussion-conversation:nth-child(3) button.discussion-delete-comment").click();
-    cy.get("#discussion button:nth-child(5)").should("have.text", "Show all 4 comments");
-    cy.get("#discussion > button:nth-child(1)").click();
+    // Delete the deterministic fixture comment by Barbie92 (see
+    // imports/api/fixtures/group-discussions/data.ts) to exercise the
+    // `moderateDiscussion` permission on another user's post.
+    cy.getById("discussion-conversation-6bec7b7a24").find(".discussion-delete-btn").click();
+    cy.getById("discussion-conversation-6bec7b7a24")
+      .find("button.discussion-delete-comment")
+      .click();
+    cy.getById("discussion-show-all-comments").should("have.text", "Show all 4 comments");
+    cy.get("#discussion-write-comment").click();
     cy.get("#discussion div.richtext").click();
     cy.get("#discussion div.richtext").type("back");
     cy.get("#discussion button.discussion-save-btn").click();

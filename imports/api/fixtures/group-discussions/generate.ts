@@ -39,6 +39,11 @@ export async function generate() {
       continue;
     }
 
+    // Groups with deterministic discussion fixtures are not extended with generated comments
+    if (await GroupDiscussions.findOneAsync({ groupId: group._id }, { projection: { _id: 1 } })) {
+      continue;
+    }
+
     const createCount = Math.floor((prng() * 2) ** 4);
     const groupMembers = group.members.length;
     let { description } = group;

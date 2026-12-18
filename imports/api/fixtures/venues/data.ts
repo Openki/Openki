@@ -42,6 +42,7 @@ const myceliaRegions = [
   "J6GDhEEvdmdSMzPPF" /* Festival-Calendar (NHW) */,
   "h4MnI3psRr8hSljk2" /* Share-a-Skill Week (ZL) */,
   "5JyFCoKwkxnf8LWoh" /* Projects */,
+  "SoC7nfpk9QmWd2xrq" /* Selforganized Conference */,
 ];
 
 export const venues: VenueTemplate[] = [
