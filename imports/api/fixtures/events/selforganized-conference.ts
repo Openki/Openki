@@ -1,5 +1,5 @@
 /**
- * Events for the "Selforganized Conference" test region.
+ * Events for the "Selforganized Conference Region" test region.
  *
  * These are the scheduled sessions of the conference week. As with the
  * other test data, the dates are anchored into the current week by

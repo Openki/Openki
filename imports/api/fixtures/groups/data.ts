@@ -55,7 +55,7 @@ export const groups = [
       { user: "Seee", roles: ["participant"] },
       { user: "Chnöde", roles: ["participant"] },
     ],
-    region: "Learning",
+    region: "Learning Region",
   },
   {
     name: "Garten",
@@ -610,7 +610,7 @@ export const groups = [
       { user: "FeeLingen", roles: ["team", "participant"] },
       { user: "Crosleen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Aikido",
@@ -625,7 +625,7 @@ export const groups = [
       { user: "Seeeen", roles: ["participant"] },
       { user: "Chnödeen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Garden",
@@ -648,7 +648,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "WAvegetarianen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Game Design with Unity",
@@ -659,7 +659,7 @@ export const groups = [
       "I could give you a profound introduction in the conception, design and the technical Realisation of a Game. The course would start with the development of your idea go on with the planing of the mechanical system and at the end the realization of the final version of your game. You also get a short introduction into those themes: <ul> <li>game theory  <li>game idea <li>game mechanic <li>Storytelling <li>Concept Art <li>game character developing <li>draw and image editing with photoshop <li>Usability <li>Prototyping and Gamedesign with Unity Gameengine <li>Leveldesign <li>3D-Modelling and -Animation with Blender <li>Programming with JavaScript and C-Sharp <li>Sound-Design with Audacity <li>Polishing </ul> ",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Seeeen", roles: ["team", "mentor"] }],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "noncommercial Commons-based peer production",
@@ -670,7 +670,7 @@ export const groups = [
       '"Commons are collaborative formal or informal Governance-Systems, to use as a collective, resources." <a href="http://en.wikipedia.org/wiki/Commons"> what are commons? </a> <br> Would be interesting to talk about noncommercial <i> Commons-based peer production </i> and even better try to realize in practice a bigger project (for example a vegetable garden) (That would be on a long-term basis, with a lot of responsibility)',
     roles: ["team", "participant"],
     members: [{ user: "Dr Greenthumben", roles: ["participant"] }],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Web-Design with HTML und Phyton/PHP",
@@ -687,7 +687,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "gregen", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Elektronics",
@@ -703,7 +703,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "Barbie92en", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Ubuntu for Mac (dual-Boot)",
@@ -718,7 +718,7 @@ export const groups = [
       { user: "Mike_85en", roles: ["participant"] },
       { user: "IvanZen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Patching up Clothes-Afternoon",
@@ -730,7 +730,7 @@ export const groups = [
       " I have a big box full of old clothes I should patch (some of them since long long time): Zipper, big rifts, holes etc. I think fixing those together with others would be more fun and maybe there is some expert around who helps us out. The patching should be done good so its not gonna bust again so soon.",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Sandroen", roles: ["team", "host"] }],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Different accents",
@@ -746,7 +746,7 @@ export const groups = [
       { user: "WAvegetarianen", roles: ["participant", "team"] },
       { user: "Sandroen", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "to brew beer",
@@ -765,7 +765,7 @@ export const groups = [
       { user: "Laraen", roles: ["participant"] },
       { user: "Duen", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Crypto Party",
@@ -783,7 +783,7 @@ export const groups = [
       { user: "c⃠en", roles: ["team"] },
       { user: "!!!⃤en", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Open Lab",
@@ -801,7 +801,7 @@ export const groups = [
       { user: "Barbie92en", roles: ["participant"] },
       { user: "c⃠en", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "German Class for everybody",
@@ -837,7 +837,7 @@ export const groups = [
       { user: "KGuten", roles: ["mentor"] },
       { user: "ASZ - Bildung für alleen", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Deutsch Kurs",
@@ -882,7 +882,7 @@ export const groups = [
       { user: "Felice Friedten", roles: ["mentor"] },
       { user: "Illa Iseren", roles: ["mentor"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "German workshop",
@@ -908,7 +908,7 @@ export const groups = [
       { user: "Lucyen", roles: ["participant"] },
       { user: "SeulSoulen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Yodeling!",
@@ -922,7 +922,7 @@ export const groups = [
       { user: "Sandraen", roles: ["participant"] },
       { user: "HertsPflaschteren", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "First-Aid Course",
@@ -952,7 +952,7 @@ export const groups = [
       { user: "Tungen", roles: ["participant"] },
       { user: "Flumsien", roles: ["host"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Build your mobile Soundsystem",
@@ -968,7 +968,7 @@ export const groups = [
       { user: "Babarootsen", roles: ["participant"] },
       { user: "sexyanarchgirlen", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "International Cookin Course",
@@ -985,7 +985,7 @@ export const groups = [
       { user: "sexyanarchgirlen", roles: ["participant", "mentor"] },
       { user: "Figgdien", roles: ["participant", "mentor"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Weekly meeting",
@@ -1004,7 +1004,7 @@ export const groups = [
         user: "fred",
       },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Vokü",
@@ -1023,7 +1023,7 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     name: "Sunnday-Cinema",
@@ -1041,7 +1041,7 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   // ------------------------------ Projects ------------------------------------
   {
@@ -1064,7 +1064,7 @@ export const groups = [
       { user: "RootSignal", roles: ["participant"] },
       { user: "LeafPulse", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Neighborhood Documentary Film Crew",
@@ -1083,7 +1083,7 @@ export const groups = [
       { user: "StreetVoice", roles: ["participant"] },
       { user: "MonoFrame", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Open Source Fitness Tracker",
@@ -1105,7 +1105,7 @@ export const groups = [
       { user: "RunPixel", roles: ["participant"] },
       { user: "OpenStride", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Experimental Noise Orchestra",
@@ -1122,7 +1122,7 @@ export const groups = [
       { user: "DroneSignal", roles: ["participant"] },
       { user: "EchoStorm", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Tiny House Build Weekend",
@@ -1147,7 +1147,7 @@ export const groups = [
       { user: "FrameStone", roles: ["participant"] },
       { user: "CedarCloud", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Analog Street Photography Archive",
@@ -1164,7 +1164,7 @@ export const groups = [
       { user: "FrameRiver", roles: ["participant"] },
       { user: "UrbanGlow", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Bread Oven Project",
@@ -1183,7 +1183,7 @@ export const groups = [
       { user: "RyeSignal", roles: ["participant"] },
       { user: "GoldenLoaf", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "DIY Telescope Construction Lab",
@@ -1203,7 +1203,7 @@ export const groups = [
       { user: "OrbitGlass", roles: ["builder"] },
       { user: "NightSky", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Collaborative Fantasy Worldbuilding",
@@ -1222,7 +1222,7 @@ export const groups = [
       { user: "CrystalQuill", roles: ["participant"] },
       { user: "AshTemple", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Urban River Cleanup Missions",
@@ -1241,7 +1241,7 @@ export const groups = [
       { user: "StoneLake", roles: ["participant"] },
       { user: "ForestRain", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Open Air Cinema Bicycle Tour",
@@ -1258,7 +1258,7 @@ export const groups = [
       { user: "NightProjector", roles: ["participant"] },
       { user: "BikeFrame", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Interactive Escape Room Builders",
@@ -1284,7 +1284,7 @@ export const groups = [
       { user: "CodeRoom", roles: ["participant"] },
       { user: "HiddenMap", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Public Choir and Street Concerts",
@@ -1303,7 +1303,7 @@ export const groups = [
       { user: "CloudSinger", roles: ["participant"] },
       { user: "GoldenMelody", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "DIY Smart Mirror Workshop",
@@ -1319,7 +1319,7 @@ export const groups = [
       { user: "GlassFrame", roles: ["builder"] },
       { user: "LightPixel", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Collaborative Mushroom Farming",
@@ -1336,7 +1336,7 @@ export const groups = [
       { user: "ForestSpore", roles: ["participant"] },
       { user: "FungiLight", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Mechanical Keyboard Build Nights",
@@ -1354,7 +1354,7 @@ export const groups = [
       { user: "CapsStorm", roles: ["participant"] },
       { user: "SilentBoard", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Mountain Trail Restoration Team",
@@ -1371,7 +1371,7 @@ export const groups = [
       { user: "PineRiver", roles: ["participant"] },
       { user: "TrailCloud", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Retro Computer Restoration Garage",
@@ -1389,7 +1389,7 @@ export const groups = [
       { user: "PixelDisk", roles: ["participant"] },
       { user: "KernelDust", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Martial Arts Exchange",
@@ -1407,7 +1407,7 @@ export const groups = [
       { user: "IronWave", roles: ["participant"] },
       { user: "SwiftLeaf", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Science Festival Installation Builders",
@@ -1435,7 +1435,7 @@ export const groups = [
       { user: "BlueMagnet", roles: ["participant"] },
       { user: "EchoScience", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Pottery Studio",
@@ -1452,7 +1452,7 @@ export const groups = [
       { user: "KilnDream", roles: ["participant"] },
       { user: "MudShape", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Skate Ramp Build",
@@ -1469,7 +1469,7 @@ export const groups = [
       { user: "ConcreteSky", roles: ["participant"] },
       { user: "FlipRail", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Public Astronomy Rooftop Nights",
@@ -1481,7 +1481,7 @@ export const groups = [
       "Weekly rooftop telescope gatherings with astrophotography, sky mapping, and collaborative observation sessions.",
     roles: ["team", "participant", "guide"],
     members: [],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Underground Zine Publishing Collective",
@@ -1499,7 +1499,7 @@ export const groups = [
       { user: "NightCopy", roles: ["participant"] },
       { user: "StreetPages", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Urban Beekeeping Initiative",
@@ -1515,7 +1515,7 @@ export const groups = [
       { user: "BeeCloud", roles: ["participant"] },
       { user: "HiveSignal", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Puzzle Hunt League",
@@ -1534,7 +1534,7 @@ export const groups = [
       { user: "MazeEcho", roles: ["participant"] },
       { user: "RiddleCloud", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Collaborative Audio Drama Project",
@@ -1552,7 +1552,7 @@ export const groups = [
       { user: "SignalActor", roles: ["participant"] },
       { user: "GalaxyNoise", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Portable Solar Charging Bench",
@@ -1569,7 +1569,7 @@ export const groups = [
       { user: "SunTrail", roles: ["participant"] },
       { user: "EcoSpark", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Community Bicycle Touring Group",
@@ -1587,7 +1587,7 @@ export const groups = [
       { user: "RiverBike", roles: ["participant"] },
       { user: "OpenRoad", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Experimental Tea Fermentation Lab",
@@ -1603,7 +1603,7 @@ export const groups = [
       { user: "MintSteam", roles: ["participant"] },
       { user: "WildBerry", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     name: "Collaborative Mathematics Puzzle Archive",
@@ -1624,11 +1624,11 @@ export const groups = [
       { user: "VectorStone", roles: ["participant"] },
       { user: "NumberRiver", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     _id: "tKq7mZxWpR2vJhNds",
-    name: "About Learning",
+    name: "Infos about this Learning Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -1695,11 +1695,11 @@ export const groups = [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Learning",
+    region: "Learning Region",
   },
   {
     _id: "bF3sLqYwCn8TjVmkA",
-    name: "About Tenants",
+    name: "Infos about this Tenants Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -1748,11 +1748,11 @@ export const groups = [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Tenants",
+    region: "Tenants Region",
   },
   {
     _id: "xD9pQrHnGw4ZcBtye",
-    name: "About Festival-Calendar",
+    name: "Infos about this Festival-Calendar Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -1806,11 +1806,11 @@ export const groups = [
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: [],
     members: [],
-    region: "Festival-Calendar (NHW)",
+    region: "Festival-Calendar Region (NHW)",
   },
   {
     _id: "hM6kSuJvPf5XaQzli",
-    name: "About Share-a-Skill Week",
+    name: "Infos about this Share-a-Skill Week Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -1874,11 +1874,11 @@ export const groups = [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Share-a-Skill Week (ZL)",
+    region: "Share-a-Skill Week Region (ZL)",
   },
   {
     _id: "wRn2BtCxKd8YqFsom",
-    name: "About Projects",
+    name: "Infos about this Projects Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -1937,11 +1937,11 @@ export const groups = [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Projects",
+    region: "Projects Region",
   },
   {
     _id: "qZ8mTvRc5XnWk2LbJ",
-    name: "About Selforganized Conference",
+    name: "Infos about this Selforganized Conference Region",
     tags: [],
     organizations: ["Openki"],
     createdby: "Kopf",
@@ -2008,6 +2008,6 @@ export const groups = [
       { user: "Kopf", roles: ["team"] },
       { user: "greg", roles: ["participant"] },
     ],
-    region: "Selforganized Conference",
+    region: "Selforganized Conference Region",
   },
 ] as const satisfies FixtureGroup[];

@@ -1,7 +1,7 @@
 import { Template } from "./Template";
 
 /**
- * Organizations for the "Selforganized Conference" test region.
+ * Organizations for the "Selforganized Conference Region" test region.
  *
  * Like on the conference instance this data is modeled after, the conference
  * is organized along thematic tracks (organizations) that collect matching

@@ -7,7 +7,7 @@ describe("Users first visit", () => {
     cy.wait(3000);
     cy.get(".modal-title").should("have.text", "Welcome to Learning!");
     cy.get(".dropdown-toggle").click();
-    cy.get('[title="Learning"]').click();
-    cy.get('[data-test="region-select-display"]').should("contain.text", "Learning");
+    cy.get('[title="Learning Region"]').click();
+    cy.get('[data-test="region-select-display"]').should("contain.text", "Learning Region");
   });
 });

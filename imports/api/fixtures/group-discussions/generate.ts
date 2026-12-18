@@ -35,7 +35,7 @@ export async function generate() {
   const userCount = await Users.countDocuments();
   for (const group of await Groups.find().fetchAsync()) {
     // Handled separately: the info group gets no generated comments
-    if (group.name.startsWith("About ")) {
+    if (group.name.startsWith("Infos about this ")) {
       continue;
     }
 

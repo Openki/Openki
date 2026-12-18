@@ -12,8 +12,8 @@ import { RegionTemplate } from "/imports/api/fixtures/regions/RegionTemplate";
 export const regions: RegionTemplate[] = [
   {
     _id: "9JyFCoKWkxnf8LWPh",
-    name: "Learning",
-    nameEn: "Learning",
+    name: "Learning Region",
+    nameEn: "Learning Region",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
     description:
@@ -193,8 +193,8 @@ export const regions: RegionTemplate[] = [
   },
   {
     _id: "MPKEnGGC8T9XyCCRG",
-    name: "Tenants",
-    nameEn: "Tenants",
+    name: "Tenants Region",
+    nameEn: "Tenants Region",
     loc: [48.3416, 15.3561],
     tz: "Europe/Vienna",
     description:
@@ -360,8 +360,8 @@ export const regions: RegionTemplate[] = [
   },
   {
     _id: "5JyFCoKwkxnf8LWoh",
-    name: "Projects",
-    nameEn: "Projects",
+    name: "Projects Region",
+    nameEn: "Projects Region",
     loc: [47.1375, 7.2472],
     tz: "Europe/Zurich",
     description:
@@ -1621,8 +1621,8 @@ export const regions: RegionTemplate[] = [
   },
   {
     _id: "h4MnI3psRr8hSljk2",
-    name: "Share-a-Skill Week (ZL)",
-    nameEn: "Share-a-Skill Week (ZL)",
+    name: "Share-a-Skill Week Region (ZL)",
+    nameEn: "Share-a-Skill Week Region (ZL)",
     country: "CH",
     region: "ZH",
     loc: [47.3784, 8.5257],
@@ -1687,8 +1687,8 @@ export const regions: RegionTemplate[] = [
   },
   {
     _id: "J6GDhEEvdmdSMzPPF",
-    name: "Festival-Calendar (NHW)",
-    nameEn: "Festival-Calendar (NHW)",
+    name: "Festival-Calendar Region (NHW)",
+    nameEn: "Festival-Calendar Region (NHW)",
     country: "CH",
     region: "ZH",
     loc: [47.3784, 8.5257],
@@ -1728,8 +1728,8 @@ export const regions: RegionTemplate[] = [
   },
   {
     _id: "SoC7nfpk9QmWd2xrq",
-    name: "Selforganized Conference",
-    nameEn: "Selforganized Conference",
+    name: "Selforganized Conference Region",
+    nameEn: "Selforganized Conference Region",
     country: "FR",
     loc: [48.1737, 6.9205],
     tz: "Europe/Paris",

@@ -4,7 +4,7 @@ import { createSeededRNG } from "../createSeededRNG";
 import { type FixtureConferenceGroup } from "./selforganized-conference";
 
 /**
- * Generated session proposals for the "Selforganized Conference" test region.
+ * Generated session proposals for the "Selforganized Conference Region" test region.
  *
  * The hand-written groups in selforganized-conference.ts show the shape of
  * the data; this file fills the conference with a full program: 84 session

@@ -1,7 +1,7 @@
 import { GroupCustomField } from "../../groups/groups";
 
 /**
- * Groups (session proposals) for the "Selforganized Conference" test region.
+ * Groups (session proposals) for the "Selforganized Conference Region" test region.
  *
  * The conference uses single-event groups: every session proposal is its own
  * group, matching the live conference instance this data is modeled after.
