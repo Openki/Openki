@@ -9,7 +9,7 @@ import { RoleEntity } from "/imports/utils/PublicSettings";
 import { isPredefined } from "/imports/api/groups/lib/isRole";
 import { ScssVars } from "/imports/ui/lib/scss-vars";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
-import {  rolesWith } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 import { GroupList } from "/imports/ui/components/groups/List";
 import { LoadingPage } from "/imports/ui/pages/loading";
