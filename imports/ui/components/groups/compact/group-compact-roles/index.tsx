@@ -6,7 +6,7 @@ import { useUserId } from "/imports/ui/hooks/react-meteor-data";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { cx } from "/imports/utils/cx";
 import { isParticipant, isPredefined } from "/imports/api/groups/lib/isRole";
-import { predefinedRole } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 import { RoleIcon } from "/imports/ui/components/RoleIcon";
 
@@ -46,31 +46,27 @@ export function GroupCompactRoles({ group }: Props) {
   return (
     <div className="group-compact-roles col">
       {!isLoading() &&
-        regionRoles
-          .filter((regionRole) =>
-            group.roles.some((r) => r.id === regionRole.id && isPredefined(r)),
-          )
-          .map((regionRole) => {
-            const role = predefinedRole(regionRole.id);
+        rolesWith(regionRoles, (regionRole) =>
+          group.roles.some((r) => r.id === regionRole.id && isPredefined(r)),
+        ).map((role) => {
+          const numberOf = group.membersWithRole(role).length;
 
-            const numberOf = group.membersWithRole(role).length;
-
-            return (
-              <div
-                key={role.id}
-                className={cx("group-compact-role", roleStateClass(role))}
-                data-bs-title={roleStateTooltip(role, numberOf)}
-              >
-                <RoleIcon role={role} regionRoles={regionRoles} />
-                {isParticipant(role) && (
-                  <>
-                    &nbsp;
-                    {numberOf}
-                  </>
-                )}
-              </div>
-            );
-          })}
+          return (
+            <div
+              key={role.id}
+              className={cx("group-compact-role", roleStateClass(role))}
+              data-bs-title={roleStateTooltip(role, numberOf)}
+            >
+              <RoleIcon role={role} regionRoles={regionRoles} />
+              {isParticipant(role) && (
+                <>
+                  &nbsp;
+                  {numberOf}
+                </>
+              )}
+            </div>
+          );
+        })}
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { useDetails } from "/imports/api/groups/publications";
 import { type GroupRole, type GroupModel } from "/imports/api/groups/groups";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
+import { rolesWith } from "/imports/api/groups/lib/Role";
 
 import { GeneralGroupDiscussion } from "/imports/ui/components/groups/discussion/general-group-discussion";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
@@ -21,9 +21,12 @@ export interface Props {
 }
 
 function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
+  const [isRegionRolesLoading, regionRoles] = useRegionRoles(group?.region);
+
   const user = useUser();
 
   if (
+    isRegionRolesLoading() ||
     !group ||
     // Only available for signed in users
     !user
@@ -31,15 +34,19 @@ function useAvailableRoleChats(group: GroupModel | undefined): GroupRole[] {
     return [];
   }
 
-  const rolesWithChatEnabled: GroupRole[] = [SystemRoles.Team];
+  const rolesWithChatEnabled: GroupRole[] = rolesWith(regionRoles, (r) => r.behavior.hasChat);
+
+  const rolesThatCanAccessAllChats = rolesWith(regionRoles, (r) => r.permissions?.accessAllChats);
 
   const availableRoleChats = group.roles.filter((groupRole) =>
     rolesWithChatEnabled.some(
       (role) =>
-        // The chat needs to be enabledfor the specific role
+        // The chat needs to be enabled for the specific role
         isSameRole(groupRole, role) &&
-        // The user needs the specific role, unless they have the team role and should have access to all role chats.
-        (group.userHasRole(user._id, role) || group.userHasRole(user._id, SystemRoles.Team)),
+        // The user needs the specific role,
+        (group.userHasRole(user._id, role) ||
+          // unless they have a role with the `accessAllChats` permission and should have access to all role chats within a group.
+          rolesThatCanAccessAllChats.some((regionRole) => group.userHasRole(user._id, regionRole))),
     ),
   );
   return availableRoleChats;

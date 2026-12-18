@@ -91,11 +91,11 @@ export function EventParticipants({ event }: Props) {
   }
 
   function canNotifyAll() {
-    if (!((event.participants?.length || 0) > 1)) {
+    if (!event.participants?.length) {
       return false;
     }
 
-    return !!(user && event.editableBy(user));
+    return !!user && event.editableBy(user);
   }
 
   function sendMessageAttr(): Omit<SendMessageProps, "recipientId"> {

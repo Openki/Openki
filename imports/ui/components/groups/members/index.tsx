@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 
-import { SystemRoles } from "/imports/api/groups/lib/Role";
 import { GroupModel } from "/imports/api/groups/groups";
 import { isParticipant } from "/imports/api/groups/lib/isRole";
+import * as GroupDiscussionUtils from "/imports/api/group-discussions/utils";
 
 import { Member } from "./member";
 import { Button, ButtonIcon } from "/imports/ui/components/Buttons";
+import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 
 import "./styles.scss";
 
@@ -18,6 +19,7 @@ function handleContactAllMembersClick() {
 export function Members({ group }: { group: GroupModel }) {
   const { t } = useTranslation();
   const user = useUser();
+  const [isRolesLoading, regionRoles] = useRegionRoles(group.region);
 
   const increaseBy = 10;
   const [membersDisplayLimit, setMembersDisplayLimit] = useState(increaseBy);
@@ -29,14 +31,11 @@ export function Members({ group }: { group: GroupModel }) {
     return group.members.length;
   }
   function canNotifyAll() {
-    if (user?.hasPrivilege("admin")) {
-      return true;
+    if (isRolesLoading()) {
+      return false;
     }
 
-    return !!(
-      group?.userHasRole(user?._id, SystemRoles.Team) ||
-      user?.organizations.some((g) => group?.teamOrganizations.includes(g))
-    );
+    return GroupDiscussionUtils.canNotifyAll(user, regionRoles, group);
   }
   function sortedMembers() {
     if (!group) {

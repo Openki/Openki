@@ -4,6 +4,7 @@ describe("Organization edit", () => {
       cy.visitOpenki("/organization/fd3a8d98d4", { username: "Seee" });
 
       cy.get("#group-edit-title").type("Gewaltfreihe Kommunikation lernen");
+      cy.get("#groups-edit-role-templates-custom").click();
       cy.get("#group-edit-role-select").type("mentor{enter}");
       cy.get("#groups-edit-save").click();
       cy.get(".alert-success").should("be.visible");
@@ -30,6 +31,7 @@ describe("Organization edit", () => {
       cy.get("#group-edit-title").type("Konfliktkommunikation");
       cy.get('#maincontent label[for="group-edit-internal"]').click();
       cy.get("#group-edit-internal").check();
+      cy.get("#groups-edit-role-templates-custom").click();
       cy.get("#group-edit-role-select").type("host{enter}");
       cy.get(".introduction button:first-of-type").click();
       cy.get("#groups-edit-add-categories").click();

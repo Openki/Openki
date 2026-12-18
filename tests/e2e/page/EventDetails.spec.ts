@@ -14,6 +14,20 @@ describe("event details page", () => {
     cy.get(".alert-success").should("be.visible");
   });
 
+  it("should subscribe user on rsvp when setting behavior.subscription.onRsvp is set", () => {
+    cy.visitOpenki("/event/659dd4b27a", { username: "KGut" });
+
+    cy.get("#register-panel-reserve").click();
+    cy.get("#events-display-registration").click();
+    cy.get(".bg-user").should("be.visible");
+    cy.visit("/group/e49ed1ce5d/walliserdutsch-lernen");
+    cy.get("#subscribe .btn-user").should("be.visible");
+    cy.get("#subscribe button.btn-sm").click();
+    cy.visit("/event/659dd4b27a");
+    cy.get("#unregister-panel-withdraw").click();
+    cy.get("#event-details-unregister-withdraw").click();
+  });
+
   // https://gitlab.com/Openki/Openki/-/issues/2228
   it("should display not found page for not existing events", () => {
     cy.visitOpenki("/event/not-exists", { username: "Seee" });

@@ -1,4 +1,3 @@
-import { SystemRoles } from "../../imports/api/groups/lib/Role";
 import {
   expectNoDataReturnedFromPublication,
   expectPublicationReturnsData,
@@ -6,8 +5,8 @@ import {
 
 describe("GroupChatMessages", () => {
   describe("publication", () => {
-    const groupId = "5dbf3bec62"; // "Elektronik" group in "Testistan" region
-    const roleId = SystemRoles.Team.id;
+    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning" region
+    const roleId = "team";
 
     const defaultArgs = {
       publication: "groupChatMessages",
@@ -43,8 +42,8 @@ describe("GroupChatMessages", () => {
   const methodName = "groupChatMessages.send";
 
   describe(`method ${methodName}`, () => {
-    const groupId = "c294d35055"; // Group "Deutschkurs" in region "Testistan"
-    const roleId = SystemRoles.Team.id;
+    const groupId = "c294d35055"; // Group "Deutschkurs" in region "Learning"
+    const roleId = "team";
 
     before(() => {
       // Reset the group messages before each test so we have a consistent state.
@@ -57,8 +56,8 @@ describe("GroupChatMessages", () => {
 
         // The arguments have to be statically duplicated inside the before() hook
         // because this function is executed separately without access to the parent scopes.
-        // "c294d35055" = groupId for "Deutschkurs" in region "Testistan"
-        // "team" = SystemRoles.Team.id
+        // "c294d35055" = groupId for "Deutschkurs" in region "Learning"
+        // "team" = roleId for the chat role
         const response = await fetch(`/_test_only/group-chat-messages/reset/c294d35055/team`, {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -114,7 +113,10 @@ describe("GroupChatMessages", () => {
       const userId = "52d13ca83a"; // Group member "Etha Eis"
 
       // Ensure user is not part of the team
-      cy.callMethodAndIgnoreErrors("groups.removeMemberFromTeam", groupId, userId);
+      cy.callMethodAndIgnoreErrors("groups.removeMemberFromRole", groupId, userId, {
+        id: "team",
+        type: "predefined",
+      });
 
       // Should not allow sending messages when there is only one team member.
       cy.expectCallMethodThrowsError(methodName, {
@@ -124,7 +126,10 @@ describe("GroupChatMessages", () => {
       });
 
       // Make group member "Etha Eis" into a team member
-      cy.callMethodAsync("groups.addMemberToTeam", groupId, userId);
+      cy.callMethodAsync("groups.addMemberToRole", groupId, userId, {
+        id: "team",
+        type: "predefined",
+      });
 
       // Now we can send messages as expected because there are two team members
       cy.callMethodAsync(methodName, {
@@ -145,7 +150,7 @@ describe("GroupChatMessages", () => {
   });
 
   describe("UI", () => {
-    const groupId = "5dbf3bec62"; // "Elektronik" group in "Testistan" region
+    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning" region
 
     beforeEach(() => {
       // For some reason, calling cy.visitOpenki() with a username doesn't work reliably

@@ -31,9 +31,7 @@ import { PublicSettings } from "/imports/utils/PublicSettings";
 import { Venues } from "../venues/venues";
 import { UserModel } from "../users/users";
 import { GeodataPattern } from "/imports/api/Geodata";
-import { subscribeToRole } from "/imports/api/groups/methods";
-import { SystemRoles } from "/imports/api/groups/lib/Role";
-import { isParticipant } from "/imports/api/groups/lib/isRole";
+import { subscribeOnRsvp } from "/imports/api/groups/methods";
 
 /**
  * @param updateOptions What should be updated
@@ -571,11 +569,7 @@ export const addParticipant = ServerMethod(
       return;
     }
 
-    // Check whether the "participant" role is enabled for this group and whether
-    // the user is not yet enrolled as a participant.
-    if (group.roles.some(isParticipant) && !group.userHasRole(user._id, SystemRoles.Participant)) {
-      await subscribeToRole(group._id, SystemRoles.Participant);
-    }
+    await subscribeOnRsvp(group, user._id);
 
     await groupNextEventDenormalizer.updateNextEvent(event.groupId);
   },

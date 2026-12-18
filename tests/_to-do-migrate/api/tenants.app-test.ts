@@ -12,7 +12,7 @@ if (Meteor.isClient) {
       it("should allow tenant admins to add member", async function () {
         this.timeout(5000);
 
-        const tenantId = "03396e52b5"; // Kopf
+        const tenantId = "a609f447ba"; // Kopf
 
         (await MeteorAsync.subscribe("userSearch", "Regula")).stop(); // load user from server
         const userId = Users.findOne({ username: "Regula" })?._id as string;
@@ -35,7 +35,7 @@ if (Meteor.isClient) {
       it("should allow tenant admins to remove member", async function () {
         this.timeout(5000);
 
-        const tenantId = "03396e52b5"; // Kopf
+        const tenantId = "a609f447ba"; // Kopf
 
         (await MeteorAsync.subscribe("userSearch", "Regula")).stop(); // load user from server
         const userId = Users.findOne({ username: "Regula" })?._id as string;
@@ -58,7 +58,7 @@ if (Meteor.isClient) {
       it("should not allow normal users to add member", async function () {
         this.timeout(5000);
 
-        const tenantId = "03396e52b5"; // Kopf
+        const tenantId = "a609f447ba"; // Kopf
 
         (await MeteorAsync.subscribe("userSearch", "Regula")).stop(); // load user from server
         const userId = Users.findOne({ username: "Regula" })?._id as string;

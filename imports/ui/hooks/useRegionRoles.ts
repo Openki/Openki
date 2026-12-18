@@ -4,12 +4,12 @@ import { RegionEntity } from "../../api/regions/regions";
 import { RoleEntity } from "../../utils/PublicSettings";
 
 /** Load the region roles on the client side. */
-export function useRegionRoles(regionId: RegionEntity["_id"]) {
-  const [isLoading, region] = useDetails(regionId);
+export function useRegionRoles(regionId: RegionEntity["_id"] | undefined) {
+  const [isLoading, region] = useDetails({ when: !!regionId }, regionId);
 
   let roles: RoleEntity[] = [];
 
-  if (isLoading()) {
+  if (isLoading() || !regionId) {
     return [isLoading, roles, region] as const;
   }
 

@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import * as Alert from "/imports/api/alerts/alert";
 import { GroupMember, GroupModel, GroupRole } from "/imports/api/groups/groups";
 import {
-  addMemberToTeam,
-  removeMemberFromTeam,
+  addMemberToRole,
+  removeMemberFromRole,
   updateMemberMessage,
 } from "/imports/api/groups/methods";
 import { RoleType } from "/imports/api/groups/lib/Role";
@@ -14,13 +14,14 @@ import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { cx } from "/imports/utils/cx";
 import { useRoleDisplay } from "/imports/utils/getRoleDisplay";
 import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
-import { isParticipant, isTeam } from "/imports/api/groups/lib/isRole";
-import { canAddToTeam, canRemoveFromTeam } from "/imports/api/groups/lib/teamPermissions";
+import { isCustom, isParticipant, isPredefined } from "/imports/api/groups/lib/isRole";
+import { canAddToRole, canRemoveFromRole } from "/imports/api/groups/lib/rolePermissions";
+import { RoleEntityDefault } from "/imports/utils/PublicSettings";
 
 import { ProfileLink } from "/imports/ui/components/profile-link";
 import { Contribution } from "../../../Contribution";
 import { ParticipantContact } from "/imports/ui/components/participant/contact";
-import { RemoveFromTeamDropdown } from "../remove-from-team-dropdown";
+import { RemoveFromRoleDropdown } from "../remove-from-team-dropdown";
 import { Editable } from "/imports/ui/components/editable";
 import { RoleIcon } from "/imports/ui/components/RoleIcon";
 import { Button } from "/imports/ui/components/Buttons";
@@ -52,7 +53,10 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
   function isProposalRole(role: GroupRole) {
     switch (role.type) {
       case RoleType.Predefined:
-        return Boolean(regionRoles.find((r) => r.id === role.id)?.proposal);
+        return (
+          regionRoles.find((r) => r.id === role.id)?.appearance.proposal ??
+          RoleEntityDefault.appearance.proposal
+        );
 
       case RoleType.Custom:
         return true;
@@ -63,7 +67,10 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
   }
 
   return (
-    <div className={cx("group-member", memberIsCurrentUser && "bg-user")}>
+    <div
+      className={cx("group-member", memberIsCurrentUser && "bg-user")}
+      data-test={`group-member-${member.user}`}
+    >
       <div className="d-flex flex-wrap align-items-center">
         <div className="me-1">
           <ProfileLink userId={member.user} />
@@ -80,34 +87,53 @@ export function Member({ member, group }: { member: GroupMember; group: GroupMod
         )}
         <ParticipantContact participant={member.user} group={group} />
         <div className="ms-auto d-flex flex-wrap align-items-center gap-1">
-          {!isRolesLoading() &&
-            memberRoles.map((role) => (
-              <div
-                key={`${role.id}${role.type}`}
-                className={cx("group-member-role", isProposalRole(role) && "is-proposal")}
-              >
-                <span className="group-member-role-text">
-                  <RoleIcon role={role} regionRoles={regionRoles} />{" "}
-                  <span className="role-short">{roleShort(role)}</span>
-                </span>{" "}
-                {isTeam(role) && canRemoveFromTeam(currentUser, group, member.user) && (
-                  <RemoveFromTeamDropdown
-                    member={member}
-                    onClick={() => removeMemberFromTeam(group._id, member.user)}
-                  />
-                )}
-              </div>
-            ))}
-          {canAddToTeam(currentUser, group, member.user) && (
-            <Button
-              id={`group-member-${member.user}-add-to-team-btn`}
-              className="btn-sm btn-add add-to-team-btn"
-              data-bs-title={t("group.roles.maketeam", "Add to team")}
-              onClick={() => addMemberToTeam(group._id, member.user)}
-            >
-              <i className={cx("fa-solid fa-plus", member.user)} />{" "}
-              <i className="fa-solid fa-bullhorn fa-fw" />
-            </Button>
+          {!isRolesLoading() && (
+            <>
+              {memberRoles.map((role) => (
+                <div
+                  key={`${role.id}${role.type}`}
+                  className={cx("group-member-role", isProposalRole(role) && "is-proposal")}
+                >
+                  <span className="group-member-role-text">
+                    <RoleIcon role={role} regionRoles={regionRoles} />{" "}
+                    <span className="role-short">{roleShort(role)}</span>
+                  </span>{" "}
+                  {canRemoveFromRole(regionRoles, currentUser, group, role, member.user) && (
+                    <RemoveFromRoleDropdown
+                      regionRoles={regionRoles}
+                      role={role}
+                      member={member}
+                      onClick={() =>
+                        removeMemberFromRole(group._id, member.user, {
+                          id: role.id,
+                          type: role.type,
+                        })
+                      }
+                    />
+                  )}
+                </div>
+              ))}
+              {group.roles.map(
+                (role) =>
+                  canAddToRole(regionRoles, currentUser, group, role, member.user) && (
+                    <Button
+                      key={`${role.id}${role.type}-add`}
+                      id={`group-member-${member.user}-add-to-${role.id}-${role.type}-btn`}
+                      className="btn-sm btn-add add-to-role-btn"
+                      data-bs-title={t("group.roles.maketeam", "Add as {ROLE}", {
+                        ROLE: roleShort(role),
+                      })}
+                      onClick={() =>
+                        addMemberToRole(group._id, member.user, { id: role.id, type: role.type })
+                      }
+                    >
+                      <i className={cx("fa-solid fa-plus", member.user)} />{" "}
+                      {isPredefined(role) && <RoleIcon regionRoles={regionRoles} role={role} />}
+                      {isCustom(role) && roleShort(role)}
+                    </Button>
+                  ),
+              )}
+            </>
           )}
         </div>
       </div>

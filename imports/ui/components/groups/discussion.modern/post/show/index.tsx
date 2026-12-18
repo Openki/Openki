@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-import { Groups } from "/imports/api/groups/groups";
 import { GroupDiscussionEntity } from "/imports/api/group-discussions/group-discussions";
 import * as GroupDiscussionsMethods from "/imports/api/group-discussions/methods";
 import * as Alert from "/imports/api/alerts/alert";
 
 import * as GroupDiscussionUtils from "/imports/api/group-discussions/utils";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
+import { useRegionRoles } from "/imports/ui/hooks/useRegionRoles";
 import { cx } from "/imports/utils/cx";
 
 import { DiscussionProfileIcon } from "../profile-icon";
@@ -15,6 +15,7 @@ import { RemoveDropdown } from "./remove-dropdown";
 import { UserName } from "/imports/ui/components/UserName";
 import { routerAutoscroll } from "/imports/ui/lib/router-autoscroll";
 import { isNewPost, NewPost } from "../../new-post";
+import { useDetails } from "/imports/api/groups/publications";
 
 export interface Props {
   post: GroupDiscussionEntity | NewPost;
@@ -26,15 +27,21 @@ export function Show({ post, onEdit }: Props) {
   const user = useUser();
   const { t } = useTranslation();
 
+  const [isGroupLoading, group] = useDetails({ when: !!post.groupId }, post.groupId);
+  const [isRolesLoading, regionRoles] = useRegionRoles(group?.region);
+
   function canEdit() {
     return GroupDiscussionUtils.canEditPost(user ?? undefined, post);
   }
   function canDelete() {
-    const group = Groups.findOne(post.groupId);
+    if (isGroupLoading() || isRolesLoading()) {
+      return false;
+    }
+
     if (!group) {
       throw new Error("Unexpected falsy: group");
     }
-    return GroupDiscussionUtils.canDeletePost(user ?? undefined, group, post);
+    return GroupDiscussionUtils.canDeletePost(user ?? undefined, regionRoles, group, post);
   }
   const hasBeenEdited =
     !isNewPost(post) && post.time_updated.getTime() > post.time_created.getTime();
@@ -51,12 +58,17 @@ export function Show({ post, onEdit }: Props) {
   return isNewPost(post) ? (
     post.parentId ? (
       <div className="list-group-item ps-5">
-        <button type="button" className="btn btn-secondary" onClick={onEdit}>
+        <button id="discussion-reply" type="button" className="btn btn-secondary" onClick={onEdit}>
           {t("group.discussion.comment_answer", "Reply")}
         </button>
       </div>
     ) : (
-      <button type="button" className="btn btn-secondary mb-3" onClick={onEdit}>
+      <button
+        id="discussion-write-comment"
+        type="button"
+        className="btn btn-secondary mb-3"
+        onClick={onEdit}
+      >
         {t("group.discussion.write_comment", "Write a comment")}
       </button>
     )

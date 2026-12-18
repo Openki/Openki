@@ -42,7 +42,7 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
         ),
     ) || [];
 
-  function isTeam(id: string) {
+  function isTeamOrganization(id: string) {
     return event.editors.includes(id);
   }
   function isReadonly(id: string) {
@@ -50,10 +50,10 @@ function EventOrganizationsList({ event }: { event: EventModel }) {
   }
 
   const organizations = visibleOrganizations
-    .filter((o) => !isTeam(o))
+    .filter((o) => !isTeamOrganization(o))
     .map((o) => ({ id: o, readonly: isReadonly(o) }));
   const teamOrganizations = visibleOrganizations
-    .filter(isTeam)
+    .filter(isTeamOrganization)
     .map((o) => ({ id: o, readonly: isReadonly(o) }));
   const organizationsToAdd = (user && difference(user.organizations, visibleOrganizations)) || [];
 

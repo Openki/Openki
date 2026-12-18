@@ -1,4 +1,6 @@
 export interface FixtureGroup {
+  /** Static id. Defaults to a hash of name and description when omitted. */
+  _id?: string;
   name: string;
   categories?: string[];
   tags: string[];
@@ -6,6 +8,7 @@ export interface FixtureGroup {
   teamOrganizations?: string[];
   createdby: string;
   description: string;
+  image?: string;
   roles: string[];
   members: {
     user: string;
@@ -52,7 +55,7 @@ export const groups = [
       { user: "Seee", roles: ["participant"] },
       { user: "Chnöde", roles: ["participant"] },
     ],
-    region: "Testistan",
+    region: "Learning",
   },
   {
     name: "Garten",
@@ -607,7 +610,7 @@ export const groups = [
       { user: "FeeLingen", roles: ["team", "participant"] },
       { user: "Crosleen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Aikido",
@@ -622,7 +625,7 @@ export const groups = [
       { user: "Seeeen", roles: ["participant"] },
       { user: "Chnödeen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Garden",
@@ -645,7 +648,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "WAvegetarianen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Game Design with Unity",
@@ -656,7 +659,7 @@ export const groups = [
       "I could give you a profound introduction in the conception, design and the technical Realisation of a Game. The course would start with the development of your idea go on with the planing of the mechanical system and at the end the realization of the final version of your game. You also get a short introduction into those themes: <ul> <li>game theory  <li>game idea <li>game mechanic <li>Storytelling <li>Concept Art <li>game character developing <li>draw and image editing with photoshop <li>Usability <li>Prototyping and Gamedesign with Unity Gameengine <li>Leveldesign <li>3D-Modelling and -Animation with Blender <li>Programming with JavaScript and C-Sharp <li>Sound-Design with Audacity <li>Polishing </ul> ",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Seeeen", roles: ["team", "mentor"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "noncommercial Commons-based peer production",
@@ -667,7 +670,7 @@ export const groups = [
       '"Commons are collaborative formal or informal Governance-Systems, to use as a collective, resources." <a href="http://en.wikipedia.org/wiki/Commons"> what are commons? </a> <br> Would be interesting to talk about noncommercial <i> Commons-based peer production </i> and even better try to realize in practice a bigger project (for example a vegetable garden) (That would be on a long-term basis, with a lot of responsibility)',
     roles: ["team", "participant"],
     members: [{ user: "Dr Greenthumben", roles: ["participant"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Web-Design with HTML und Phyton/PHP",
@@ -684,7 +687,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "gregen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Elektronics",
@@ -700,7 +703,7 @@ export const groups = [
       { user: "IvanZen", roles: ["participant"] },
       { user: "Barbie92en", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Ubuntu for Mac (dual-Boot)",
@@ -715,7 +718,7 @@ export const groups = [
       { user: "Mike_85en", roles: ["participant"] },
       { user: "IvanZen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Patching up Clothes-Afternoon",
@@ -727,7 +730,7 @@ export const groups = [
       " I have a big box full of old clothes I should patch (some of them since long long time): Zipper, big rifts, holes etc. I think fixing those together with others would be more fun and maybe there is some expert around who helps us out. The patching should be done good so its not gonna bust again so soon.",
     roles: ["team", "participant", "mentor", "host"],
     members: [{ user: "Sandroen", roles: ["team", "host"] }],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Different accents",
@@ -743,7 +746,7 @@ export const groups = [
       { user: "WAvegetarianen", roles: ["participant", "team"] },
       { user: "Sandroen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "to brew beer",
@@ -762,7 +765,7 @@ export const groups = [
       { user: "Laraen", roles: ["participant"] },
       { user: "Duen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Crypto Party",
@@ -780,7 +783,7 @@ export const groups = [
       { user: "c⃠en", roles: ["team"] },
       { user: "!!!⃤en", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Open Lab",
@@ -798,7 +801,7 @@ export const groups = [
       { user: "Barbie92en", roles: ["participant"] },
       { user: "c⃠en", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "German Class for everybody",
@@ -834,7 +837,7 @@ export const groups = [
       { user: "KGuten", roles: ["mentor"] },
       { user: "ASZ - Bildung für alleen", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Deutsch Kurs",
@@ -879,7 +882,7 @@ export const groups = [
       { user: "Felice Friedten", roles: ["mentor"] },
       { user: "Illa Iseren", roles: ["mentor"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "German workshop",
@@ -905,7 +908,7 @@ export const groups = [
       { user: "Lucyen", roles: ["participant"] },
       { user: "SeulSoulen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Yodeling!",
@@ -919,7 +922,7 @@ export const groups = [
       { user: "Sandraen", roles: ["participant"] },
       { user: "HertsPflaschteren", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "First-Aid Course",
@@ -949,7 +952,7 @@ export const groups = [
       { user: "Tungen", roles: ["participant"] },
       { user: "Flumsien", roles: ["host"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Build your mobile Soundsystem",
@@ -965,7 +968,7 @@ export const groups = [
       { user: "Babarootsen", roles: ["participant"] },
       { user: "sexyanarchgirlen", roles: ["participant"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "International Cookin Course",
@@ -982,7 +985,7 @@ export const groups = [
       { user: "sexyanarchgirlen", roles: ["participant", "mentor"] },
       { user: "Figgdien", roles: ["participant", "mentor"] },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Weekly meeting",
@@ -1001,7 +1004,7 @@ export const groups = [
         user: "fred",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Vokü",
@@ -1020,7 +1023,7 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
   {
     name: "Sunnday-Cinema",
@@ -1038,9 +1041,9 @@ export const groups = [
         user: "greg",
       },
     ],
-    region: "Englistan",
+    region: "Tenants",
   },
-  // ---------------------------- Projectistan ----------------------------------
+  // ------------------------------ Projects ------------------------------------
   {
     name: "Rooftop Hydro Garden Collective",
     categories: ["handicraft", "gardening"],
@@ -1061,7 +1064,7 @@ export const groups = [
       { user: "RootSignal", roles: ["participant"] },
       { user: "LeafPulse", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Neighborhood Documentary Film Crew",
@@ -1080,7 +1083,7 @@ export const groups = [
       { user: "StreetVoice", roles: ["participant"] },
       { user: "MonoFrame", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Open Source Fitness Tracker",
@@ -1102,7 +1105,7 @@ export const groups = [
       { user: "RunPixel", roles: ["participant"] },
       { user: "OpenStride", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Experimental Noise Orchestra",
@@ -1119,7 +1122,7 @@ export const groups = [
       { user: "DroneSignal", roles: ["participant"] },
       { user: "EchoStorm", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Tiny House Build Weekend",
@@ -1144,7 +1147,7 @@ export const groups = [
       { user: "FrameStone", roles: ["participant"] },
       { user: "CedarCloud", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Analog Street Photography Archive",
@@ -1161,7 +1164,7 @@ export const groups = [
       { user: "FrameRiver", roles: ["participant"] },
       { user: "UrbanGlow", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Bread Oven Project",
@@ -1180,7 +1183,7 @@ export const groups = [
       { user: "RyeSignal", roles: ["participant"] },
       { user: "GoldenLoaf", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "DIY Telescope Construction Lab",
@@ -1200,7 +1203,7 @@ export const groups = [
       { user: "OrbitGlass", roles: ["builder"] },
       { user: "NightSky", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Collaborative Fantasy Worldbuilding",
@@ -1219,7 +1222,7 @@ export const groups = [
       { user: "CrystalQuill", roles: ["participant"] },
       { user: "AshTemple", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Urban River Cleanup Missions",
@@ -1238,7 +1241,7 @@ export const groups = [
       { user: "StoneLake", roles: ["participant"] },
       { user: "ForestRain", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Open Air Cinema Bicycle Tour",
@@ -1255,7 +1258,7 @@ export const groups = [
       { user: "NightProjector", roles: ["participant"] },
       { user: "BikeFrame", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Interactive Escape Room Builders",
@@ -1281,7 +1284,7 @@ export const groups = [
       { user: "CodeRoom", roles: ["participant"] },
       { user: "HiddenMap", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Public Choir and Street Concerts",
@@ -1300,7 +1303,7 @@ export const groups = [
       { user: "CloudSinger", roles: ["participant"] },
       { user: "GoldenMelody", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "DIY Smart Mirror Workshop",
@@ -1316,7 +1319,7 @@ export const groups = [
       { user: "GlassFrame", roles: ["builder"] },
       { user: "LightPixel", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Collaborative Mushroom Farming",
@@ -1333,7 +1336,7 @@ export const groups = [
       { user: "ForestSpore", roles: ["participant"] },
       { user: "FungiLight", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Mechanical Keyboard Build Nights",
@@ -1351,7 +1354,7 @@ export const groups = [
       { user: "CapsStorm", roles: ["participant"] },
       { user: "SilentBoard", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Mountain Trail Restoration Team",
@@ -1368,7 +1371,7 @@ export const groups = [
       { user: "PineRiver", roles: ["participant"] },
       { user: "TrailCloud", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Retro Computer Restoration Garage",
@@ -1386,7 +1389,7 @@ export const groups = [
       { user: "PixelDisk", roles: ["participant"] },
       { user: "KernelDust", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Martial Arts Exchange",
@@ -1404,7 +1407,7 @@ export const groups = [
       { user: "IronWave", roles: ["participant"] },
       { user: "SwiftLeaf", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Science Festival Installation Builders",
@@ -1416,9 +1419,14 @@ export const groups = [
       "This project focuses on designing large-scale interactive science installations for a public science festival in Projectistan. Instead of traditional classroom demonstrations, we want to build playful physical experiences that allow visitors to interact directly with scientific principles.\n\nPlanned installations include giant resonance pendulums, laser mazes, magnetic levitation sculptures, fluid dynamics experiments, sound tunnels, and solar-powered kinetic artworks. Every installation should combine scientific accuracy with artistic presentation so that visitors feel invited to explore and experiment.\n\nParticipants can contribute in many different ways. Some members focus on engineering, fabrication, electronics, coding, and structural design while others organize logistics, educational storytelling, documentation, or public outreach. We especially welcome people interested in visual design and creative communication because we want the festival to feel exciting rather than academic.\n\nThe team also plans to publish detailed open-source construction plans and educational guides online so schools and community organizations across Projectistan can reproduce or adapt the installations after the festival ends.",
     roles: ["team", "participant", "researcher", "builder", "organizer"],
     members: [
-      { user: "QuantumKite", roles: ["team", "organizer"] },
+      { user: "QuantumKite", roles: ["team"] },
+      {
+        user: "PrismWillow",
+        roles: ["team", "builder"],
+      },
+      { user: "FluxPetal", roles: ["team"] },
       { user: "LaserWave", roles: ["researcher"] },
-      { user: "KineticDust", roles: ["builder"] },
+      { user: "KineticDust", roles: ["builder"], comment: "I can weld the pendulum frames." },
       { user: "PhotonTrail", roles: ["participant"] },
       { user: "GravityLeaf", roles: ["participant"] },
       { user: "NovaSpark", roles: ["participant"] },
@@ -1427,7 +1435,7 @@ export const groups = [
       { user: "BlueMagnet", roles: ["participant"] },
       { user: "EchoScience", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Pottery Studio",
@@ -1444,7 +1452,7 @@ export const groups = [
       { user: "KilnDream", roles: ["participant"] },
       { user: "MudShape", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Skate Ramp Build",
@@ -1461,7 +1469,7 @@ export const groups = [
       { user: "ConcreteSky", roles: ["participant"] },
       { user: "FlipRail", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Public Astronomy Rooftop Nights",
@@ -1473,7 +1481,7 @@ export const groups = [
       "Weekly rooftop telescope gatherings with astrophotography, sky mapping, and collaborative observation sessions.",
     roles: ["team", "participant", "guide"],
     members: [],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Underground Zine Publishing Collective",
@@ -1491,7 +1499,7 @@ export const groups = [
       { user: "NightCopy", roles: ["participant"] },
       { user: "StreetPages", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Urban Beekeeping Initiative",
@@ -1507,7 +1515,7 @@ export const groups = [
       { user: "BeeCloud", roles: ["participant"] },
       { user: "HiveSignal", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Puzzle Hunt League",
@@ -1526,7 +1534,7 @@ export const groups = [
       { user: "MazeEcho", roles: ["participant"] },
       { user: "RiddleCloud", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Collaborative Audio Drama Project",
@@ -1544,7 +1552,7 @@ export const groups = [
       { user: "SignalActor", roles: ["participant"] },
       { user: "GalaxyNoise", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Portable Solar Charging Bench",
@@ -1561,7 +1569,7 @@ export const groups = [
       { user: "SunTrail", roles: ["participant"] },
       { user: "EcoSpark", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Community Bicycle Touring Group",
@@ -1579,7 +1587,7 @@ export const groups = [
       { user: "RiverBike", roles: ["participant"] },
       { user: "OpenRoad", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Experimental Tea Fermentation Lab",
@@ -1595,7 +1603,7 @@ export const groups = [
       { user: "MintSteam", roles: ["participant"] },
       { user: "WildBerry", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
   },
   {
     name: "Collaborative Mathematics Puzzle Archive",
@@ -1616,6 +1624,390 @@ export const groups = [
       { user: "VectorStone", roles: ["participant"] },
       { user: "NumberRiver", roles: ["participant"] },
     ],
-    region: "Projectistan",
+    region: "Projects",
+  },
+  {
+    _id: "tKq7mZxWpR2vJhNds",
+    name: "About Learning",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p>The <b>Learning</b> region demonstrates how Openki can support self-organized learning groups, workshops and events throughout the year. People can propose learning activities, find mentors and venues, and organize themselves in groups.</p>
+
+<h4>Try it out</h4>
+<ul>
+  <li><b>Propose a workshop:</b> Create a learning activity and select the roles you need. Try the <a href="/frame/propose?region=9JyFCoKWkxnf8LWPh&amp;neededRoles=participant,mentor">embedded propose frame</a> for a simple role selection or <a href="/groups/propose?region=9JyFCoKWkxnf8LWPh">group proposals</a> to see how groups can define their own roles.</li>
+  <li><b>Find a group:</b> Explore <a href="/?region=9JyFCoKWkxnf8LWPh#:~:text=Looking%20for%20mentors">groups looking for mentors</a>.</li>
+  <li><b>Create a event:</b> See how groups can define their own roles with <a href="/groups/propose?region=9JyFCoKWkxnf8LWPh">group proposals</a>.</li>
+  <li><b>Explore the data:</b> Access the <a href="/api/0/json/groups?region=9JyFCoKWkxnf8LWPh">group list as JSON</a> for integration in other systems.</li>
+</ul>
+
+<h4>Featured features</h4>
+<ul>
+  <li><b>Mentor and host matching</b> – People can offer their support as mentors or hosts, while groups can make these needs visible.</li>
+  <li><b>Custom group roles</b> – Groups can define their own roles and responsibilities, adapting their structure to their needs.</li>
+  <li><b>Repeating events</b> – Create recurring events instead of entering every occurrence separately.</li>
+  <li><b>Calendar subscriptions</b> – Subscribe to event calendars from <a href="/profile#my-events">profile</a> and keep track of upcoming activities in any calendar app.</li>
+  <li><b>JSON API</b> – Read events, groups, venues and more as structured data through the <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a>.</li>
+</ul>
+
+<h4>Roles configuration</h4>
+<p>The Learning region defines four roles:</p>
+<ul>
+  <li><pre>participant</pre> – Default role for people joining a learning activity.</li>
+  <li><pre>mentor</pre> – People offering knowledge, guidance or teaching.</li>
+  <li><pre>host</pre> – People providing a venue or hosting an activity.</li>
+  <li><pre>team</pre> – Coordination team with additional communication and management capabilities.</li>
+</ul>
+
+<p>The coordination team has its own chat, receives notifications about group activity and can manage groups and discussions.</p>
+
+<p>Additionally, <pre>allowUserCustomRoleCreation: true</pre> allows groups to define their own roles and distribute responsibilities among members.</p>
+
+<p>See the <a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles documentation</a> for details.</p>
+
+<h4>Configuration</h4>
+<p>The region configuration combines the roles above with a dashboard that highlights:</p>
+<ul>
+  <li>Groups and events a user is involved in.</li>
+  <li>Recent group activities and upcoming events.</li>
+  <li>New learning proposals.</li>
+  <li>Groups looking for mentors or venues.</li>
+  <li>An interactive event map.</li>
+  <li>...</li>
+</ul>
+
+<p>The dashboard/landing page is highly customizable. Have a look at the <a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">settings page</a> to see what’s possible.</p>
+
+<h4>Further documentation</h4>
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles and permissions</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Learning">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team", "participant"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Learning",
+  },
+  {
+    _id: "bF3sLqYwCn8TjVmkA",
+    name: "About Tenants",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p>The <b>Tenants</b> region demonstrates how Openki can be used within an institution. A tenant provides a private organizational space where regions and their content are only visible to authenticated users with access.</p>
+
+<p>Regions can represent different departments, locations or activities within an institution. This makes Openki suitable as an internal platform for organizing events, coordinating activities and sharing information.</p>
+
+<h4>Try it out</h4>
+
+<p>The demo can be explored by logging in with the user <b>Kopf</b>.</p>
+
+<ul>
+  <li><b>Tenant overview:</b> Explore <a href="/tenant/a609f447ba?region=MPKEnGGC8T9XyCCRG">tenant management</a>, its regions and members, and how administrators can invite new users.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Tenant management and invitations</b> – Create a private space for an institution, manage administrators and members, and invite people by email or shareable invitation links. New users can create an account when joining.</li>
+  <li><b>Private regions</b> – Use regions as organizational units within a tenant. Each region can have its own settings, dashboard, roles and activities while remaining accessible only to tenant members.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Tenants example demonstrates three levels of organization:</p>
+
+<ul>
+  <li><b>Tenant:</b> The private environment for an institution, including membership and invitations.</li>
+  <li><b>Region:</b> An organizational unit within the tenant, with its own settings and dashboard.</li>
+  <li><b>Groups and events:</b> The activities organized by members within these regions.</li>
+</ul>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/tenants">Tenants – management and invitations</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Tenants">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team", "participant"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Tenants",
+  },
+  {
+    _id: "xD9pQrHnGw4ZcBtye",
+    name: "About Festival-Calendar",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p>The <b>Festival-Calendar</b> region demonstrates how Openki can be used as a flexible public event calendar. It supports different event formats, flexible registration options and multiple ways to present upcoming activities.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Explore the calendar:</b> Browse the <a href="/?region=J6GDhEEvdmdSMzPPF">Festival-Calendar region</a> and its event dashboard.</li>
+  <li><b>Create an event:</b> Try <a href="/events/create?region=J6GDhEEvdmdSMzPPF">creating a new event</a>.</li>
+  <li><b>Timeline view:</b> Explore the <a href="/kiosk/timetable/?region=J6GDhEEvdmdSMzPPF">timetable kiosk</a>, designed for displaying events in a chronological overview.</li>
+  <li><b>Event registration:</b> Open an event from the <a href="/calendar?region=J6GDhEEvdmdSMzPPF">calendar view</a> and try registering as a visitor, without creating an account.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Flexible calendar range</b> – Configure the calendar's starting date, for example to always show the current week.</li>
+  <li><b>Visitor registration</b> – Allow participants to register for events without creating an Openki account.</li>
+  <li><b>Flexible booking options</b> – Enable or disable registration, limit the number of available places, and allow bookings for multiple people.</li>
+  <li><b>Dashboard</b> – Combine recent activities, an interactive event map and upcoming events in one overview.</li>
+  <li><b>Timeline view</b> – Display events chronologically on shared screens, making it ideal for venues, public spaces and information displays.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Festival-Calendar region uses <b>calendarStartDate</b> to make the calendar open at the beginning of a specific week, which is useful for example for a festival.</p>
+
+<p>Its dashboard combines four modules:</p>
+
+<ul>
+  <li>Recent activities.</li>
+  <li>An interactive event map.</li>
+  <li>Events the current user has registered for.</li>
+  <li>Upcoming public events.</li>
+</ul>
+
+<p>The region uses the event and participant without groups and the role system.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Infoscreens and kiosk views</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk/Timetable">Timetable view</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Festival-Calendar%20(NHW)">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: [],
+    members: [],
+    region: "Festival-Calendar (NHW)",
+  },
+  {
+    _id: "hM6kSuJvPf5XaQzli",
+    name: "About Share-a-Skill Week",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p>The <b>Share-a-Skill Week</b> region demonstrates how Openki can bring a community-powered learning festival to life.</p>
+
+<p>People share their skills by proposing free workshops, while local venues offer spaces and an organizing team brings everything together into a public program. From the first proposals in spring to participant registration in late summer and the festival in autumn, Openki supports the entire journey – from collecting ideas to publishing and sharing the program across websites and information screens.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose an event:</b> Create a festival event using the <a href="/frame/propose?region=h4MnI3psRr8hSljk2&amp;setCreatorsRoles=team">embedded propose frame</a> eg. on a specific festival website. No participant or mentor selection is required.</li>
+  <li><b>Explore the program:</b> Browse the <a href="/frame/program/?region=h4MnI3psRr8hSljk2&amp;lg=de&amp;count=400&amp;control=1&amp;hideCategories=1&amp;itembg=ffffff00&amp;filterOrganizations=6rSMTsSmXAj9rdPF6,Y6N5ymAtT8iH9NG2B,dmwtkos4TWYJ4pzPs,ZjdbyN3iRCyQTDmTG,oAKa3Es5T8piWAENg,b5N3to7cQpZgbdgMn,nakdPuAv53ezjcthr,5MiKEfwC8fyQLuPkp,42bNNenBx2Jbobm9r,2RYY82cFigyLs6etP,3rLCvz8TFLCwwcreF,dxQTANZsF6koGxqCW,Qxdoq84bqbwG3qvZk,BGKaKo49RKgbeAsNt,QeppkGZxMmihjbhZf,yJBGGe8K4Pb9ZLEoX,rscJDvWpSdoFNecXJ,F9aByF9suBzKEw5Wp,xRu2dnHG97ABFErJo">festival program</a>.</li>
+  <li><b>View statistics:</b> Explore festival participation and activity through <a href="/stats?region=h4MnI3psRr8hSljk2">statistics</a>.</li>
+  <li><b>Venue information screens:</b> See how events can be displayed on <a href="/kiosk/events/?region=h4MnI3psRr8hSljk2&amp;venue=xQ9aGZdCZ5ssEcAgH">kiosk screens</a> for a specific venue, eg. can be placed in the entrance of a venue on a touch screen.</li>
+  <li><b>Mobile schedule:</b> Access the <a href="/api/0/xml/schedule?region=h4MnI3psRr8hSljk2&amp;limit=999">schedule XML</a> eg. with <a href="https://wilmer.gaa.st/main.php/giggity.html">Giggity</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Festival-specific language</b> – Customize the interface language and terminology. For example, use a dedicated <pre>de-zuerich-lernt</pre> language variant to reflect the identity and vocabulary of the festival.</li>
+  <li><b>Custom categories and fields</b> – Define festival-specific categories and collect additional information through custom fields on propose.</li>
+  <li><b>Custom communication</b> – Adapt instructions, notification messages, role descriptions and even email content to the festival's needs.</li>
+  <li><b>Simplified roles</b> – Restrict role selection to the coordination team instead of asking participants to choose between mentors and participants.</li>
+  <li><b>Single events</b> – Organize a festival as individual events without requiring long-term group structures.</li>
+  <li><b>Program integration</b> – Embed a filtered program view into an external website and choose the relevant time range.</li>
+  <li><b>Venue organizations and info screens</b> – Organizations can represent festival venues. Their events can be displayed on information screens directly at the respective locations.</li>
+  <li><b>Print-friendly descriptions</b> – Limit proposals description length to keep program texts concise and suitable for printed festival schedules.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Share-a-Skill Week region demonstrates several festival-specific settings:</p>
+
+<ul>
+  <li><pre>calendarStartDate</pre> – Start the calendar view shortly before the festival begins.</li>
+  <li><pre>singleEvents: true</pre> – Treat proposals as individual events rather than long-term groups.</li>
+  <li><pre>defaultTeamOrganizations</pre> – Automatically assign the festival organization to new proposals.</li>
+  <li><pre>allowUserCustomRoleCreation: false</pre> – Restrict custom role creation.</li>
+  <li>A customized dashboard highlighting new proposals, recent activities and upcoming events.</li>
+</ul>
+
+<p>The region also uses a predefined coordination team that get edit rights to all proposals through the <pre>defaultTeamOrganizations</pre> setting.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Categories">Category settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Infoscreens and kiosk views</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/schedule-xml">Schedule XML and Giggity integration</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Share-a-Skill%20Week%20(ZL)">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Share-a-Skill Week (ZL)",
+  },
+  {
+    _id: "wRn2BtCxKd8YqFsom",
+    name: "About Projects",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p>The <b>Projects</b> region demonstrates how Openki can support collaborative projects. People can contribute different skills, take on specific responsibilities and organize their work together.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose a project:</b> <a href="/groups/propose?region=5JyFCoKwkxnf8LWoh">Create a project</a> and explore the available roles.</li>
+  <li><b>Interactive screens:</b> Explore the <a href="/kiosk/dashboard/?region=5JyFCoKwkxnf8LWoh&amp;organization=326fa805ff">interactive dashboard</a> and the <a href="/kiosk/rummage/?region=5JyFCoKwkxnf8LWoh&amp;teamOrganization=cc1165e5ed&amp;linkedOrganizations=8ee1026b59,4154e3f1be">Rummage kiosk</a> for organizations.</li>
+  <li><b>Explore organizations:</b> <a href="/organization/create">Create an organization</a> and see how organizations can structure, coordinate and present projects. (Must be logged in)</li>
+  <li><b>Group chat:</b> Take a look at the <a href="/group/b60d87d88a/science-festival-installation-builders?region=5JyFCoKwkxnf8LWoh&amp;select=discussions">chat</a> to see how projects coordinate. (Must be logged in eg. as user "QuantumKite") Only member of a specific role (here team) can see the chat.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Configurable roles</b> – Define roles that reflect the different contributions needed in a project. This example includes facilitators, builders, researchers, editors and organizers.</li>
+  <li><b>Group templates</b> – When proposing a project, users choose the type of project (exhibition, research project, garden project, campaign or app development) and it starts with the matching roles.</li>
+  <li><b>Organizations</b> – Use organizations to structure projects, coordinate teams, categorize activities and add custom fields to project proposals.</li>
+  <li><b>Configurable dashboards</b> – Customize landing pages for regions and organizations by combining modules such as project lists, events and maps.</li>
+  <li><b>Interactive screens</b> – Make Openki accessible on shared touchscreens. The dashboard provides an overview, while Rummage offers an interactive way to discover and join projects.</li>
+</ul>
+
+<h4>Configuration</h4>
+
+<p>The Projects region demonstrates how roles can be customized, including their names, descriptions, icons and translations. Roles can be offered when proposing a project or used to find people with specific skills.</p>
+
+<p>Organizations provide an additional organizational layer. They can coordinate projects, manage members, define custom fields and have their own individually configured dashboard.</p>
+
+<p>Dashboards are assembled from configurable modules and queries. This allows each region or organization to present exactly the information relevant to its community.</p>
+
+<p>Interactive screens provide two additional ways to access this information:</p>
+
+<ul>
+  <li><b>Dashboard:</b> A touch-friendly overview of projects and activities.</li>
+  <li><b>Rummage:</b> An interactive discovery interface for browsing and joining projects.</li>
+</ul>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles and permissions</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Organization-Settings">Organization settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Dashboard-Settings">Dashboard settings</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk2">Interactive screens</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/kiosk/rummage">Rummage kiosk</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Projects">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team", "participant"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Projects",
+  },
+  {
+    _id: "qZ8mTvRc5XnWk2LbJ",
+    name: "About Selforganized Conference",
+    tags: [],
+    organizations: ["Openki"],
+    createdby: "Kopf",
+    description: `
+<p><b>Ideas in Motion – An Openki-powered Unconference</b></p>
+
+<p>The <b>Selforganized Conference</b> demonstrates how Openki can support an unconference where participants collaboratively create the program.</p>
+
+<p>Unlike a traditional BarCamp or Open Space, the process starts well before the conference. Participants can propose ideas, express interest, connect with others and start organizing sessions together. Happenings emerge collaboratively as people join proposals, take on organizational roles and agree on a time and place.</p>
+
+<p>The result is a living conference program shaped by its participants.</p>
+
+<h4>Try it out</h4>
+
+<ul>
+  <li><b>Propose a session:</b> Create a new proposal using the <a href="/frame/propose?region=SoC7nfpk9QmWd2xrq">embedded propose frame</a>.</li>
+  <li><b>Explore proposals:</b> Browse the <a href="/frame/grouplist?region=SoC7nfpk9QmWd2xrq">embedded group list</a> to discover ideas and find sessions to join.</li>
+  <li><b>Explore the calendar:</b> Integrate the <a href="/frame/calendar?region=SoC7nfpk9QmWd2xrq">calendar view</a> into a conference website.</li>
+  <li><b>Conference timetable:</b> Display the <a href="/kiosk/timetable?region=SoC7nfpk9QmWd2xrq">interactive timetable</a> to help participants navigate the conference.</li>
+  <li><b>Explore the data:</b> Access the <a href="/api/0/json/events?region=SoC7nfpk9QmWd2xrq">event list as JSON</a>.</li>
+  <li><b>Mobile schedule:</b> Export the program in <a href="/api/0/xml/schedule?region=SoC7nfpk9QmWd2xrq">Giggity-compatible schedule XML</a>.</li>
+</ul>
+
+<h4>Featured features</h4>
+
+<ul>
+  <li><b>Collaborative program creation</b> – Participants propose sessions in advance, express interest and join the organization of emerging ideas. Sessions develop through collaboration rather than being defined by a central program committee.</li>
+  <li><b>Flexible roles</b> – Participants can take on organizational responsibilities, such as facilitating or hosting a session, without requiring a fixed organizational structure.</li>
+  <li><b>Session templates</b> – When proposing a session, users choose the type of session (workshop, discussion circle or talk) and the session starts with the matching roles, such as facilitator, host or documenter.</li>
+  <li><b>Custom fields</b> – Collect additional information with conference-specific fields on proposals, adapting the submission process to the event.</li>
+  <li><b>Website integration</b> – Embed group lists and calendar views into the conference website using Openki's iframe frames.</li>
+  <li><b>Interactive conference timetable</b> – Display the evolving program on information screens throughout the venue, helping participants find sessions and navigate the conference.</li>
+  <li><b>Custom venue maps</b> – Use a dedicated conference map to show rooms, locations and session venues.</li>
+  <li><b>Multiple data exports</b> – Provide the program as schedule XML for mobile schedule apps such as Giggity, or use the read-only <a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a> to transfer conference data into other systems.</li>
+</ul>
+
+<h4>How it works</h4>
+
+<p>The conference uses individual events (<pre>singleEvents</pre>) instead of long-term groups.</p>
+
+<ol>
+  <li>Participants propose ideas for sessions.</li>
+  <li>Others express interest and join the proposals.</li>
+  <li>Participants take on organizational roles and collaborate on the session.</li>
+  <li>The group agrees on a time and venue.</li>
+  <li>The resulting events become part of the conference program and are published through the website, timetable screens and external integrations.</li>
+</ol>
+
+<p>This allows the program to evolve continuously, from the first ideas to the actual conference schedule.</p>
+
+<h4>Further documentation</h4>
+
+<ul>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Kiosk">Kiosk and information screens</a></li>
+  <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
+</ul>
+
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Selforganized%20Conference">/fixtures/regions/data.ts</a>.</p>
+`,
+    image: "groups/image/details/6f77c440138bc295e8786851.png",
+    roles: ["team", "participant"],
+    members: [
+      { user: "Kopf", roles: ["team"] },
+      { user: "greg", roles: ["participant"] },
+    ],
+    region: "Selforganized Conference",
   },
 ] as const satisfies FixtureGroup[];

@@ -41,11 +41,11 @@ export function EventHeldHistoryEntry({ _id, title, slug }: EventModel) {
 
 export function UserSubscribedHistoryEntry({
   user: userId,
-  roleId,
+  role: roleId,
   regionId,
 }: {
   user: string;
-  roleId: string;
+  role: string;
   regionId: RegionEntity["_id"];
 }) {
   const [isLoading, regionRoles] = useRegionRoles(regionId);
@@ -74,11 +74,11 @@ export function UserSubscribedHistoryEntry({
 }
 export function UserUnsubscribedHistoryEntry({
   user: userId,
-  roleId,
+  role: roleId,
   regionId,
 }: {
   user: string;
-  roleId: string;
+  role: string;
   regionId: RegionEntity["_id"];
 }) {
   const [isLoading, regionRoles] = useRegionRoles(regionId);
@@ -105,10 +105,10 @@ export function UserUnsubscribedHistoryEntry({
 }
 export function UserSubscribedToCustomRoleHistoryEntry({
   user: userId,
-  roleLabel,
+  role: roleLabel,
 }: {
   user: string;
-  roleLabel: GroupCustomRole["label"];
+  role: GroupCustomRole["label"];
 }) {
   const { roleGroupHistoryUserSubscribed } = useRoleDisplay([]);
 
@@ -130,10 +130,10 @@ export function UserSubscribedToCustomRoleHistoryEntry({
 }
 export function UserUnsubscribedFromCustomRoleHistoryEntry({
   user: userId,
-  roleLabel,
+  role: roleLabel,
 }: {
   user: string;
-  roleLabel: GroupCustomRole["label"];
+  role: GroupCustomRole["label"];
 }) {
   const { roleGroupHistoryUserUnsubscribed } = useRoleDisplay([]);
 

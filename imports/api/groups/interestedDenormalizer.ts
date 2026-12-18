@@ -27,6 +27,10 @@ export async function afterUnsubscribeFromRole(groupId: string) {
   await updateAsync(groupId);
 }
 
+export async function afterUnsubscribeFromAllRole(groupId: string) {
+  await updateAsync(groupId);
+}
+
 export async function afterUserAdminRemove(groupId: string) {
   await updateAsync(groupId);
 }

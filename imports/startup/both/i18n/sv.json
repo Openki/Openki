@@ -90,7 +90,7 @@
   "discussion.anonymous": "Anonym",
   "email.base.greeting": "Hej {USER}",
   "email.base.profileLink": "Besök din profil",
-  "email.base.receiveNote.groupTeam": "Du får detta meddelandet eftersom du är med i teamet till denna kursen.",
+  "email.base.receiveNote.groupRole": "Du får detta meddelandet eftersom du är med i teamet till denna kursen.",
   "event.delete.confirm.button": "Radera detta eventet",
   "event.delete.confirm.button.busy": "Raderar event…",
   "event.description.placeholder": "Beskriv ditt event så noga och korrekt som möjligt. Detta hjälper folk att veta hur de ska förbereda sig och vad som förväntas ifrån denna träffen (t.ex. svårighet, förkunskaper, aktiviteter, undervisningsmetoder, vad som behövs tas med osv) ",

@@ -14,7 +14,7 @@ describe("group details page", () => {
       username: "MazeSignal",
     });
 
-    // Set region to Projectistan since it has custom roles enabled
+    // Set region to Projects since it has custom roles enabled
     localStorage.setItem("region", "5JyFCoKwkxnf8LWoh");
     cy.reload();
     cy.allSubscriptionsReady();
@@ -25,18 +25,19 @@ describe("group details page", () => {
     // Create a group with custom roles
     cy.get("#group-edit-title").type(title);
     cy.get("#group-edit-description").type(description);
+    cy.get("#groups-edit-role-templates-custom").click();
     cy.get("#group-edit-role-select").click();
     cy.get("div[class$='-menu']").contains("builder").click();
     cy.get("#groups-edit-save").click();
 
-    // // Edit title and verify that roles remain.
+    // Edit title and verify that roles remain.
     cy.get(".group-details-title button").click();
     cy.get(".group-details-title .editable").type("2");
     cy.get("#editable-save").click();
     cy.get("#subscribe").contains("a builder").should("exist");
     cy.get(".group-details-title .editable").contains(`${title}2`).should("exist");
 
-    // // Edit description and verify that roles remain.
+    // Edit description and verify that roles remain.
     cy.get("#group-description button").click();
     cy.get("#group-description .editable").type("2");
     cy.get("#editable-save").click();
@@ -54,14 +55,14 @@ describe("group details page", () => {
     });
 
     it("should allow to set a organization as team", () => {
-      cy.get('[data-test="group-details"] div.addon button.dropdown-toggle').click();
-      cy.get('[data-test="group-details"] li:nth-child(4) a.btn').click();
-      cy.get('[data-test="group-details"] .organization-tool-dialog button.btn-success').click();
+      cy.get('[data-test="group-details"] button.dropdown-toggle').click();
+      cy.get('[data-test="group-details"] ul.show li:nth-child(4) button.btn').click();
+      cy.get('[data-test="group-details"] div.add button.btn').click();
       cy.get(
-        '[data-test="group-details"] i[title="Walliserdütsch lernen is co-organized by this organization"]',
-      ).should("have.class", "fa-bullhorn");
-      cy.get('[data-test="group-details"] div.tag-btn.addon button.dropdown-toggle').click();
-      cy.get('[data-test="group-details"] a.btn-danger').click();
+        '[data-test="group-details"] i[data-bs-title="Walliserdütsch lernen is co-organized by this organization"]',
+      ).should("be.visible");
+      cy.get('[data-test="group-details"] button.dropdown-toggle').click();
+      cy.get('[data-test="group-details"] ul.show li:nth-child(4) button.btn').click();
       cy.get('[data-test="group-details"] div.danger button.btn').click();
     });
 

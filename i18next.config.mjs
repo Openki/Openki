@@ -121,7 +121,7 @@ export default defineConfig({
       "email.base.postscript",
       "email.base.unexpected",
       "email.base.profileLink",
-      "email.base.receiveNote.groupTeam",
+      "email.base.receiveNote.groupRole",
       "email.base.receiveNote.otherRecipients",
       "email.base.unsubscribeLink.automatedNotifications",
       "email.base.spamPrevention",

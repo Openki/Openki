@@ -138,7 +138,7 @@
   "email.base.greeting": "안녕하세요 {USER}",
   "email.base.postscript": "감사합니다, {SITE}팀 드림",
   "email.base.profileLink": "나의 프로필 방문하기",
-  "email.base.receiveNote.groupTeam": "이 메시지는 {GROUP}의 팀에 소속된 사람들에게 발송됩니다.",
+  "email.base.receiveNote.groupRole": "이 메시지는 {GROUP}의 팀에 소속된 사람들에게 발송됩니다.",
   "email.base.spamPrevention": "이메일이 스팸 메일함으로 가지 않도록 연락처에 {MAIL}을 추가해주세요.",
   "email.base.unexpected": "이 메일을 요청한 적이 없으면, 무시하거나 {REPORTEMAIL}으로 알려주세요",
   "email.base.unsubscribeLink.automatedNotifications": "모든 자동 알림 설정을 해제합니다.",

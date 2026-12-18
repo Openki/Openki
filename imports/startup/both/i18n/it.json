@@ -145,7 +145,7 @@
   "email.base.greeting": "Ciao {USER}",
   "email.base.postscript": "Cordiali saluti, il team di {SITE}",
   "email.base.profileLink": "Visita il tuo profilo",
-  "email.base.receiveNote.groupTeam": "Ricevi questo messaggio perché fai parte del team di {GROUP}.",
+  "email.base.receiveNote.groupRole": "Ricevi questo messaggio perché fai parte del team di {GROUP}.",
   "email.base.spamPrevention": "Per assicurarti che le nostre email non finiscano nella tua cartella SPAM, aggiungi {MAIL} ai tuoi contatti.",
   "email.base.unexpected": "Se non sai perché hai ricevuto questa email, ignorala o inviaci una notifica a: {REPORTEMAIL}",
   "email.base.unsubscribeLink.automatedNotifications": "Annulla l'iscrizione a tutte le notifiche automatiche.",

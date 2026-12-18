@@ -1,11 +1,9 @@
 import { Log } from "../../log/log";
 import { RegionEntity, Regions } from "../../regions/regions";
 import { ensure } from "../ensureFixture";
-import { createSeededRNG } from "../createSeededRNG";
 import { regions } from "./data";
 
 export async function create() {
-  const prng = createSeededRNG("createRegions");
   for (const template of regions) {
     const region = {
       ...template,
@@ -14,9 +12,7 @@ export async function create() {
             template.tenant,
             template.admin ? (await ensure.user(template.admin))._id : undefined,
           )
-        : prng() > 0.3
-          ? await ensure.tenant("Hmmm")
-          : await ensure.tenant("Kopf", (await ensure.user("Kopf"))._id),
+        : await ensure.tenant("Hmmm"),
       defaultTeamOrganizations: template.defaultTeamOrganizations,
     } as unknown as RegionEntity;
     if (template.loc) {
@@ -28,8 +24,19 @@ export async function create() {
       startDate.setHours(0);
       startDate.setMinutes(0);
       startDate.setSeconds(0);
-      // simulate that we start two days after begining
-      startDate.setDate(startDate.getDate() - 2);
+      if (template.calendarStartDate === "weekStart") {
+        // The calendar shows the events of the week, so start on the
+        // monday of the current week. On weekends the events go into
+        // the next week, so start on the next monday then.
+        const weekday = startDate.getDay(); // 0 = sunday ... 6 = saturday
+        startDate.setDate(startDate.getDate() - ((weekday + 6) % 7));
+        if (weekday === 0 || weekday === 6) {
+          startDate.setDate(startDate.getDate() + 7);
+        }
+      } else {
+        // simulate that we start two days after beginning
+        startDate.setDate(startDate.getDate() - 2);
+      }
       region.calendarStartDate = startDate;
     }
     await Regions.insertAsync(region);

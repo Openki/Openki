@@ -4,10 +4,6 @@ export function isSameRole(role1: Role, role2: Role) {
   return role1.id === role2.id && role1.type === role2.type;
 }
 
-export function isTeam(role: Role): role is typeof SystemRoles.Team {
-  return isSameRole(role, SystemRoles.Team);
-}
-
 export function isParticipant(role: Role): role is typeof SystemRoles.Participant {
   return isSameRole(role, SystemRoles.Participant);
 }

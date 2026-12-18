@@ -68,7 +68,7 @@ export function GroupChatMessage({
         </td>
       </tr>
       <Footer
-        receiveNote={t("email.base.receiveNote.groupTeam", { GROUP: group })}
+        receiveNote={t("email.base.receiveNote.groupRole", { GROUP: group })}
         unsubscribe={unsubscribe}
         campaign={campaign}
         lng={lng}

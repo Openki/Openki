@@ -91,15 +91,12 @@ export function Filter(props: Props) {
         <h4 className="filter-heading text-end">
           <div className="filter-captions-header-buttons">
             <button
+              id="filter-remove-btn"
               className="btn btn-lg btn-link p-0"
               type="button"
-              onClick={() => {
-                props.onToggleFilters();
-              }}
+              onClick={props.onToggleFilters}
             >
-              <span className="filter-remove-btn-text">
-                {t("find.hideFilters", "Remove all filters")}
-              </span>
+              <span className="d-inline">{t("find.hideFilters", "Remove all filters")}</span>
             </button>
           </div>
         </h4>
@@ -149,21 +146,11 @@ export function Filter(props: Props) {
                       "filterCaptions.archived.title",
                       "Show only groups that are archived",
                     )}
-                    onClick={() => {
-                      props.onArchivedClick();
-                    }}
-                    onMouseOver={() => {
-                      props.onArchivedMouseOver();
-                    }}
-                    onMouseOut={() => {
-                      props.onArchivedMouseOut();
-                    }}
-                    onFocus={() => {
-                      props.onArchivedMouseOver();
-                    }}
-                    onBlur={() => {
-                      props.onArchivedMouseOut();
-                    }}
+                    onClick={props.onArchivedClick}
+                    onMouseOver={props.onArchivedMouseOver}
+                    onMouseOut={props.onArchivedMouseOut}
+                    onFocus={props.onArchivedMouseOver}
+                    onBlur={props.onArchivedMouseOut}
                   >
                     <span className="filter-caption-text">
                       {t("filterCaptions.archived.label", "Archived")}
@@ -178,13 +165,12 @@ export function Filter(props: Props) {
         {showingFilters && <AdditionalFilters {...props} />}
       </div>
       {!showingFilters && (
-        <div className="filter-actions">
+        <div className="mt-2 text-end">
           <button
+            id="groups-filter"
             className="btn btn-link p-0"
             type="button"
-            onClick={() => {
-              props.onToggleFilters();
-            }}
+            onClick={props.onToggleFilters}
           >
             {t("filter.showAllFilters", "Show all filters")}
           </button>

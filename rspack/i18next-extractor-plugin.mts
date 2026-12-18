@@ -62,7 +62,9 @@ export class I18nextExtractorPlugin implements RspackPluginInstance {
         syncPrimaryWithDefaults: true,
       });
 
-      if (result.hasErrors) {
+      // Only fail the initial build; during watch a broken or half-saved file
+      // would otherwise stop rspack from watching until a manual restart.
+      if (result.hasErrors && isInitialCompilation) {
         throw new Error("[i18next] extraction failed.", { cause: result.results });
       }
 
