@@ -607,6 +607,11 @@ export function Edit({
                     >
                       {groupTemplates.map((template) => (
                         <button
+                          id={`groups-edit-role-templates-${
+                            typeof template.name === "string"
+                              ? template.name
+                              : template.name["en"] || "Unknown format"
+                          }`}
                           type="button"
                           key={localized(template.name)}
                           className={cx(
@@ -620,6 +625,7 @@ export function Edit({
                         </button>
                       ))}
                       <button
+                        id="groups-edit-role-templates-custom"
                         type="button"
                         className={cx(
                           "btn rounded-pill",

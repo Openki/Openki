@@ -15,15 +15,15 @@ describe("event details page", () => {
   });
 
   it("should subscribe user on rsvp when setting behavior.subscription.onRsvp is set", () => {
-    cy.visitOpenki("/event/eb386e8309", { username: "KGut" });
+    cy.visitOpenki("/event/659dd4b27a", { username: "KGut" });
 
     cy.get("#register-panel-reserve").click();
     cy.get("#events-display-registration").click();
     cy.get(".bg-user").should("be.visible");
-    cy.visit("/group/26daa40373");
+    cy.visit("/group/e49ed1ce5d/walliserdutsch-lernen");
     cy.get("#subscribe .btn-user").should("be.visible");
     cy.get("#subscribe button.btn-sm").click();
-    cy.visit("/event/eb386e8309");
+    cy.visit("/event/659dd4b27a");
     cy.get("#unregister-panel-withdraw").click();
     cy.get("#event-details-unregister-withdraw").click();
   });

@@ -25,18 +25,19 @@ describe("group details page", () => {
     // Create a group with custom roles
     cy.get("#group-edit-title").type(title);
     cy.get("#group-edit-description").type(description);
+    cy.get("#groups-edit-role-templates-custom").click();
     cy.get("#group-edit-role-select").click();
     cy.get("div[class$='-menu']").contains("builder").click();
     cy.get("#groups-edit-save").click();
 
-    // // Edit title and verify that roles remain.
+    // Edit title and verify that roles remain.
     cy.get(".group-details-title button").click();
     cy.get(".group-details-title .editable").type("2");
     cy.get("#editable-save").click();
     cy.get("#subscribe").contains("a builder").should("exist");
     cy.get(".group-details-title .editable").contains(`${title}2`).should("exist");
 
-    // // Edit description and verify that roles remain.
+    // Edit description and verify that roles remain.
     cy.get("#group-description button").click();
     cy.get("#group-description .editable").type("2");
     cy.get("#editable-save").click();
