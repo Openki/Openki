@@ -191,7 +191,7 @@ export function Navbar() {
                     )}
                     onClick={close}
                   >
-                    <i className="fa-solid fa-pencil fa-fw" /> {t("menue.Create", "Create")}
+                    <i className="fa-solid fa-pencil fa-fw" /> {t("menue.propose", "Propose")}
                     <div className="nav-marker-caret" />
                   </a>
                 </li>
