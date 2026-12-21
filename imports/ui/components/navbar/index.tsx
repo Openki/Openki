@@ -193,7 +193,8 @@ export function Navbar() {
                     )}
                     onClick={close}
                   >
-                    <HugeiconsIcon icon={IdeaIcon} size={22} strokeWidth={2} className="fa-fw" /> {t("menue.propose", "Propose")}
+                    <HugeiconsIcon icon={IdeaIcon} size={22} strokeWidth={2} className="fa-fw" />{" "}
+                    {t("menue.propose", "Propose")}
                     <div className="nav-marker-caret" />
                   </a>
                 </li>
