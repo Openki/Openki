@@ -54,7 +54,7 @@ async function createBase(prng: PRNG) {
     if (template.region) {
       region = await ensure.region(template.region);
     } else {
-      /* place in the Learning test region */
+      /* place in the Learning Region test region */
       region = "9JyFCoKWkxnf8LWPh";
     }
 
@@ -62,10 +62,10 @@ async function createBase(prng: PRNG) {
 
     // Handled separately: stays at the top of recently-updated lists
     const inOneYear = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
-    const time_created = template.name.startsWith("About ")
+    const time_created = template.name.startsWith("Infos about this ")
       ? inOneYear
       : new Date(Date.now() - age);
-    const time_lastedit = template.name.startsWith("About ")
+    const time_lastedit = template.name.startsWith("Infos about this ")
       ? inOneYear
       : new Date(Date.now() - age * 0.25);
 

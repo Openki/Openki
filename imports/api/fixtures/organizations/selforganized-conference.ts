@@ -1,7 +1,7 @@
 import { Template } from "./Template";
 
 /**
- * Organizations for the "Selforganized Conference" test region.
+ * Organizations for the "Selforganized Conference Region" test region.
  *
  * Like on the conference instance this data is modeled after, the conference
  * is organized along thematic tracks (organizations) that collect matching
@@ -19,22 +19,6 @@ export const organizations: Template[] = [
     members: ["Rowan", "Wren"],
     createdby: "Rowan",
     customGroupFields: [
-      {
-        type: "option",
-        name: "format",
-        displayText: { en: "Format" },
-        editText: { en: "Format" },
-        options: {
-          "": { en: "(not specified)" },
-          discussion: { en: "Discussion" },
-          workshop: { en: "Workshop" },
-          talk: { en: "Talk" },
-          screening: { en: "Screening" },
-          performance: { en: "Performance" },
-          practice: { en: "Practice group" },
-        },
-        visibleFor: "all",
-      },
       {
         type: "option",
         name: "language",

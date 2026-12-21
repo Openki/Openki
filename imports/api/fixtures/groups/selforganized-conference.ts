@@ -1,7 +1,7 @@
 import { GroupCustomField } from "../../groups/groups";
 
 /**
- * Groups (session proposals) for the "Selforganized Conference" test region.
+ * Groups (session proposals) for the "Selforganized Conference Region" test region.
  *
  * The conference uses single-event groups: every session proposal is its own
  * group, matching the live conference instance this data is modeled after.
@@ -81,7 +81,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "workshop", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, de", visibleFor: "all" },
       {
         name: "duration",
@@ -157,7 +156,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "workshop", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",
@@ -226,7 +224,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "practice", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, fr", visibleFor: "all" },
       {
         name: "duration",
@@ -296,7 +293,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "workshop", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",
@@ -358,7 +354,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "workshop", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, es", visibleFor: "all" },
       {
         name: "duration",
@@ -420,7 +415,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "performance", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, de, fr", visibleFor: "all" },
       {
         name: "duration",
@@ -482,7 +476,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "discussion", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",
@@ -537,7 +530,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "practice", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, fr", visibleFor: "all" },
       {
         name: "duration",
@@ -591,7 +583,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "workshop", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, es", visibleFor: "all" },
       {
         name: "duration",
@@ -645,7 +636,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "talk", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, fr", visibleFor: "all" },
       {
         name: "duration",
@@ -696,7 +686,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "practice", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",
@@ -740,7 +729,6 @@ export const groups: FixtureConferenceGroup[] = [
     singleEvent: true,
     archived: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "talk", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, de", visibleFor: "all" },
       {
         name: "duration",
@@ -803,7 +791,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "discussion", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",
@@ -835,7 +822,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "practice", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en, fr", visibleFor: "all" },
       {
         name: "duration",
@@ -872,7 +858,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "discussion", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "fr, en", visibleFor: "all" },
       {
         name: "duration",
@@ -905,7 +890,6 @@ export const groups: FixtureConferenceGroup[] = [
     region,
     singleEvent: true,
     customFields: [
-      { name: "format", displayText: { en: "Format" }, value: "discussion", visibleFor: "all" },
       { name: "language", displayText: { en: "Language" }, value: "en", visibleFor: "all" },
       {
         name: "duration",

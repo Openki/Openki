@@ -1,7 +1,7 @@
 import { VenueTemplate } from "./create";
 
 /**
- * Venues of the "Selforganized Conference" test region.
+ * Venues of the "Selforganized Conference Region" test region.
  *
  * The conference takes place on a small site around the former caserne:
  * one main building with rooms, a few tents and outdoor spaces. Sessions

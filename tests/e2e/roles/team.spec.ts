@@ -33,7 +33,7 @@ describe("team role", () => {
 
       // The group id has to be statically duplicated inside this callback
       // because this function is executed separately without access to the parent scopes.
-      // "5dbf3bec62" = groupId for "Elektronik" in region "Learning"
+      // "5dbf3bec62" = groupId for "Elektronik" in region "Learning Region"
       const response = await fetch(`/_test_only/group-discussions/reset/5dbf3bec62`, {
         headers: {
           Authorization: `Bearer ${token}`,
