@@ -2,6 +2,8 @@ import { Meteor } from "meteor/meteor";
 import { useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Router } from "meteor/iron:router";
+import { IdeaIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 import { useLocalizedSetting } from "/imports/utils/getLocalizedValue";
 import { useEventListener } from "/imports/ui/hooks/useEventListener";
@@ -186,12 +188,12 @@ export function Navbar() {
                   <a
                     href={Router.path("proposeGroup")}
                     className={cx(
-                      "nav-link text-white",
+                      "nav-link text-white d-flex align-items-center gap-1",
                       currentRouteIs("proposeGroup", "createEvent") && "active",
                     )}
                     onClick={close}
                   >
-                    <i className="fa-solid fa-pencil fa-fw" /> {t("menue.propose", "Propose")}
+                    <HugeiconsIcon icon={IdeaIcon} size={22} strokeWidth={2} className="fa-fw" /> {t("menue.propose", "Propose")}
                     <div className="nav-marker-caret" />
                   </a>
                 </li>
