@@ -1655,15 +1655,15 @@ export const groups = [
 <h4>Roles configuration</h4>
 <p>The Learning region defines four roles:</p>
 <ul>
-  <li><pre>participant</pre> – Default role for people joining a learning activity.</li>
-  <li><pre>mentor</pre> – People offering knowledge, guidance or teaching.</li>
-  <li><pre>host</pre> – People providing a venue or hosting an activity.</li>
-  <li><pre>team</pre> – Coordination team with additional communication and management capabilities.</li>
+  <li><code>participant</code> – Default role for people joining a learning activity.</li>
+  <li><code>mentor</code> – People offering knowledge, guidance or teaching.</li>
+  <li><code>host</code> – People providing a venue or hosting an activity.</li>
+  <li><code>team</code> – Coordination team with additional communication and management capabilities.</li>
 </ul>
 
 <p>The coordination team has its own chat, receives notifications about group activity and can manage groups and discussions.</p>
 
-<p>Additionally, <pre>allowUserCustomRoleCreation: true</pre> allows groups to define their own roles and distribute responsibilities among members.</p>
+<p>Additionally, <code>allowUserCustomRoleCreation: true</code> allows groups to define their own roles and distribute responsibilities among members.</p>
 
 <p>See the <a href="https://gitlab.com/Openki/Openki/-/wikis/Roles">Roles documentation</a> for details.</p>
 
@@ -1832,7 +1832,7 @@ export const groups = [
 <h4>Featured features</h4>
 
 <ul>
-  <li><b>Festival-specific language</b> – Customize the interface language and terminology. For example, use a dedicated <pre>de-zuerich-lernt</pre> language variant to reflect the identity and vocabulary of the festival.</li>
+  <li><b>Festival-specific language</b> – Customize the interface language and terminology. For example, use a dedicated <code>de-zuerich-lernt</code> language variant to reflect the identity and vocabulary of the festival.</li>
   <li><b>Custom categories and fields</b> – Define festival-specific categories and collect additional information through custom fields on propose.</li>
   <li><b>Custom communication</b> – Adapt instructions, notification messages, role descriptions and even email content to the festival's needs.</li>
   <li><b>Simplified roles</b> – Restrict role selection to the coordination team instead of asking participants to choose between mentors and participants.</li>
@@ -1847,14 +1847,14 @@ export const groups = [
 <p>The Share-a-Skill Week region demonstrates several festival-specific settings:</p>
 
 <ul>
-  <li><pre>calendarStartDate</pre> – Start the calendar view shortly before the festival begins.</li>
-  <li><pre>singleEvents: true</pre> – Treat proposals as individual events rather than long-term groups.</li>
-  <li><pre>defaultTeamOrganizations</pre> – Automatically assign the festival organization to new proposals.</li>
-  <li><pre>allowUserCustomRoleCreation: false</pre> – Restrict custom role creation.</li>
+  <li><code>calendarStartDate</code> – Start the calendar view shortly before the festival begins.</li>
+  <li><code>singleEvents: true</code> – Treat proposals as individual events rather than long-term groups.</li>
+  <li><code>defaultTeamOrganizations</code> – Automatically assign the festival organization to new proposals.</li>
+  <li><code>allowUserCustomRoleCreation: false</code> – Restrict custom role creation.</li>
   <li>A customized dashboard highlighting new proposals, recent activities and upcoming events.</li>
 </ul>
 
-<p>The region also uses a predefined coordination team that get edit rights to all proposals through the <pre>defaultTeamOrganizations</pre> setting.</p>
+<p>The region also uses a predefined coordination team that get edit rights to all proposals through the <code>defaultTeamOrganizations</code> setting.</p>
 
 <h4>Further documentation</h4>
 
@@ -1980,7 +1980,7 @@ export const groups = [
 
 <h4>How it works</h4>
 
-<p>The conference uses individual events (<pre>singleEvents</pre>) instead of long-term groups.</p>
+<p>The conference uses individual events (<code>singleEvents</code>) instead of long-term groups.</p>
 
 <ol>
   <li>Participants propose ideas for sessions.</li>
