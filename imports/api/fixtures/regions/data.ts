@@ -452,7 +452,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as facilitator",
-              de: "Sie sind als Moderator aufgeführt",
+              de: "Du bist als Moderator aufgeführt",
               fr: "Vous êtes listé comme animateur",
             },
             description: {
@@ -477,22 +477,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a facilitator",
-              de: "Sie sind Moderator",
+              de: "Du bist Moderator",
               fr: "Vous êtes animateur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as facilitator\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Moderator zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Moderator zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant qu'animateur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -522,7 +522,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as builder",
-              de: "Sie sind als Baumeister aufgeführt",
+              de: "Du bist als Baumeister aufgeführt",
               fr: "Vous êtes listé comme constructeur",
             },
             description: {
@@ -547,22 +547,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a builder",
-              de: "Sie sind Baumeister",
+              de: "Du bist Baumeister",
               fr: "Vous êtes constructeur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as builder\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Baumeister zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Baumeister zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que constructeur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -592,7 +592,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as researcher",
-              de: "Sie sind als Forscher aufgeführt",
+              de: "Du bist als Forscher aufgeführt",
               fr: "Vous êtes listé comme chercheur",
             },
             description: {
@@ -617,22 +617,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a researcher",
-              de: "Sie sind Forscher",
+              de: "Du bist Forscher",
               fr: "Vous êtes chercheur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as researcher\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Forscher zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Forscher zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que chercheur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -662,7 +662,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as editor",
-              de: "Sie sind als Redakteur aufgeführt",
+              de: "Du bist als Redakteur aufgeführt",
               fr: "Vous êtes listé comme éditeur",
             },
             description: {
@@ -687,22 +687,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are an editor",
-              de: "Sie sind Redakteur",
+              de: "Du bist Redakteur",
               fr: "Vous êtes éditeur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as editor\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Redakteur zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Redakteur zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant qu'éditeur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -732,7 +732,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as organizer",
-              de: "Sie sind als Organisator aufgeführt",
+              de: "Du bist als Organisator aufgeführt",
               fr: "Vous êtes listé comme organisateur",
             },
             description: {
@@ -757,22 +757,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are an organizer",
-              de: "Sie sind Organisator",
+              de: "Du bist Organisator",
               fr: "Vous êtes organisateur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as organizer\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Organisator zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Organisator zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant qu'organisateur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -803,7 +803,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as developer",
-              de: "Sie sind als Entwickler aufgeführt",
+              de: "Du bist als Entwickler aufgeführt",
               fr: "Vous êtes listé comme développeur",
             },
             description: {
@@ -828,22 +828,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a developer",
-              de: "Sie sind Entwickler",
+              de: "Du bist Entwickler",
               fr: "Vous êtes développeur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as developer\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Entwickler zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Entwickler zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que développeur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -873,7 +873,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as tester",
-              de: "Sie sind als Tester aufgeführt",
+              de: "Du bist als Tester aufgeführt",
               fr: "Vous êtes listé comme testeur",
             },
             description: {
@@ -898,22 +898,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a tester",
-              de: "Sie sind Tester",
+              de: "Du bist Tester",
               fr: "Vous êtes testeur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as tester\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Tester zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Tester zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que testeur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -943,7 +943,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as producer",
-              de: "Sie sind als Produzent aufgeführt",
+              de: "Du bist als Produzent aufgeführt",
               fr: "Vous êtes listé comme producteur",
             },
             description: {
@@ -968,22 +968,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a producer",
-              de: "Sie sind Produzent",
+              de: "Du bist Produzent",
               fr: "Vous êtes producteur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as producer\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Produzent zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Produzent zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que producteur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1013,7 +1013,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as moderator",
-              de: "Sie sind als Moderator aufgeführt",
+              de: "Du bist als Moderator aufgeführt",
               fr: "Vous êtes listé comme modérateur",
             },
             description: {
@@ -1038,22 +1038,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a moderator",
-              de: "Sie sind Moderator",
+              de: "Du bist Moderator",
               fr: "Vous êtes modérateur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as moderator\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Moderator zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Moderator zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que modérateur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1083,7 +1083,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as planner",
-              de: "Sie sind als Planer aufgeführt",
+              de: "Du bist als Planer aufgeführt",
               fr: "Vous êtes listé comme planificateur",
             },
             description: {
@@ -1108,22 +1108,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a planner",
-              de: "Sie sind Planer",
+              de: "Du bist Planer",
               fr: "Vous êtes planificateur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as planner\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Planer zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Planer zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que planificateur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1153,7 +1153,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as curator",
-              de: "Sie sind als Kurator aufgeführt",
+              de: "Du bist als Kurator aufgeführt",
               fr: "Vous êtes listé comme conservateur",
             },
             description: {
@@ -1178,22 +1178,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a curator",
-              de: "Sie sind Kurator",
+              de: "Du bist Kurator",
               fr: "Vous êtes conservateur",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as curator\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Kurator zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Kurator zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que conservateur\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1223,7 +1223,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as cook",
-              de: "Sie sind als Koch aufgeführt",
+              de: "Du bist als Koch aufgeführt",
               fr: "Vous êtes listé comme cuisinier",
             },
             description: {
@@ -1248,22 +1248,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a cook",
-              de: "Sie sind Koch",
+              de: "Du bist Koch",
               fr: "Vous êtes cuisinier",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as cook\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Koch zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Koch zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que cuisinier\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1293,7 +1293,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as designer",
-              de: "Sie sind als Designer aufgeführt",
+              de: "Du bist als Designer aufgeführt",
               fr: "Vous êtes listé comme designer",
             },
             description: {
@@ -1318,22 +1318,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a designer",
-              de: "Sie sind Designer",
+              de: "Du bist Designer",
               fr: "Vous êtes designer",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as designer\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Designer zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Designer zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que designer\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1363,7 +1363,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as technician",
-              de: "Sie sind als Techniker aufgeführt",
+              de: "Du bist als Techniker aufgeführt",
               fr: "Vous êtes listé comme technicien",
             },
             description: {
@@ -1388,22 +1388,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a technician",
-              de: "Sie sind Techniker",
+              de: "Du bist Techniker",
               fr: "Vous êtes technicien",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as technician\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Techniker zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Techniker zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que technicien\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1423,57 +1423,57 @@ export const regions: RegionTemplate[] = [
           translations: {
             short: {
               en: "guide",
-              de: "Führer",
+              de: "Guide",
               fr: "guide",
             },
             subscribe: {
               en: "I can be a guide",
-              de: "Ich kann Führer sein",
+              de: "Ich kann Guide sein",
               fr: "Je peux être guide",
             },
             subscribed: {
               en: "You are listed as guide",
-              de: "Sie sind als Führer aufgeführt",
+              de: "Du bist als Guide aufgeführt",
               fr: "Vous êtes listé comme guide",
             },
             description: {
               en: "a guide",
-              de: "ein Führer",
+              de: "ein Guide",
               fr: "un guide",
             },
             "find.roleNeeded": {
               en: "Looking for a guide",
-              de: "Sucht einen Führer",
+              de: "Sucht einen Guide",
               fr: "Recherche un guide",
             },
             "groupList.statusTitle.roleNeeded": {
               en: "Needs a guide",
-              de: "Benötigt einen Führer",
+              de: "Benötigt einen Guide",
               fr: "Besoin d'un guide",
             },
             "groupList.statusTitle.roleOccupied": {
               en: "Has a guide",
-              de: "Hat einen Führer",
+              de: "Hat einen Guide",
               fr: "A un guide",
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are a guide",
-              de: "Sie sind Führer",
+              de: "Du bist Guide",
               fr: "Vous êtes guide",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as guide\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Führer zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Guide zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant que guide\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
@@ -1503,7 +1503,7 @@ export const regions: RegionTemplate[] = [
             },
             subscribed: {
               en: "You are listed as archivist",
-              de: "Sie sind als Archivar aufgeführt",
+              de: "Du bist als Archivar aufgeführt",
               fr: "Vous êtes listé comme archiviste",
             },
             description: {
@@ -1528,22 +1528,22 @@ export const regions: RegionTemplate[] = [
             },
             "groupList.statusTitle.roleOccupiedByUser": {
               en: "You are an archivist",
-              de: "Sie sind Archivar",
+              de: "Du bist Archivar",
               fr: "Vous êtes archiviste",
             },
             "notification.join.mail.intro": {
               en: "{USER} just joined {GROUP} as archivist\n\nIf you like them to collaborate feel free to contact them. You can give them rights to edit {GROUP} and make them part of the coordination team by clicking the megaphone next to their name.",
-              de: "{USER} ist gerade als Archivar zu {GROUP} beigetreten\n\nWenn Sie möchten, dass sie zusammenarbeiten, können Sie sich gerne mit ihnen in Verbindung setzen. Sie können ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem Sie auf das Megafon neben ihrem Namen klicken.",
+              de: "{USER} ist gerade als Archivar zu {GROUP} beigetreten\n\nWenn du möchtest, dass sie zusammenarbeiten, kannst du dich gerne mit ihnen in Verbindung setzen. Du kannst ihnen Rechte zur Bearbeitung von {GROUP} geben und sie Teil des Koordinierungsteams machen, indem du auf das Megafon neben ihrem Namen klickst.",
               fr: "{USER} vient de rejoindre {GROUP} en tant qu'archiviste\n\nSi vous souhaitez qu'ils collaborent, n'hésitez pas à les contacter. Vous pouvez leur donner les droits pour modifier {GROUP} et les intégrer à l'équipe de coordination en cliquant sur le mégaphone à côté de leur nom.",
             },
             "group.firstSteps": {
               en: "If not done already, please mention your experiences on the topic in your personal message.\n\n{GUIDE}",
-              de: "Falls noch nicht geschehen, erwähnen Sie bitte Ihre Erfahrungen zum Thema in Ihrer persönlichen Nachricht.\n\n{GUIDE}",
+              de: "Falls noch nicht geschehen, erwähne bitte deine Erfahrungen zum Thema in deiner persönlichen Nachricht.\n\n{GUIDE}",
               fr: "Si ce n'est pas déjà fait, veuillez mentionner vos expériences sur le sujet dans votre message personnel.\n\n{GUIDE}",
             },
             "group.messageInfo": {
               en: "Leave a message about your experience on the topic. The message will appear next to your name.",
-              de: "Hinterlassen Sie eine Nachricht über Ihre Erfahrung zum Thema. Die Nachricht wird neben Ihrem Namen angezeigt.",
+              de: "Hinterlasse eine Nachricht über deine Erfahrung zum Thema. Die Nachricht wird neben deinem Namen angezeigt.",
               fr: "Laissez un message sur votre expérience du sujet. Le message apparaîtra à côté de votre nom.",
             },
           },
