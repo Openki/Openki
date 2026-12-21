@@ -63,13 +63,13 @@ export function VenuesMap({ region: regionId, venues }: Props) {
   const markers = venues
     .fetch()
     .filter(
-      (v) =>
-        // when show all region: only show venue when not on custom map
-        (!region && !isOnCustomMap(v)) ||
-        // when only a region: only show venue when not on custom map
-        (region && !isOnCustomMap(v)) ||
-        // when only a region with a custom map is shown: only show venue on the selected level
-        (region && isOnCustomMap(v) && selectedLevel !== undefined && v.level === selectedLevel),
+      (v): v is VenueModel & { loc: NonNullable<VenueEntity["loc"]> } =>
+        // only show venues with a location
+        !!v.loc &&
+        // and when not on custom map
+        (!isOnCustomMap(v) ||
+          // or when only a region with a custom map is shown and the venue is on the selected level
+          (!!region && selectedLevel !== undefined && v.level === selectedLevel)),
     )
     .map((v) => ({
       _id: v._id,

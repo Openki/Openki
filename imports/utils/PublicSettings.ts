@@ -222,8 +222,6 @@ export const GroupTemplateRolePattern = Match.OneOf(
     type: StringEnum("predefined"),
   },
   {
-    /** For custom roles the id is not used and can be empty */
-    id: String,
     /** The label shown to the users */
     label: NotEmptyString(),
     type: StringEnum("custom"),
@@ -255,7 +253,6 @@ export const GroupTemplatePattern = {
 export type GroupTemplateRole =
   | { id: string; type: "predefined" }
   | {
-      id: string;
       label: string;
       type: "custom";
     };

@@ -325,7 +325,11 @@ export function Edit({
       return;
     }
     setRoleTemplate(template);
-    setRoles(template === "custom" ? undefined : template.roles);
+    setRoles(
+      template === "custom"
+        ? undefined
+        : template.roles.map((role) => (role.type === "custom" ? { ...role, id: "" } : role)),
+    );
   }
 
   async function handleSave(event: React.SubmitEvent<HTMLFormElement>) {

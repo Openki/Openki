@@ -149,7 +149,10 @@ export const regions: RegionTemplate[] = [
           en: "A course with an organizing team and one or more mentors.",
           de: "Ein Kurs mit einem organisierenden Team und einem oder mehreren Mentoren.",
         },
-        roles: [{ id: "mentor", type: "predefined" }],
+        roles: [
+          { id: "mentor", type: "predefined" },
+          { id: "host", type: "predefined" },
+        ],
       },
       {
         name: { en: "Learning group", de: "Lerngruppe" },
@@ -157,7 +160,7 @@ export const regions: RegionTemplate[] = [
           en: "A group that learns together on equal footing.",
           de: "Eine Gruppe, die auf Augenhöhe gemeinsam lernt.",
         },
-        roles: [{ id: "mentor", type: "predefined" }],
+        roles: [{ id: "host", type: "predefined" }],
       },
       {
         name: { en: "Workshop", de: "Workshop" },
@@ -187,7 +190,7 @@ export const regions: RegionTemplate[] = [
           en: "A regular exchange on a topic, moderated by rotating members.",
           de: "Ein regelmässiger Austausch zu einem Thema, moderiert von wechselnden Mitgliedern.",
         },
-        roles: [{ id: "", label: "Moderator", type: "custom" }],
+        roles: [{ label: "Moderator", type: "custom" }],
       },
     ],
   },
@@ -353,7 +356,7 @@ export const regions: RegionTemplate[] = [
         },
         roles: [
           { id: "host", type: "predefined" },
-          { id: "", label: "Protokollführung", type: "custom" },
+          { label: "Protokollführung", type: "custom" },
         ],
       },
     ],
@@ -1596,7 +1599,7 @@ export const regions: RegionTemplate[] = [
         roles: [
           { id: "editor", type: "predefined" },
           { id: "designer", type: "predefined" },
-          { id: "", label: "Spokesperson", type: "custom" },
+          { label: "Spokesperson", type: "custom" },
         ],
       },
       {
@@ -1956,7 +1959,7 @@ export const regions: RegionTemplate[] = [
         roles: [
           { id: "host", type: "predefined" },
           { id: "facilitator", type: "predefined" },
-          { id: "", label: "Timekeeper", type: "custom" },
+          { label: "Timekeeper", type: "custom" },
         ],
       },
       {
