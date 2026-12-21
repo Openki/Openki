@@ -5,7 +5,7 @@ import {
 
 describe("GroupChatMessages", () => {
   describe("publication", () => {
-    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning" region
+    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning Region"
     const roleId = "team";
 
     const defaultArgs = {
@@ -42,7 +42,7 @@ describe("GroupChatMessages", () => {
   const methodName = "groupChatMessages.send";
 
   describe(`method ${methodName}`, () => {
-    const groupId = "c294d35055"; // Group "Deutschkurs" in region "Learning"
+    const groupId = "c294d35055"; // Group "Deutschkurs" in region "Learning Region"
     const roleId = "team";
 
     before(() => {
@@ -56,7 +56,7 @@ describe("GroupChatMessages", () => {
 
         // The arguments have to be statically duplicated inside the before() hook
         // because this function is executed separately without access to the parent scopes.
-        // "c294d35055" = groupId for "Deutschkurs" in region "Learning"
+        // "c294d35055" = groupId for "Deutschkurs" in region "Learning Region"
         // "team" = roleId for the chat role
         const response = await fetch(`/_test_only/group-chat-messages/reset/c294d35055/team`, {
           headers: {
@@ -150,7 +150,7 @@ describe("GroupChatMessages", () => {
   });
 
   describe("UI", () => {
-    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning" region
+    const groupId = "5dbf3bec62"; // "Elektronik" group in "Learning Region"
 
     beforeEach(() => {
       // For some reason, calling cy.visitOpenki() with a username doesn't work reliably

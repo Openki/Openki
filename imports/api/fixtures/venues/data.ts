@@ -37,12 +37,12 @@ const mycelia: Omit<VenueTemplate, "region"> = {
 };
 
 const myceliaRegions = [
-  "9JyFCoKWkxnf8LWPh" /* Learning */,
-  "MPKEnGGC8T9XyCCRG" /* Tenants */,
-  "J6GDhEEvdmdSMzPPF" /* Festival-Calendar (NHW) */,
-  "h4MnI3psRr8hSljk2" /* Share-a-Skill Week (ZL) */,
-  "5JyFCoKwkxnf8LWoh" /* Projects */,
-  "SoC7nfpk9QmWd2xrq" /* Selforganized Conference */,
+  "9JyFCoKWkxnf8LWPh" /* Learning Region */,
+  "MPKEnGGC8T9XyCCRG" /* Tenants Region */,
+  "J6GDhEEvdmdSMzPPF" /* Festival-Calendar Region (NHW) */,
+  "h4MnI3psRr8hSljk2" /* Share-a-Skill Week Region (ZL) */,
+  "5JyFCoKwkxnf8LWoh" /* Projects Region */,
+  "SoC7nfpk9QmWd2xrq" /* Selforganized Conference Region */,
 ];
 
 export const venues: VenueTemplate[] = [

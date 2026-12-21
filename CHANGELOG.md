@@ -1,3 +1,9 @@
+# v0.16.1 - 2026-12-21
+
+## Fixes
+
+- **Test data clearness**: Remove the format in the selforganized conference, rename about region.
+
 # v0.16.0 - 2026-12-18
 
 ## Highlights
