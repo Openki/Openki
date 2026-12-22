@@ -172,6 +172,16 @@ export async function create() {
       end: regionZone.fromString(endLocal).toDate(),
     } as unknown as Omit<Mongo.OptionalId<EventEntity>, "tenant">;
 
+    // only keep a handful props from the venue
+    event.venue = {
+      _id: (event.venue as any)?._id,
+      name: event.venue?.name,
+      loc: event.venue?.loc,
+      level: event.venue?.level,
+      address: event.venue?.address,
+      editor: (event.venue as any)?.editor,
+    } as any;
+
     await Events.insertAsync(event);
   }
 
