@@ -11,7 +11,7 @@ import { FilterPreview } from "/imports/ui/lib/filter-preview";
 import { routerAutoscroll } from "/imports/ui/lib/router-autoscroll";
 import { Filtering } from "/imports/utils/filtering";
 import { cx } from "/imports/utils/cx";
-import { useCurrentRouteName } from "/imports/ui/hooks/react-meteor-router";
+import { useCurrentRouteName, useParams } from "/imports/ui/hooks/react-meteor-router";
 import * as Predicates from "/imports/utils/predicates";
 
 import { Filter, VisibleFilters, type Props as FilterProps } from "../filter";
@@ -49,6 +49,7 @@ export function Find({ query }: Props) {
   const [showingFilters, setShowingFilters] = useState(active);
 
   const routeName = useCurrentRouteName();
+  const params = useParams();
 
   function update() {
     const query = filter.toParams();
@@ -63,7 +64,14 @@ export function Find({ query }: Props) {
 
     routerAutoscroll.cancelNext();
 
-    Router.go(routeName, {}, { query });
+    // On the organization details route the organization id is already in the path
+    const routeParams =
+      routeName === "organizationDetails" ? { _id: params._id, short: params.short } : {};
+    if (routeName === "organizationDetails") {
+      delete query.organization;
+    }
+
+    Router.go(routeName, routeParams, { query });
   }
 
   function searchFieldAttr(): SearchFieldProps {
