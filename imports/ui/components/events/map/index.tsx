@@ -55,7 +55,14 @@ export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Prop
      * TypeGuard is not passed on correctly. Hard to read. Maybe there will be
      * a better solution in the future...
      */
-    (e): e is Omit<typeof e, "venue"> & { venue: EventVenueRef } => isEventVenueRef(e.venue),
+    (
+      e,
+    ): e is Omit<typeof e, "venue"> & {
+      venue: EventVenueRef & { loc: NonNullable<EventVenueRef["loc"]> };
+    } =>
+      isEventVenueRef(e.venue) &&
+      // only include events with venues that have a location
+      !!e.venue.loc,
   );
   const markers: {
     key: string;
@@ -69,7 +76,6 @@ export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Prop
     groupBy(eventsWithVenues, (e) => e.venue._id),
     (eventsWithSameVenue) => {
       const venue = eventsWithSameVenue[0].venue;
-
       return {
         key: venue._id,
         loc: {
@@ -93,15 +99,17 @@ export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Prop
           e,
         ): e is Omit<typeof e, "venue"> & {
           venue: Omit<EventVenue, "loc"> & { loc: NonNullable<EventVenue["loc"]> };
-        } => !isEventVenueRef(e.venue) && !!e.venue?.loc,
+        } =>
+          !isEventVenueRef(e.venue) &&
+          // only include events with venues that have a location
+          !!e.venue?.loc,
       )
       .map((event) => {
         const venue = event.venue;
-        const loc = venue.loc;
         return {
           key: event._id,
-          loc: { lat: loc.coordinates[1], lng: loc.coordinates[0] },
-          venue: venue,
+          loc: { lat: venue.loc.coordinates[1], lng: venue.loc.coordinates[0] },
+          venue,
           events: [event],
         };
       }),

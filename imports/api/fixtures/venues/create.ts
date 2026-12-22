@@ -55,6 +55,11 @@ export async function create() {
 
     assignIn(venue, venueData);
 
+    // make a exception for the online venue
+    if (venueData.name === "Online" ) {
+      delete venue.loc;
+    }
+
     venue.createdby = (await ensure.user(venue.createdby, venueData.region))._id;
     venue.editor = venue.editor
       ? (await ensure.user(venue.editor, venueData.region))._id

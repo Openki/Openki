@@ -23,17 +23,17 @@ export async function updateVenue(eventIdOrSelector: string | Mongo.Selector<Eve
       }
 
       // Sync values to the values set in the venue document
-      update = {
-        $set: {
-          "venue.name": venue.name,
-          "venue.loc": venue.loc,
-          "venue.level": venue.level,
-          "venue.address": venue.address,
-          "venue.short": venue.short,
-          "venue.editor": venue.editor,
-          "venue.restrictedUse": venue.restrictedUse,
-        },
+      const venueFields = {
+        "venue.name": venue.name,
+        "venue.level": venue.level,
+        "venue.address": venue.address,
+        "venue.short": venue.short,
+        "venue.editor": venue.editor,
+        "venue.restrictedUse": venue.restrictedUse,
       };
+      update = venue.loc
+        ? { $set: { ...venueFields, "venue.loc": venue.loc } }
+        : { $set: venueFields, $unset: { "venue.loc": 1 } };
     } else {
       // If the venue vanished from the DB we delete the reference but let the cached fields
       // live on

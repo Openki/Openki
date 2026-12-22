@@ -31,8 +31,12 @@ export interface VenueEntity {
   description: string;
   /** ID */
   region?: string;
-  /** Venue location in GeoJSON format */
-  loc: Geodata;
+  /**
+   * Venue location in GeoJSON format. In the interface loc is always needed, but
+   * we support creating a venue without loc over db to support eg. "Online" venues.
+   * See: https://gitlab.com/Openki/Openki/-/wikis/Region-Settings#:~:text=Online
+   */
+  loc?: Geodata;
   /** Floor level for custom maps as integer */
   level?: number;
   /** Address string */

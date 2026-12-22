@@ -1,5 +1,7 @@
 import { Mongo } from "meteor/mongo";
 import { Events, EventEntity } from "../../events/events";
+import { Groups } from "../../groups/groups";
+import { Venues } from "../../venues/venues";
 import { Log } from "../../log/log";
 import { ensure } from "../ensureFixture";
 import { events as eventsNhw } from "./nachhaltigkeitswoche";
@@ -176,10 +178,14 @@ export async function create() {
   const eventsConference = buildEvents();
 
   await createSelforganizedConference(eventsConference);
+  await createOnlinePlanningEvents(weekstart);
 
   Log.record("testdata", ["Events"], {
     message: `Inserted ${
-      eventsNhw.length + eventsZuerichlernt.length + eventsConference.length
+      eventsNhw.length +
+      eventsZuerichlernt.length +
+      eventsConference.length +
+      onlinePlanningEventCount
     } event fixtures.`,
   });
 }
@@ -265,4 +271,68 @@ async function createSelforganizedConference(eventsConference: FixtureConference
 
     await Events.insertAsync(event);
   }
+}
+
+const onlinePlanningEventCount = 7;
+const onlinePlanningIntervalDays = 14;
+
+async function createOnlinePlanningEvents(weekstart: Date) {
+  const group = await Groups.findOneAsync({
+    name: "Planning",
+    region: "9JyFCoKWkxnf8LWPh",
+  });
+  const venue = await Venues.findOneAsync({
+    name: "Online",
+    region: "9JyFCoKWkxnf8LWPh",
+  });
+
+  if (!group || !venue) {
+    throw new Error("Unexpected undefined");
+  }
+
+  const regionZone = await LocalTime.zoneAsync(group.region);
+  const now = new Date();
+
+  await Promise.all(
+    Array.from({ length: onlinePlanningEventCount }, async (_, index) => {
+      const start = new Date(weekstart);
+      start.setDate(start.getDate() + 7 + index * onlinePlanningIntervalDays);
+      start.setHours(18, 0, 0, 0);
+      const end = new Date(start);
+      end.setHours(19, 0, 0, 0);
+      const startLocal = LocalTime.toString(start);
+      const endLocal = LocalTime.toString(end);
+      const title = `Planning`;
+
+      await Events.insertAsync({
+        _id: ensure.fixedId([group._id, `${index}`]),
+        tenant: group.tenant,
+        region: group.region,
+        title,
+        slug: StringTools.slug(title),
+        description: group.description || "",
+        categories: group.categories || [],
+        startLocal,
+        endLocal,
+        venue: {
+          _id: venue._id,
+          name: venue.name,
+          address: venue.address,
+          short: venue.short,
+          editor: venue.editor,
+        },
+        room: "https://meet.jit.si/openki-planning",
+        createdBy: group.createdby,
+        time_created: now,
+        time_lastedit: now,
+        groupId: group._id,
+        internal: true,
+        sendReminder: PublicSettings.sendReminderPreset,
+        organizations: group.organizations,
+        teamOrganizations: [],
+        start: regionZone.fromString(startLocal).toDate(),
+        end: regionZone.fromString(endLocal).toDate(),
+      } as unknown as EventEntity);
+    }),
+  );
 }

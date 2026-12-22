@@ -177,6 +177,22 @@ export const venues: VenueTemplate[] = [
     name: "Kaffee Zähringer",
     address: "Zähringerplatz 11, 8001 Zürich, Schweiz",
   },
+  {
+    name: "Online",
+    short: "Online",
+    address: "Somewhere in the cyber space",
+    route: "",
+    description:
+      '<p>Use this venue for virtual meetings. <br /><br />We recommend using <a href="https://meet.jit.si/" rel="nofollow">Jitsi</a> or <a href="https://bigbluebutton.org/" rel="nofollow">BigBlueButton</a>.</p>',
+    maxPeople: 0,
+    maxWorkplaces: 0,
+    facilities: {},
+    restrictedUse: false,
+    allowParallelEvents: true,
+    createdby: "Kopf",
+    editor: "Kopf",
+    editOrganization: "Openki",
+  },
   ...myceliaRegions.map((region) => ({
     region,
     ...mycelia,

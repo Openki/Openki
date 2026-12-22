@@ -86,7 +86,7 @@ export async function generate() {
       event.venue = {
         _id: venue._id,
         name: venue.name,
-        loc: venue.loc,
+        ...(venue.loc ? { loc: venue.loc } : {}),
         address: venue.address,
         short: venue.short,
         editor: venue.editor,
