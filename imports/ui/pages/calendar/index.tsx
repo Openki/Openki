@@ -26,10 +26,6 @@ export function CalendarPage(props: Record<string, string>) {
   // Read URL state
   const date = region?.calendarStartDate || now;
   filter.set("start", moment(date).startOf("week")).read(props);
-  // Show internal events only when a organization or venue is specified
-  if (!props.organization && !props.venue && props.internal === undefined) {
-    filter.disable("internal");
-  }
   filter.set("region", region?._id || "all");
 
   const filterQuery = filter.toQuery();
@@ -40,6 +36,16 @@ export function CalendarPage(props: Record<string, string>) {
 
   filterQuery.after = after;
   filterQuery.end = end;
+
+  if (props.internal !== undefined) {
+    filterQuery.internal = props.internal === "1";
+  } else {
+    // Show internal events only when a organization or venue is specified
+    if (!props.organization && !props.venue) {
+      filterQuery.internal = false;
+    }
+  }
+
   const [isLoading, events] = useFindFilter(filterQuery);
 
   function days() {

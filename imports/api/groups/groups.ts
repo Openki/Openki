@@ -106,6 +106,7 @@ export interface GroupEntity {
   time_lastedit: Date;
   roles: GroupRole[];
   members: GroupMember[];
+  /** Groups are only displayed inside a organization or venue specific view */
   internal: boolean;
   singleEvent: boolean;
   archived?: boolean;
@@ -246,6 +247,7 @@ export const FindFilterPattern = {
   state: Match.Maybe([StringEnum("proposal", "resting", "upcomingEvent")]),
   categories: Match.Maybe([String]),
   needsRole: Match.Maybe([String]),
+  /** only groups that are internal (if true) or public (if false), Default: Show both */
   internal: Match.Maybe(Boolean),
   archived: Match.Maybe(Boolean),
   userInvolved: Match.Maybe(String),

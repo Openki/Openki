@@ -85,7 +85,7 @@ export interface EventEntity {
   time_lastedit: Date;
   /** group._id of parent group, optional */
   groupId?: string;
-  /** (Events are only displayed when organization or venue-filter is active) */
+  /** Events are only displayed inside a organization or venue specific view */
   internal: boolean;
   /** Send a reminder to all attendees of an event just before the event starts */
   sendReminder: boolean;
