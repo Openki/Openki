@@ -33,9 +33,10 @@ export function Richtext(props: Props) {
   const isRTL = useSessionEquals("textDirectionality", "rtl");
   const locale = useSession("locale");
 
-  function handleChange(event: React.KeyboardEvent<HTMLDivElement>) {
-    const element = event.currentTarget;
-
+  // MediumEditor calls subscribers of "editableInput" as listener(data, editable).
+  // On the createLink path data is a plain object without currentTarget,
+  // so we take the editable element from the second argument.
+  function handleChange(_data: unknown, element: HTMLElement) {
     let value = "";
     if (element.innerText.trim()) {
       value = element.innerHTML;
