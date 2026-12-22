@@ -278,7 +278,6 @@
   "group.delete.confirm.archiveButton": "يفضل الأرشفة",
   "group.delete.confirm.button": "حذف هذه الدورة {GROUP} وفعالياتها",
   "group.description.placeholder": "إشرح فكرتك , وذلك ليجد اقتراحك أكبر عدد من الأشخاص  و يعلموا ما توقعت",
-  "group.detail.remove.other.team": "حذف هذا الشخص من الفريق ؟",
   "group.detail.remove.yourself.team": "حذف عضويتك من الفريق؟ فقط الأعضاء الآخرين يمكنهم إضافتك مرة أخرى.",
   "group.details.eventsLoadingHeader": "فعاليات",
   "group.details.is-proposalTag": "اقتراح",

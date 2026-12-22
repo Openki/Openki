@@ -296,7 +296,6 @@
   "group.delete.confirm.archiveButton": "Preferisci archiviare",
   "group.delete.confirm.button": "Elimina {GROUP} e i suoi eventi",
   "group.description.placeholder": "Descrivi la tua idea, così più persone la troveranno e sapranno cosa aspettarsi.",
-  "group.detail.remove.other.team": "Rimuovere questo membro dal team?",
   "group.detail.remove.yourself.team": "Rimuovere te stesso dal team? Solo un altro membro può aggiungerti nuovamente.",
   "group.details.eventsLoadingHeader": "Eventi",
   "group.details.is-proposalTag": "Proposta",
