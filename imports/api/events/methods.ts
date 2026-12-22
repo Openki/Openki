@@ -244,6 +244,10 @@ export const save = ServerMethod(
       throw new Meteor.Error(401, "not permitted");
     }
 
+    if (!isNew && Date.now() > event.end.getTime()) {
+      throw new Meteor.Error(401, "cannot edit, event has already passed");
+    }
+
     const region = await Regions.findOneAsync(event.region);
 
     if (!region) {
@@ -260,7 +264,7 @@ export const save = ServerMethod(
         throw new Meteor.Error(400, "Invalid start date");
       }
 
-      if (startMoment.isBefore(new Date())) {
+      if (startMoment.isBefore(now)) {
         if (isNew) {
           throw new Meteor.Error(400, "Event start in the past");
         }
@@ -672,6 +676,10 @@ export const cancel = ServerMethod(
 
     const { event, operator } = await checkEditAllowed(eventId);
 
+    if (Date.now() > event.end.getTime()) {
+      throw new Meteor.Error(401, "cannot cancel, event has already passed");
+    }
+
     await Events.updateAsync(event._id, { $set: { canceled: true } });
 
     if (event.participants?.length) {
@@ -687,7 +695,11 @@ export const cancel = ServerMethod(
 export const uncancel = ServerMethod("event.uncancel", async (eventId: string) => {
   check(eventId, String);
 
-  await checkEditAllowed(eventId);
+  const { event } = await checkEditAllowed(eventId);
+
+  if (Date.now() > event.end.getTime()) {
+    throw new Meteor.Error(401, "cannot uncancel, event has already passed");
+  }
 
   await Events.updateAsync(eventId, { $set: { canceled: false } });
 });

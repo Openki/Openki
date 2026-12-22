@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Router } from "meteor/iron:router";
 import { useTranslation } from "react-i18next";
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
+import { useReactiveNow } from "/imports/utils/reactive-now";
 
 import * as Alert from "/imports/api/alerts/alert";
 import { EventModel } from "/imports/api/events/events";
@@ -108,6 +109,8 @@ export function Display({
 }) {
   const { t } = useTranslation();
   const user = useUser();
+  const now = useReactiveNow();
+  const isPast = now.getTime() > event.end.getTime();
 
   const [replicating, setReplicating] = useState(false);
   const [canceling, setCanceling] = useState(false);
@@ -143,6 +146,7 @@ export function Display({
   }
   function deleteConfirmDialogAttr(): DeleteConfirmDialogProps {
     return {
+      isPast,
       onCancel: async () => {
         setCanceling(true);
         setExpanded(false);
@@ -248,7 +252,7 @@ export function Display({
       {event.editableBy(user) &&
         (!isExpanded() ? (
           <div className="actions">
-            <ButtonEdit id="events-display-body-edit" onClick={onEdit} />
+            {!isPast && <ButtonEdit id="events-display-body-edit" onClick={onEdit} />}
             <Button
               id="events-display-body-repeat"
               className="btn-edit"
@@ -256,28 +260,35 @@ export function Display({
             >
               {t("event.details.repl_menu_btn", "Repeat")}
             </Button>
-            <a
-              className="btn btn-edit"
-              href={Router.path("calEvent", event)}
-              title={t("event.detail.download_cal", "Download event to my calendar")}
-              onClick={handleDownload}
-            >
-              {t("event.details.download", "Download")}
-            </a>
-            {!event.canceled ? (
-              <Button id="events-display-body-cancel" className="btn-remove" onClick={handleCancel}>
-                {t("event.details.cancel", "Cancel this event")}
-              </Button>
-            ) : (
-              <Button
-                submit
-                id="events-display-body-uncancel"
-                className="btn-edit"
-                onClick={handleUncancel}
+            {!isPast && (
+              <a
+                className="btn btn-edit"
+                href={Router.path("calEvent", event)}
+                title={t("event.detail.download_cal", "Download event to my calendar")}
+                onClick={handleDownload}
               >
-                {t("event.details.uncancel", "Uncancel this event")}
-              </Button>
+                {t("event.details.download", "Download")}
+              </a>
             )}
+            {!isPast &&
+              (!event.canceled ? (
+                <Button
+                  id="events-display-body-cancel"
+                  className="btn-remove"
+                  onClick={handleCancel}
+                >
+                  {t("event.details.cancel", "Cancel this event")}
+                </Button>
+              ) : (
+                <Button
+                  submit
+                  id="events-display-body-uncancel"
+                  className="btn-edit"
+                  onClick={handleUncancel}
+                >
+                  {t("event.details.uncancel", "Uncancel this event")}
+                </Button>
+              ))}
             <ButtonDelete id="events-display-confirmDelete" onClick={handleExpand} />
           </div>
         ) : (
