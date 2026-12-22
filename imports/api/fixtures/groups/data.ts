@@ -1705,7 +1705,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/JSON-API">JSON API</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Learning">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Learning">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -1758,7 +1758,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Tenants">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Tenants">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -1819,7 +1819,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Festival-Calendar%20(NHW)">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Festival-Calendar%20(NHW)">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: [],
@@ -1884,7 +1884,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/schedule-xml">Schedule XML and Giggity integration</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Share-a-Skill%20Week%20(ZL)">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Share-a-Skill%20Week%20(ZL)">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team"],
@@ -1947,7 +1947,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/kiosk/rummage">Rummage kiosk</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Projects">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Projects">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],
@@ -2018,7 +2018,7 @@ export const groups = [
   <li><a href="https://gitlab.com/Openki/Openki/-/wikis/Region-Settings">Region settings</a></li>
 </ul>
 
-<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.ts#:~:text=Selforganized%20Conference">/fixtures/regions/data.ts</a>.</p>
+<p>The complete example configuration is available in <a href="https://gitlab.com/Openki/Openki/-/blob/dev/imports/api/fixtures/regions/data.jsonc#:~:text=Selforganized%20Conference">/fixtures/regions/data.jsonc</a>.</p>
 `,
     image: "groups/image/details/6f77c440138bc295e8786851.png",
     roles: ["team", "participant"],

@@ -1,7 +1,8 @@
 import { Log } from "../../log/log";
 import { RegionEntity, Regions } from "../../regions/regions";
 import { ensure } from "../ensureFixture";
-import { regions } from "./data";
+import regionsData from "./data.jsonc";
+const { regions } = regionsData;
 
 export async function create() {
   for (const template of regions) {

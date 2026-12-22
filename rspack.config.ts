@@ -101,6 +101,16 @@ export default defineConfig((Meteor) => {
             publicPath: Meteor.isDevelopment ? "/__rspack__/" : "/",
           },
         },
+        // JSONC loader: parse JSON with Comments files
+        {
+          test: /\.jsonc$/i,
+          type: "json",
+          use: [
+            {
+              loader: require.resolve("./rspack/jsonc-loader.cjs"),
+            },
+          ],
+        },
         ...(Meteor.isServer
           ? [
               {
