@@ -13,10 +13,6 @@
     color: $primary;
   }
 
-  &:focus {
-    outline: none;
-  }
-
   &.active {
     color: color.adjust($green, $lightness: -50%);
   }

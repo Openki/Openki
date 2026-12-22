@@ -12,15 +12,7 @@
 }
 
 .filter-heading {
-  color: $primary;
-  display: none;
-  margin: 0 0 15px;
-}
-
-.filter.open .filter-heading {
   border-bottom: 1px solid $blue-lighter;
-  display: block;
-  padding-bottom: 10px;
 }
 
 .filter-component ~ .filter-component {

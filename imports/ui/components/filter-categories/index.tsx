@@ -15,6 +15,7 @@ import "./styles.scss";
 export interface Props {
   categories: string[] | undefined;
   onChange: (categories: string[]) => void;
+  inputId?: string;
 }
 
 interface CategoryOption {
@@ -41,7 +42,7 @@ function CategoryOptionComponent(props: OptionProps<CategoryOption, true>) {
   );
 }
 
-export function FilterCategories({ categories, onChange }: Props) {
+export function FilterCategories({ categories, onChange, inputId }: Props) {
   const { t } = useTranslation();
 
   const allCategories = Object.keys(Categories);
@@ -72,6 +73,7 @@ export function FilterCategories({ categories, onChange }: Props) {
 
   return (
     <ReactSelect
+      {...(inputId !== undefined ? { inputId } : {})}
       isMulti
       value={value}
       options={options}

@@ -7,6 +7,7 @@ import { cx } from "/imports/utils/cx";
 import { predefinedRole } from "/imports/api/groups/lib/Role";
 
 import { FilterCategories } from "/imports/ui/components/filter-categories";
+import { FormControl } from "/imports/ui/components/form-control";
 import { RoleIcon } from "/imports/ui/components/RoleIcon";
 import { RoleEntity } from "/imports/utils/PublicSettings";
 
@@ -38,9 +39,9 @@ function RolesFilter({
 
   return (
     <div aria-labelledby="filter-group-roles" className="col-md-3 filter-component" role="group">
-      <h4 className="filter-component-header" id="find-filter-groups">
+      <h5 className="filter-component-header" id="find-filter-groups">
         {t("find.filter.groupRoles", "Roles")}
-      </h4>
+      </h5>
       <RolesButton
         regionRoles={filterableRoles}
         needsRole={needsRole}
@@ -103,6 +104,8 @@ export interface Props {
   onNeedsRoleClick: (role: string) => void;
   onNeedsRoleMouseOver: (role: string) => void;
   onNeedsRoleMouseOut: (role: string) => void;
+  sort: string;
+  onSortChange: (sort: string) => void;
 }
 
 export function AdditionalFilters(props: Props) {
@@ -127,8 +130,28 @@ export function AdditionalFilters(props: Props) {
         />
       )}
       <div className="col-md-3 filter-component">
-        <h4 className="filter-component-header">{t("find.filter.categories", "Categories")}</h4>
-        <FilterCategories categories={props.categories} onChange={props.onCategoriesChange} />
+        <label className="form-label" htmlFor="groups-filter-categories">
+          {t("find.filter.categories", "Categories")}
+        </label>
+        <FilterCategories
+          inputId="groups-filter-categories"
+          categories={props.categories}
+          onChange={props.onCategoriesChange}
+        />
+        <div className="mt-3">
+          <FormControl
+            id="groups-sort"
+            type="select"
+            label={t("find.filter.sort.label", "Sort by")}
+            options={{
+              "": t("find.filter.sort.lastChanged", "Last changed"),
+              "-time_created": t("find.filter.sort.lastCreated", "Last created"),
+              "-interested": t("find.filter.sort.mostInterested", "Most interested"),
+            }}
+            value={props.sort}
+            onChange={props.onSortChange}
+          />
+        </div>
       </div>
     </>
   );

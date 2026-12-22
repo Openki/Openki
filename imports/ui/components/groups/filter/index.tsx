@@ -89,21 +89,20 @@ export function Filter(props: Props) {
     <div className={cx("filter", filterClasses())}>
       {showingFilters && (
         <h4 className="filter-heading text-end">
-          <div className="filter-captions-header-buttons">
-            <button
-              id="filter-remove-btn"
-              className="btn btn-lg btn-link p-0"
-              type="button"
-              onClick={props.onToggleFilters}
-            >
-              <span className="d-inline">{t("find.hideFilters", "Remove all filters")}</span>
-            </button>
-          </div>
+          <button
+            id="filter-remove-btn"
+            className="btn btn-link p-0"
+            type="button"
+            onClick={props.onToggleFilters}
+          >
+            {t("find.hideFilters", "Remove all filters")}{" "}
+            <span className="fa-solid fa-xmark fa-fw" />
+          </button>
         </h4>
       )}
       <div className="row">
         <div className="col filter-component">
-          <h4 className="filter-component-header">{t("find.filter.groupStates", "States")}</h4>
+          <h5 className="filter-component-header">{t("find.filter.groupStates", "States")}</h5>
           <div className="row gx-3">
             {StateFilters.map((stateFilter) => (
               <div key={stateFilter.name} className="col filter-captions-column">

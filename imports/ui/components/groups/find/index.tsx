@@ -45,21 +45,26 @@ export function Find({ query }: Props) {
   const groupLimit = groupsAmount || groupBlockSize;
   const [isLoading, groups] = useFindFilter(groupsQuery, groupLimit + 1, 0, sort.spec());
 
-  const active = VisibleFilters.some((f) => filter.get(f));
+  const active = VisibleFilters.some((f) => filter.get(f)) || Boolean(query.sort);
   const [showingFilters, setShowingFilters] = useState(active);
 
   const routeName = useCurrentRouteName();
   const params = useParams();
 
-  function update() {
-    const query = filter.toParams();
+  function update(sortParam?: string) {
+    const newQuery: Record<string, string | undefined> = { ...filter.toParams() };
 
-    delete query.region; // HACK region is kept in the session (for bad reasons)
-    delete query.internal;
+    delete newQuery.region; // HACK region is kept in the session (for bad reasons)
+    delete newQuery.internal;
 
     const groupsAmount = filter.get("groupsAmount");
     if (groupsAmount && groupsAmount <= groupBlockSize) {
-      delete query.groupsAmount;
+      delete newQuery.groupsAmount;
+    }
+
+    const sort = sortParam !== undefined ? sortParam : query.sort;
+    if (sort) {
+      newQuery.sort = sort;
     }
 
     routerAutoscroll.cancelNext();
@@ -68,10 +73,15 @@ export function Find({ query }: Props) {
     const routeParams =
       routeName === "organizationDetails" ? { _id: params._id, short: params.short } : {};
     if (routeName === "organizationDetails") {
-      delete query.organization;
+      delete newQuery.organization;
     }
 
-    Router.go(routeName, routeParams, { query });
+    Router.go(routeName, routeParams, { query: newQuery });
+  }
+
+  function onSortChange(sort: string) {
+    filter.disable("groupsAmount");
+    update(sort);
   }
 
   function searchFieldAttr(): SearchFieldProps {
@@ -175,6 +185,8 @@ export function Find({ query }: Props) {
           activate: true,
         });
       },
+      sort: query.sort ?? "",
+      onSortChange,
     };
   }
 
@@ -190,15 +202,11 @@ export function Find({ query }: Props) {
     }
     return group;
   }
-  function hasResults() {
-    return groups.length > 0;
-  }
-  function hasMore() {
-    return groups.length > groupLimit;
-  }
-  function results() {
-    return groups.slice(0, groupLimit);
-  }
+
+  const hasResults = groups.length > 0;
+  const hasMore = groups.length > groupLimit;
+  const results = groups.slice(0, groupLimit);
+
   function filteredRegion() {
     return Boolean(filter.get("region"));
   }
@@ -293,16 +301,16 @@ export function Find({ query }: Props) {
       <div className="page-component">
         {isLoading() ? (
           <LoadingPage />
-        ) : hasResults() ? (
+        ) : hasResults ? (
           <>
             <GroupList
-              groups={results()}
+              groups={results}
               organizationTagEvents={organizationTagEvents()}
               categoryTagEvents={categoryTagEvents()}
               containsPropose
               organization={filter.get("organization")}
             />
-            {hasMore() && (
+            {hasMore && (
               <div className="text-center mt-3">
                 <button
                   type="button"
