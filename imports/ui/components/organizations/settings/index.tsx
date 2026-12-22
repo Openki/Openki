@@ -3,18 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Router } from "meteor/iron:router";
 import { PublicSettings } from "/imports/utils/PublicSettings";
 import { useDateTimeFormat } from "/imports/ui/hooks/useDateTimeFormat";
-import { useUser, useUserId } from "/imports/ui/hooks/react-meteor-data";
-import { useTracker } from "meteor/react-meteor-data";
+import { useUser } from "/imports/ui/hooks/react-meteor-data";
 
 import * as Alert from "/imports/api/alerts/alert";
-import {
-  OrganizationModel,
-  Organizations,
-  OrganizationMember,
-} from "/imports/api/organizations/organizations";
+import { OrganizationModel, Organizations } from "/imports/api/organizations/organizations";
 import * as OrganizationsMethods from "/imports/api/organizations/methods";
 import { UserModel } from "/imports/api/users/users";
-import { useFindFilter } from "/imports/api/users/publications";
 
 import {
   type UploadImage,
@@ -25,94 +19,10 @@ import { getUserName } from "/imports/ui/lib/getUserName";
 import { DeleteConfirm } from "../../DeleteConfirm";
 import { ProfileLink } from "/imports/ui/components/profile-link";
 import { FormControl } from "/imports/ui/components/form-control";
+import { RemoveMember } from "/imports/ui/components/organizations/settings/RemoveMember";
+import { FoundUsers } from "/imports/ui/components/organizations/settings/FoundUsers";
 
 import "./styles.scss";
-
-function RemoveMember({
-  user,
-  notify,
-  onRemove,
-}: OrganizationMember & { onRemove: (memberId: string) => void }) {
-  const { t } = useTranslation();
-  const userName = useTracker(() => getUserName(user));
-  const currentUserId = useUserId();
-
-  return (
-    <div className="tag tag-btn organization-member-tag-btn-remove ">
-      <button
-        type="button"
-        aria-label={t("organizations.settings.removeMember", "remove member")}
-        data-bs-title={t("organizations.settings.removeMember", "remove member")}
-        onClick={() => onRemove(user)}
-      >
-        <i className="fa-solid fa-xmark fa-fw" /> {userName}
-        {currentUserId !== user &&
-          (notify ? (
-            <i className="fa-solid fa-bell fa-fw" />
-          ) : (
-            <i className="fa-solid fa-bell-slash fa-fw" />
-          ))}
-      </button>
-    </div>
-  );
-}
-
-function AddMember({ user, onClick }: { user: UserModel; onClick: (user: UserModel) => void }) {
-  const { t } = useTranslation();
-
-  return (
-    <div key={user._id} className="tag-group-addon-unit">
-      <div className="tag tag-btn organization-member-tag-btn-add ">
-        <button
-          title={t("organizations.settings.addMember", "add as member")}
-          type="button"
-          onClick={() => onClick(user)}
-        >
-          <i className="fa-solid fa-plus fa-fw" /> {user.getDisplayName()}
-        </button>
-      </div>
-      <div className="tag tag-link organization-member-tag-profile addon">
-        <a
-          href={Router.path("userprofile", user)}
-          aria-label={t("organizations.settings.member.profile", "Visit profile for {USER}", {
-            USER: user.getDisplayName(),
-          })}
-          data-bs-title={t("organizations.settings.member.profile", "Visit profile for {USER}", {
-            USER: user.getDisplayName(),
-          })}
-        >
-          <i className="fa-solid fa-user fa-fw" />
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function FoundUsers({
-  organization,
-  userSearch,
-  onAdd,
-}: {
-  organization: OrganizationModel;
-  userSearch: string;
-  onAdd: (user: UserModel) => void;
-}) {
-  const [isLoading, users] = useFindFilter(userSearch, {
-    exclude: organization.members.map((m) => m.user),
-  });
-
-  if (isLoading()) {
-    return null;
-  }
-
-  return (
-    <>
-      {users.map((user) => (
-        <AddMember key={user._id} user={user} onClick={onAdd} />
-      ))}
-    </>
-  );
-}
 
 const WikiBaseUrl = "https://gitlab.com/Openki/Openki/-/wikis/";
 function wikiUrl(slug: string) {
