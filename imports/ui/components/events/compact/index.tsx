@@ -8,7 +8,7 @@ import { useDateTimeFormat } from "/imports/ui/hooks/useDateTimeFormat";
 import { cx } from "/imports/utils/cx";
 
 import { InternalIndicator } from "/imports/ui/components/internal-indicator";
-import { RoomTag, VenueLink } from "/imports/ui/components/venues/link";
+import { VenueLink } from "/imports/ui/components/venues/link";
 
 import "./styles.scss";
 
@@ -76,21 +76,14 @@ export function EventCompact({
         <span className="event-compact-time">
           {timeFormat(event.startLocal)} - {timeFormat(event.endLocal)}
         </span>
-        {withVenue
-          ? !!event.venue && (
-              <>
-                <br />
-                <div className="tag-group">
-                  <VenueLink venue={event.venue} room={event.room} openInNewTab={openInNewTab} />
-                </div>
-              </>
-            )
-          : !!event.room && (
-              <>
-                <br />
-                <RoomTag name={event.room} />
-              </>
-            )}
+        {withVenue && !!event.venue && (
+          <>
+            <br />
+            <div className="tag-group">
+              <VenueLink venue={event.venue} openInNewTab={openInNewTab} />
+            </div>
+          </>
+        )}
       </div>
       <div className="flex-grow-1" style={bodyStyle(event, withImage)}>
         <div className="event-compact-body m-2 line-clamp-4">

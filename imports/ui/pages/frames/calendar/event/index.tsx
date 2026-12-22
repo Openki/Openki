@@ -9,6 +9,7 @@ import { useReactiveNow } from "/imports/utils/reactive-now";
 import { useSiteName } from "/imports/utils/getSiteName";
 import { Router } from "meteor/iron:router";
 import { cx } from "/imports/utils/cx";
+import { isUrl } from "/imports/utils/url-tools";
 
 export interface Props {
   event: EventModel;
@@ -104,7 +105,7 @@ export function Event({ event, hideRsvp }: Props) {
               ) : (
                 event.venue?.name
               )}
-              {!!event.room && <> - {event.room}</>}
+              {!!event.room && !isUrl(event.room) && <> - {event.room}</>}
             </div>
           </div>
           <div className="row">

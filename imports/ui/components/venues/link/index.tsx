@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { useUser } from "/imports/ui/hooks/react-meteor-data";
 import { cx } from "/imports/utils/cx";
+import { isUrl } from "/imports/utils/url-tools";
 
 import { Icon } from "../Icon";
 
@@ -95,8 +96,13 @@ export function RoomTag({ name }: { name: string | undefined }) {
   return (
     <div className="tag fw-light">
       <i className="fa-solid fa-signs-post fa-fw" />
-      &nbsp;
-      {name}
+      {!isUrl(name) ? (
+        name
+      ) : (
+        <a href={name} rel="nofollow">
+          {name}
+        </a>
+      )}
     </div>
   );
 }
