@@ -912,7 +912,7 @@ RouterAsync.route("timetable", {
         RelStartEnd)[][];
       for (const roomRow of roomRows) {
         if (placed) {
-          return;
+          break;
         }
         const [first, ...remainingEvents] = roomRow;
         let last = first.end;
