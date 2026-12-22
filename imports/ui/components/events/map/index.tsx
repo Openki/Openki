@@ -21,10 +21,9 @@ import { Fragment } from "react";
 export interface Props {
   events: EventModel[];
   fullscreenControl?: boolean | undefined;
-  openLinksInNewTab?: boolean | undefined;
 }
 
-export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Props) {
+export function EventsMap({ events, fullscreenControl }: Props) {
   const locale = useSession("locale");
 
   const eventMarkerIcon = new DivIcon({
@@ -125,7 +124,7 @@ export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Prop
           >
             <Popup>
               <h4>
-                <VenueTag venue={mark.venue} openInNewTab={openLinksInNewTab} />
+                <VenueTag venue={mark.venue} />
               </h4>
               <div className="group-event-list">
                 <EventList
@@ -133,7 +132,6 @@ export function EventsMap({ events, fullscreenControl, openLinksInNewTab }: Prop
                   withDate={true}
                   withImage={true}
                   withVenue={false}
-                  openInNewTab={openLinksInNewTab}
                 />
               </div>
             </Popup>

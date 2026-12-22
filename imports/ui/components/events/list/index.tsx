@@ -9,10 +9,9 @@ export interface Props {
   withDate?: boolean | undefined;
   withImage?: boolean | undefined;
   withVenue?: boolean | undefined;
-  openInNewTab?: boolean | undefined;
 }
 
-export function EventList({ dataEvents, withDate, withImage, withVenue, openInNewTab }: Props) {
+export function EventList({ dataEvents, withDate, withImage, withVenue }: Props) {
   return (
     <div className="container-fluid">
       <div className="row">
@@ -23,7 +22,6 @@ export function EventList({ dataEvents, withDate, withImage, withVenue, openInNe
               withDate={withDate}
               withImage={withImage}
               withVenue={withVenue}
-              openInNewTab={openInNewTab}
             />
           </div>
         ))}

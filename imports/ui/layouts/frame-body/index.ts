@@ -13,10 +13,16 @@ const Template = TemplateAny as TemplateStaticTyped<"frameLayout">;
 
 const template = Template.frameLayout;
 
+// fix that the embed frame change unexpected to an other content. See: https://gitlab.com/Openki/Openki/-/work_items/2283
+const frameBase = document.createElement("base");
+frameBase.target = "_blank";
+
 /** The href/url Openki was loaded. */
 const initialHref = document.location.href;
 
 template.onRendered(() => {
+  document.head.appendChild(frameBase);
+
   // observe height changes of the frame and send it to the parent. See: https://gitlab.com/Openki/Openki/-/issues/2052
   // You can add the /plugins/iframeHeightAdjust.js into your website to adjust the size of the iframe to the size of the inner content.
   const frame = document.querySelector(".frame");
@@ -104,4 +110,8 @@ template.onRendered(() => {
   });
 
   Tooltips.enable();
+});
+
+template.onDestroyed(() => {
+  frameBase.remove();
 });

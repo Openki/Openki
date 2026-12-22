@@ -108,6 +108,7 @@ export function EditVenue({ region: regionId, event, value, onChange, errors, on
                       (!!errors.venue || !!errors.startEndVenue) && "is-invalid",
                     )}
                   >
+                    {/* Open the page in a new tab so that editing is not interrupted. */}
                     <VenueTag className="flex-fill" venue={value} openInNewTab />
                     <button
                       type="button"

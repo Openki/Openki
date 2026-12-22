@@ -34,16 +34,9 @@ export interface Props {
   withDate?: boolean | undefined;
   withImage?: boolean | undefined;
   withVenue?: boolean | undefined;
-  openInNewTab?: boolean | undefined;
 }
 
-export function EventCompact({
-  event,
-  withDate,
-  withImage,
-  withVenue = true,
-  openInNewTab,
-}: Props) {
+export function EventCompact({ event, withDate, withImage, withVenue = true }: Props) {
   const { t } = useTranslation();
   const { dayOfWeek, calendarDayShort, timeFormat } = useDateTimeFormat();
   const userId = useUserId();
@@ -80,7 +73,7 @@ export function EventCompact({
           <>
             <br />
             <div className="tag-group">
-              <VenueLink venue={event.venue} openInNewTab={openInNewTab} />
+              <VenueLink venue={event.venue} />
             </div>
           </>
         )}
@@ -92,7 +85,6 @@ export function EventCompact({
             <a
               className="stretched-link text-body"
               href={Router.path("showEvent", event)}
-              target={openInNewTab ? "_blank" : ""}
               rel="noreferrer"
             >
               {event.title}

@@ -131,7 +131,7 @@ export function EventsPage(props: Record<string, string>) {
 
       {control() && <Day {...calendarNavAttr()} />}
       <div className="frame-events">
-        <EventList dataEvents={take(events, limit)} withDate withImage openInNewTab />
+        <EventList dataEvents={take(events, limit)} withDate withImage />
       </div>
     </>
   );

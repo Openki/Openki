@@ -170,12 +170,7 @@ export function WeekPage(props: Record<string, string>) {
             <div className="frame-week-date-events">
               {!isLoading() ? (
                 hasDayEvents(weekday) ? (
-                  <EventList
-                    dataEvents={weekday.dayEvents}
-                    withDate={false}
-                    withImage={true}
-                    openInNewTab={true}
-                  />
+                  <EventList dataEvents={weekday.dayEvents} withDate={false} withImage={true} />
                 ) : (
                   <div className="text-center">
                     {t("frameCalendar.nothingOnThisDay", "Relax, nothing happening today.")}

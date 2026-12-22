@@ -107,13 +107,13 @@ export function RoomTag({ name }: { name: string | undefined }) {
   );
 }
 
-export function VenueLink({ venue, room, openInNewTab }: Props) {
+export function VenueLink({ venue, room }: Props) {
   if (!venue?.name) {
     return null;
   }
   return (
     <>
-      <VenueTag venue={venue} openInNewTab={openInNewTab} /> <RoomTag name={room} />
+      <VenueTag venue={venue} /> <RoomTag name={room} />
     </>
   );
 }

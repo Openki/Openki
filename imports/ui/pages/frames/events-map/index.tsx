@@ -33,7 +33,7 @@ export function FrameEventsMapPage() {
       <MetaTags title={t("frameEventsMap.windowtitle", "Events map")} />
 
       <div className="vh-100">
-        <EventsMap events={events} openLinksInNewTab />
+        <EventsMap events={events} />
       </div>
     </>
   );
