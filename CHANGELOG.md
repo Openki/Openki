@@ -1,3 +1,18 @@
+# Upcoming
+
+## Highlights
+
+- **Online venues**: Venues can now be online, with a URL instead of a physical address. See wiki.
+- **Organization settings views**: All frame and kiosk views are now listed in the organization settings as copyable links, each with a link to the wiki documentation.
+- **Menu item renamed**: The "Create" menu item is now called "Propose", with a light bulb icon.
+
+## Fixes
+
+- **Rooms as links**: Rooms that contain a URL are now shown as a link; the room is hidden where it is not useful and not shown in the compact view.
+- **Timetable rendering**: Fixed a bug where timetable page could not be found.
+- **Link security**: Links in `plainToHtml` now have `rel="nofollow"`.
+- **Custom roles**: Removed the `id` from the role definition for custom roles.
+
 # v0.16.1 - 2026-12-21
 
 ## Fixes
