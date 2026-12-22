@@ -189,7 +189,7 @@
         "roles": [
           { "id": "host", "type": "predefined" },
           { "id": "participant", "type": "predefined" },
-          { "id": "", "label": "Keyholder", "type": "custom" }
+          { "label": "Keyholder", "type": "custom" }
         ]
       },
       {
@@ -204,7 +204,7 @@
         "roles": [
           { "id": "team", "type": "predefined" },
           { "id": "participant", "type": "predefined" },
-          { "id": "", "label": "Specialist", "type": "custom" }
+          { "label": "Specialist", "type": "custom" }
         ]
       }
     ],
