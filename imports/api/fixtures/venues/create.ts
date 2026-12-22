@@ -56,7 +56,7 @@ export async function create() {
     assignIn(venue, venueData);
 
     // make a exception for the online venue
-    if (venueData.name === "Online" ) {
+    if (venueData.name === "Online") {
       delete venue.loc;
     }
 
