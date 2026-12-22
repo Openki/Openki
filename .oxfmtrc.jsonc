@@ -11,6 +11,16 @@
 
     // Preserve formatting of Blaze templates for readability
     // NOTE: These ignore rules can be removed after migrating away from Blaze and `iron:router`.
-    "*.html",
+    "*.html"
   ],
+
+  // JSONC without trailing commas, so content can copy to plain JSON more easily
+  "overrides": [
+    {
+      "files": ["*.jsonc"],
+      "options": {
+        "trailingComma": "none"
+      }
+    }
+  ]
 }

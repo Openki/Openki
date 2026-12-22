@@ -49,7 +49,7 @@
      */
     "headerLogo": {
       "src": "openki-logo-web-2020.svg",
-      "alt": "Openki Logo",
+      "alt": "Openki Logo"
     },
 
     /*
@@ -59,14 +59,14 @@
      */
     "headerLogoKiosk": {
       "src": "openki-logo-kiosk-2020.svg",
-      "alt": "Openki Logo",
+      "alt": "Openki Logo"
     },
 
     /* The default image used for avatars (color is changed using the CSS filter 'hue-rotate'). */
     "avatarLogo": {
       "src": "openki-logo-web-avatar-2020.svg",
       /* The value can be a string or a object with key & values for every language eg. `{ "en": "...", "de": "...", ... }` */
-      "alt": "User Avatar",
+      "alt": "User Avatar"
     },
 
     /*
@@ -74,17 +74,17 @@
      * from our s3 file storage (must start with the `"publicUrlBase"` setting).
      */
     "ogLogo": {
-      "src": "openki_logo_2018.png",
+      "src": "openki_logo_2018.png"
     },
 
     /*
      * NOTE: Temporarily, until openki.net and the theme are ready to define it more generally.
      */
     "rummageLogoBig": {
-      "src": "",
+      "src": ""
     },
     "rummageLogoSmall": {
-      "src": "",
+      "src": ""
     },
     "rummageLogoLink": "",
 
@@ -97,7 +97,7 @@
     /* Theming the ui */
     "theme": {
       /* Default: #38829c */
-      "brand": "#38829c",
+      "brand": "#38829c"
     },
 
     /* IDs of the tenants that should be displayed publicly, choose at least one */
@@ -116,8 +116,8 @@
        */
       "aboutLink": {
         "en": "/info/faq#what-is-an-openki-region",
-        "de": "...",
-      },
+        "de": "..."
+      }
     },
 
     /*
@@ -130,7 +130,7 @@
 
     /* Define alternative translation files */
     "i18nMapping": {
-      "de": "de-zuerich-lernt",
+      "de": "de-zuerich-lernt"
     },
 
     "matomo": {
@@ -147,7 +147,7 @@
        * Path to the matomo php tracker, appended to the "url" setting.
        * Default: "js/"
        */
-      "phpPath": "js/",
+      "phpPath": "js/"
     },
 
     /*
@@ -180,7 +180,7 @@
         /* Default: false */
         "github": false,
         /* Default: false */
-        "c3": false,
+        "c3": false
       },
 
       /*
@@ -237,8 +237,8 @@
         "vkontakte",
         "whatsapp",
         "copy-url",
-        "email",
-      ],
+        "email"
+      ]
     },
 
     "nav": {
@@ -283,9 +283,9 @@
            * defined in code
            * Deprecated: use "text" field instead (May 2026)
            */
-          "key": "...",
-        },
-      ],
+          "key": "..."
+        }
+      ]
     },
 
     /*
@@ -321,9 +321,9 @@
            * defined in code, a string or a object with key & values for every language
            * eg. `{ "en": "...", "de": "...", ... }`
            */
-          "text": "",
-        },
-      },
+          "text": ""
+        }
+      }
     ],
 
     /*
@@ -358,9 +358,9 @@
            * a string or a object with key & values for every language
            * eg. `{ "en": "...", "de": "...", ... }`
            */
-          "text": "",
-        },
-      },
+          "text": ""
+        }
+      }
     ],
 
     /*
@@ -405,8 +405,8 @@
             "short": {
               "en": "participant",
               "de": "teilnehmer",
-              "sv": "deltagare",
-            },
+              "sv": "deltagare"
+            }
 
             /*
              * A short description, shown on group create/edit.
@@ -445,7 +445,7 @@
              *          coordination team by clicking the megaphone next to their name."
              */
             // "notification.join.mail.intro": { ... },
-          },
+          }
         },
         "behavior": {
           /*
@@ -485,7 +485,7 @@
              * This role is given to a user on rsvp to a event.
              * Default: false
              */
-            "onRsvp": true,
+            "onRsvp": true
           },
 
           "notifications": {
@@ -503,8 +503,8 @@
              * Get an notification if a user posts a comment in the group discussion.
              * Default: false
              */
-            "onComment": true,
-          },
+            "onComment": true
+          }
         },
         /*
          * Permissions granted to the members of this role.
@@ -540,41 +540,41 @@
            * grant themselves additional permissions by assigning themselves the role.
            * For all custom roles use "CustomRole".
            */
-          "assignRoles": ["team"],
-        },
+          "assignRoles": ["team"]
+        }
       },
       {
         "id": "mentor",
         "appearance": {
           "icon": "fa-solid fa-graduation-cap",
           "proposal": true,
-          "filter": true,
+          "filter": true
         },
         "behavior": {
           "preset": false,
-          "editable": true,
+          "editable": true
         },
-        "permissions": {},
+        "permissions": {}
       },
       {
         "id": "host",
         "appearance": {
           "icon": "fa-solid fa-house",
           "proposal": true,
-          "filter": true,
+          "filter": true
         },
         "behavior": {
           "preset": false,
-          "editable": true,
+          "editable": true
         },
-        "permissions": {},
+        "permissions": {}
       },
       {
         "id": "team",
         "appearance": {
           "icon": "fa-solid fa-bullhorn",
           "proposal": false,
-          "filter": true,
+          "filter": true
         },
         "behavior": {
           "preset": true,
@@ -582,22 +582,22 @@
           "hasChat": true,
           "subscription": {
             "manual": "unless-occupied",
-            "onPropose": true,
+            "onPropose": true
           },
           "notifications": {
             "onJoin": true,
             "onRsvp": true,
-            "onComment": true,
-          },
+            "onComment": true
+          }
         },
         "permissions": {
           "editGroup": true,
           "moderateDiscussion": true,
           "notifyAllMembers": true,
           "accessAllChats": true,
-          "assignRoles": ["team"],
-        },
-      },
+          "assignRoles": ["team"]
+        }
+      }
     ],
 
     /*
@@ -620,7 +620,7 @@
          */
         "name": {
           "en": "Club",
-          "de": "Verein",
+          "de": "Verein"
         },
         /*
          * The description of the template (optional).
@@ -629,7 +629,7 @@
          */
         "description": {
           "en": "A group with a team that organizes the activities.",
-          "de": "Eine Gruppe mit einem Team, das die Aktivitäten organisiert.",
+          "de": "Eine Gruppe mit einem Team, das die Aktivitäten organisiert."
         },
         /*
          * The roles the group gets when the template is chosen.
@@ -638,15 +638,15 @@
         "roles": [
           {
             "id": "team",
-            "type": "predefined",
+            "type": "predefined"
           },
           {
             "id": "",
             "label": "Host",
-            "type": "custom",
-          },
-        ],
-      },
+            "type": "custom"
+          }
+        ]
+      }
     ],
 
     /* Default: [] */
@@ -676,22 +676,22 @@
          * text that is shown on hover the link
          * Deprecated: use "title" field instead (May 2026)
          */
-        "title_key": "navigation.footer.about.title",
+        "title_key": "navigation.footer.about.title"
       },
       {
         "link": "/info/faq",
-        "text": "FAQ",
+        "text": "FAQ"
       },
       {
         "link": "https://gitlab.com/Openki/Openki/",
         "text": "navigation.footer.powerdByOpenki",
-        "title": "navigation.footer.codeOnGitLab",
+        "title": "navigation.footer.codeOnGitLab"
       },
       {
         "link": "https://about.openki.net/privacy-policy/",
         "text": "main.privacyPolicy",
-        "title": "main.privacyPolicy.tooltip",
-      },
+        "title": "main.privacyPolicy.tooltip"
+      }
     ],
 
     /*
@@ -750,8 +750,8 @@
        */
       "link": {
         "en": "https://about.openki.net/en/ueber-uns/spenden/",
-        "de": "https://about.openki.net/ueber-uns/spenden/",
-      },
+        "de": "https://about.openki.net/ueber-uns/spenden/"
+      }
     },
 
     /*
@@ -773,13 +773,13 @@
     "categories": {
       "sports": ["martialarts", "teamsport", "artistry"],
       "handicraft": [],
-      "[categoryname]": ["subcategoryname1", "subcategoryname2"],
+      "[categoryname]": ["subcategoryname1", "subcategoryname2"]
     },
 
     /* file storage (public part) */
     "s3": {
-      "publicUrlBase": "https://984b.objectstorage.nineapis.ch/v1/AUTH_01234-xyz123/bucket-name",
-    },
+      "publicUrlBase": "https://984b.objectstorage.nineapis.ch/v1/AUTH_01234-xyz123/bucket-name"
+    }
   },
 
   /*
@@ -807,7 +807,7 @@
      * Comma separated list of recipients e-mail addresses that will appear on the "To:" field
      * Default: "admins@openki.net"
      */
-    "recipient": "badabuff@openki.net",
+    "recipient": "badabuff@openki.net"
   },
 
   /*
@@ -841,23 +841,23 @@
   "service": {
     "facebook": {
       "appId": "567890",
-      "secret": "123abcd",
+      "secret": "123abcd"
     },
     "github": {
       "clientId": "1234cdef",
-      "secret": "abcd1234",
+      "secret": "abcd1234"
     },
     "google": {
       "clientId": "01234-xyz123.apps.googleusercontent.com",
-      "secret": "XYz_123",
+      "secret": "XYz_123"
     },
     "c3": {
       "clientId": "",
       "secret": "",
       "authorizeUrl": "",
       "tokenUrl": "",
-      "userInfoUrl": "",
-    },
+      "userInfoUrl": ""
+    }
   },
 
   /* file storage, private part */
@@ -865,7 +865,7 @@
     "region": "nine-cz42",
     "bucketEndpoint": "https://984b.objectstorage.nineapis.ch/bucket-name",
     "accessKeyId": "abcd1234",
-    "secretAccessKey": "123abcd",
+    "secretAccessKey": "123abcd"
   },
 
   /*
@@ -900,9 +900,9 @@
       "comment": "client-side errors may contain sensitive data, drop them quickly",
       "grace": 7, // "grace": 7 means: After 7 days it will be removed
       "select": {
-        "tr": "clientError",
+        "tr": "clientError"
       },
-      "remove": true,
+      "remove": true
     },
     {
       "name": "drop resume-logins",
@@ -911,29 +911,29 @@
       "select": {
         "tr": "Login.Success",
         "body": {
-          "type": "resume",
-        },
+          "type": "resume"
+        }
       },
-      "remove": true, // "remove": true means: The whole entry is removed
+      "remove": true // "remove": true means: The whole entry is removed
     },
     {
       "name": "scrub logins",
       "comment": "We want to remember user logins but not the details",
       "grace": 8,
       "select": {
-        "tr": "Login.Success",
+        "tr": "Login.Success"
       },
-      "unset": ["connection", "username"], // "unset": [ "field1", "field2", ... ] means: Individual fields are removed
+      "unset": ["connection", "username"] // "unset": [ "field1", "field2", ... ] means: Individual fields are removed
     },
     {
       "name": "drop send-results",
       "comment": "We keep notification send results for troublehooting",
       "grace": 61,
       "select": {
-        "tr": "Notification.SendResult",
+        "tr": "Notification.SendResult"
       },
-      "remove": true,
-    },
+      "remove": true
+    }
   ],
 
   /*
@@ -942,6 +942,6 @@
    */
   "PrerenderIO": {
     "serviceUrl": "http://localhost:3033/",
-    "token": "mytoken",
-  },
+    "token": "mytoken"
+  }
 }

@@ -3,22 +3,22 @@
   "plugins": ["typescript", "eslint", "oxc", "node", "unicorn", "jsx-a11y", "react", "jest"],
   "settings": {
     "react": {
-      "version": "19.3.0",
-    },
+      "version": "19.3.0"
+    }
   },
   "categories": {
     "correctness": "warn",
     "suspicious": "warn",
-    "perf": "warn",
+    "perf": "warn"
   },
   "env": {
     "builtin": true,
     "commonjs": true,
-    "node": true,
+    "node": true
   },
   "globals": {
     "L": "readonly",
-    "VERSION": "readonly",
+    "VERSION": "readonly"
   },
   // Global ignores
   "ignorePatterns": [
@@ -26,7 +26,7 @@
     "node_modules/",
     "packages/",
     // i18next generated types for resources
-    "types/resources.d.ts",
+    "types/resources.d.ts"
   ],
   "rules": {
     "no-shadow": "warn",
@@ -130,8 +130,8 @@
     "typescript/ban-ts-comment": [
       "error",
       {
-        "minimumDescriptionLength": 10,
-      },
+        "minimumDescriptionLength": 10
+      }
     ],
     "typescript/no-duplicate-enum-values": "error",
     "typescript/no-empty-object-type": "error",
@@ -159,8 +159,8 @@
       "error",
       {
         "ignoreDifferentlyNamedParameters": true,
-        "ignoreOverloadsWithDifferentJSDoc": true,
-      },
+        "ignoreOverloadsWithDifferentJSDoc": true
+      }
     ],
     "typescript/adjacent-overload-signatures": "error",
     "typescript/array-type": "error",
@@ -175,7 +175,7 @@
     "typescript/prefer-for-of": "error",
     "typescript/prefer-function-type": "error",
     "unicorn/prefer-node-protocol": "error",
-    "unicorn/consistent-function-scoping": "warn",
+    "unicorn/consistent-function-scoping": "warn"
   },
   "overrides": [
     {
@@ -200,8 +200,8 @@
         "no-with": "off",
         "prefer-const": "error",
         "prefer-rest-params": "error",
-        "prefer-spread": "error",
-      },
+        "prefer-spread": "error"
+      }
     },
     // Specific overrides for test files
     {
@@ -214,8 +214,8 @@
         // collides with `Promise.then()`.
         "jest/valid-expect-in-promise": "off",
         // We don't use jest so some lint rules are not relevant.
-        "jest/valid-expect": "off",
-      },
+        "jest/valid-expect": "off"
+      }
     },
     {
       // Specific overrides for DB updates
@@ -227,8 +227,8 @@
         "unicorn/no-empty-file": "off",
         // DB updates need to modify data in very precise ways, so spreading
         // is worth the performance impact given that DB updates run only once.
-        "no-map-spread": "off",
-      },
-    },
-  ],
+        "no-map-spread": "off"
+      }
+    }
+  ]
 }
