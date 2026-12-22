@@ -32,7 +32,7 @@ function RemoveMember({
   user,
   notify,
   onRemove,
-}: OrganizationMember & { onRemove: (memberId: string, memberName: string) => void }) {
+}: OrganizationMember & { onRemove: (memberId: string) => void }) {
   const { t } = useTranslation();
   const userName = useTracker(() => getUserName(user));
   const currentUserId = useUserId();
@@ -43,9 +43,7 @@ function RemoveMember({
         type="button"
         aria-label={t("organizations.settings.removeMember", "remove member")}
         data-bs-title={t("organizations.settings.removeMember", "remove member")}
-        onClick={() => {
-          onRemove(user, userName);
-        }}
+        onClick={() => onRemove(user)}
       >
         <i className="fa-solid fa-xmark fa-fw" /> {userName}
         {currentUserId !== user &&
@@ -59,6 +57,37 @@ function RemoveMember({
   );
 }
 
+function AddMember({ user, onClick }: { user: UserModel; onClick: (user: UserModel) => void }) {
+  const { t } = useTranslation();
+
+  return (
+    <div key={user._id} className="tag-group-addon-unit">
+      <div className="tag tag-btn organization-member-tag-btn-add ">
+        <button
+          title={t("organizations.settings.addMember", "add as member")}
+          type="button"
+          onClick={() => onClick(user)}
+        >
+          <i className="fa-solid fa-plus fa-fw" /> {user.getDisplayName()}
+        </button>
+      </div>
+      <div className="tag tag-link organization-member-tag-profile addon">
+        <a
+          href={Router.path("userprofile", user)}
+          aria-label={t("organizations.settings.member.profile", "Visit profile for {USER}", {
+            USER: user.getDisplayName(),
+          })}
+          data-bs-title={t("organizations.settings.member.profile", "Visit profile for {USER}", {
+            USER: user.getDisplayName(),
+          })}
+        >
+          <i className="fa-solid fa-user fa-fw" />
+        </a>
+      </div>
+    </div>
+  );
+}
+
 function FoundUsers({
   organization,
   userSearch,
@@ -68,8 +97,6 @@ function FoundUsers({
   userSearch: string;
   onAdd: (user: UserModel) => void;
 }) {
-  const { t } = useTranslation();
-
   const [isLoading, users] = useFindFilter(userSearch, {
     exclude: organization.members.map((m) => m.user),
   });
@@ -81,35 +108,19 @@ function FoundUsers({
   return (
     <>
       {users.map((user) => (
-        <div key={user._id} className="tag-group-addon-unit">
-          <div className="tag tag-btn organization-member-tag-btn-add ">
-            <button
-              title={t("organizations.settings.addMember", "add as member")}
-              type="button"
-              onClick={() => onAdd(user)}
-            >
-              <i className="fa-solid fa-plus fa-fw" /> {user.username}
-            </button>
-          </div>
-          <div className="tag tag-link organization-member-tag-profile addon">
-            <a
-              href={Router.path("userprofile", user)}
-              aria-label={t("organizations.settings.member.profile", "Visit profile for {USER}", {
-                USER: user.username,
-              })}
-              data-bs-title={t(
-                "organizations.settings.member.profile",
-                "Visit profile for {USER}",
-                { USER: user.username },
-              )}
-            >
-              <i className="fa-solid fa-user fa-fw" />
-            </a>
-          </div>
-        </div>
+        <AddMember key={user._id} user={user} onClick={onAdd} />
       ))}
     </>
   );
+}
+
+const WikiBaseUrl = "https://gitlab.com/Openki/Openki/-/wikis/";
+function wikiUrl(slug: string) {
+  return `${WikiBaseUrl}${slug}`;
+}
+
+function copyToClipboard(text: string) {
+  navigator.clipboard.writeText(text);
 }
 
 export interface Props {
@@ -168,27 +179,6 @@ export function OrganizationSettings({ organization }: Props) {
         : undefined,
     };
   }
-  function kioskEventURL() {
-    return Router.url("kioskEvents", {}, { query: { organization: organization._id } });
-  }
-  function timetableURL() {
-    return Router.url("timetable", {}, { query: { organization: organization._id } });
-  }
-  function scheduleURL() {
-    return Router.url("frameSchedule", {}, { query: { organization: organization._id } });
-  }
-  function frameEventsURL() {
-    return Router.url("frameEvents", {}, { query: { organization: organization._id } });
-  }
-  function frameWeekURL() {
-    return Router.url("frameWeek", {}, { query: { organization: organization._id } });
-  }
-  function frameCalendarURL() {
-    return Router.url("frameCalendar", {}, { query: { organization: organization._id } });
-  }
-  function frameListURL() {
-    return Router.url("frameGroupList", {}, { query: { organization: organization._id } });
-  }
 
   function deleteConfirmAttr() {
     return {
@@ -210,19 +200,9 @@ export function OrganizationSettings({ organization }: Props) {
     };
   }
 
-  async function handleMemberRemove(memberId: string, memberName: string) {
+  async function handleMemberRemove(memberId: string) {
     try {
       await OrganizationsMethods.updateMembership(memberId, organization._id, false);
-      Alert.success(
-        t(
-          "organizations.settings.memberRemoved",
-          '"{MEMBER}" has been removed from the "{ORGANIZATION}" organization',
-          {
-            MEMBER: memberName,
-            ORGANIZATION: organization.name,
-          },
-        ),
-      );
     } catch (err) {
       Alert.serverError(
         err,
@@ -234,16 +214,6 @@ export function OrganizationSettings({ organization }: Props) {
   async function handleMemberAdd(user: UserModel) {
     try {
       await OrganizationsMethods.updateMembership(user._id, organization._id, true);
-      Alert.success(
-        t(
-          "organizations.settings.memberAdded",
-          '"{MEMBER}" has been added to the "{ORGANIZATION}" organization',
-          {
-            MEMBER: user.getDisplayName(),
-            ORGANIZATION: organization.name,
-          },
-        ),
-      );
     } catch (err) {
       Alert.serverError(err, t("organizations.settings.memberAdded.error", "Could not add member"));
     }
@@ -264,14 +234,11 @@ export function OrganizationSettings({ organization }: Props) {
   }
 
   return (
-    <form>
+    <div className="mt-3">
       <div className="details-form">
         <div className="row">
           <div className="col-md">
-            <h3>
-              <i className="fa-solid fa-gear fa-fw" />{" "}
-              {t("organizations.settings.title", "Settings")}
-            </h3>
+            <h3>{t("organizations.settings.title", "Settings")}</h3>
             <div className="mb-3">
               <label className="form-label">{t("organizations.settings.field.logo", "Logo")}</label>
               <EditableImage {...logoFileUploadArgs()} />
@@ -279,10 +246,7 @@ export function OrganizationSettings({ organization }: Props) {
           </div>
 
           <div className="col-md">
-            <h3>
-              <i className="fa-solid fa-users fa-fw" />{" "}
-              {t("organizations.settings.title.Members", "Members")}
-            </h3>
+            <h3>{t("organizations.settings.title.Members", "Members")}</h3>
             <div className="tag-group multiline">
               {organization.members.map((member) => {
                 const userName = getUserName(member.user);
@@ -379,71 +343,176 @@ export function OrganizationSettings({ organization }: Props) {
       </div>
       <div className="details-addition">
         <h3>
-          <i className="fa-solid fa-link fa-fw" />{" "}
           {t("organizations.settings.linksCollection.title", "{NAME}-views", {
             NAME: PublicSettings.siteName,
           })}
         </h3>
-        <p className="organization-id-display">
-          <span className="fw-bold">
-            {t("organization.settings.organizationId", "Organization ID")}
+        <div className="d-flex align-items-center gap-2 mb-3">
+          <span className="fw-bold text-nowrap">
+            {t("organization.settings.organizationId", "Organization ID")}:
           </span>
-          : <code>{organization._id}</code>
+          <code className="text-truncate">{organization._id}</code>
           <button
+            className="btn btn-sm py-0 px-1"
             type="button"
-            className="btn btn-sm btn-outline-secondary organization-id-display__copy-btn"
-            onClick={() => navigator.clipboard.writeText(organization._id)}
-            aria-label={t("organization.settings.copyId", "Copy ID")}
+            onClick={() => copyToClipboard(organization._id)}
             data-bs-title={t("organization.settings.copyId", "Copy ID")}
+            aria-label={t("organization.settings.copyId", "Copy ID")}
           >
-            <i className="fa-solid fa-copy fa-fw" />
+            <i className="fa-regular fa-copy" />
           </button>
-        </p>
-        {/* i18next-instrument-ignore */}
-        <ul className="list-unstyled">
-          <li>
-            Infoscreen-Link:{" "}
-            <a href={kioskEventURL()} target="_blank" rel="noreferrer">
-              {kioskEventURL()}
-            </a>
-          </li>
-          <li>
-            Timetable-Link:{" "}
-            <a href={timetableURL()} target="_blank" rel="noreferrer">
-              {timetableURL()}
-            </a>
-          </li>
-          <li>
-            Schedule-Link:{" "}
-            <a href={scheduleURL()} target="_blank" rel="noreferrer">
-              {scheduleURL()}
-            </a>
-          </li>
-          <li>
-            iframe-Eventboxes-Link:{" "}
-            <a href={frameEventsURL()} target="_blank" rel="noreferrer">
-              {frameEventsURL()}
-            </a>
-          </li>
-          <li>
-            iframe-weekly-calendar-Link:{" "}
-            <a href={frameWeekURL()} target="_blank" rel="noreferrer">
-              {frameWeekURL()}
-            </a>
-          </li>
-          <li>
-            iframe-calendar-Link:{" "}
-            <a href={frameCalendarURL()} target="_blank" rel="noreferrer">
-              {frameCalendarURL()}
-            </a>
-          </li>
-          <li>
-            iframe-List-Link:{" "}
-            <a href={frameListURL()} target="_blank" rel="noreferrer">
-              {frameListURL()}
-            </a>
-          </li>
-        </ul>
+          <a
+            href={wikiUrl("Organization-Settings")}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+            data-bs-title={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+          >
+            <i className="fa-solid fa-circle-info fa-fw" />
+          </a>
+        </div>
+        {/* Frame views */}
+        <h5 className="mt-4 mb-3">
+          {t("organizations.settings.links.section.frame", "Frame to integrate into your website")}
+        </h5>
+        <div className="mb-3">
+          {[
+            {
+              key: "frame-grouplist",
+              label: t("organizations.settings.links.grouplist", "Grouplist"),
+              url: Router.url("frameGroupList", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Grouplist",
+            },
+            {
+              key: "frame-propose",
+              label: t("organizations.settings.links.propose", "Propose"),
+              url: Router.url("framePropose", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Propose",
+            },
+            {
+              key: "frame-calendar",
+              label: t("organizations.settings.links.calendar", "Calendar"),
+              url: Router.url("frameCalendar", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Calendar",
+            },
+            {
+              key: "frame-schedule",
+              label: t("organizations.settings.links.schedule", "Schedule"),
+              url: Router.url("frameSchedule", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Schedule",
+            },
+            {
+              key: "frame-events",
+              label: t("organizations.settings.links.events", "Events"),
+              url: Router.url("frameEvents", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Events",
+            },
+            {
+              key: "frame-week",
+              label: t("organizations.settings.links.week", "Week"),
+              url: Router.url("frameWeek", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Week",
+            },
+            {
+              key: "frame-program",
+              label: t("organizations.settings.links.program", "Program"),
+              url: Router.url("frameProgram", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Program",
+            },
+            {
+              key: "frame-map",
+              label: t("organizations.settings.links.map", "Map"),
+              url: Router.url("frame/eventsMap", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Frame/Map",
+            },
+          ].map((link) => (
+            <div key={link.key} className="d-flex align-items-center gap-2">
+              <span className="text-nowrap">{link.label}:</span>
+              <a href={link.url} target="_blank" rel="noreferrer" className="text-truncate">
+                {link.url}
+              </a>
+              <button
+                className="btn btn-sm py-0 px-1"
+                type="button"
+                onClick={() => copyToClipboard(link.url)}
+                data-bs-title={t("organizations.settings.links.copy", "Copy link")}
+                aria-label={t("organizations.settings.links.copy", "Copy link")}
+              >
+                <i className="fa-regular fa-copy" />
+              </button>
+              <a
+                href={wikiUrl(link.wikiSlug)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+                data-bs-title={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+              >
+                <i className="fa-solid fa-circle-info fa-fw" />
+              </a>
+            </div>
+          ))}
+        </div>
+
+        {/* Kiosk views */}
+        <h5 className="mt-4 mb-3">
+          {t(
+            "organizations.settings.links.section.kiosk",
+            "Info & Interactive Screens for your venue",
+          )}
+        </h5>
+        <div className="mb-3">
+          {[
+            {
+              key: "kiosk-events",
+              label: t("organizations.settings.links.events", "Events"),
+              url: Router.url("kioskEvents", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Kiosk/Events",
+            },
+            {
+              key: "kiosk-timetable",
+              label: t("organizations.settings.links.timetable", "Timetable"),
+              url: Router.url("timetable", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Kiosk/Timetable",
+            },
+            {
+              key: "kiosk-dashboard",
+              label: t("organizations.settings.links.dashboard", "Dashboard"),
+              url: Router.url("kioskDashboard", {}, { query: { organization: organization._id } }),
+              wikiSlug: "Kiosk/Dashboard",
+            },
+            {
+              key: "kiosk-rummage",
+              label: t("organizations.settings.links.rummage", "Rummage"),
+              url: Router.url("kioskRummage", {}, { query: { organization: organization._id } }),
+              wikiSlug: "kiosk/rummage",
+            },
+          ].map((link) => (
+            <div key={link.key} className="d-flex align-items-center gap-2">
+              <span className="text-nowrap">{link.label}:</span>
+              <a href={link.url} target="_blank" rel="noreferrer" className="text-truncate">
+                {link.url}
+              </a>
+              <button
+                className="btn btn-sm py-0 px-1"
+                type="button"
+                onClick={() => copyToClipboard(link.url)}
+                data-bs-title={t("organizations.settings.links.copy", "Copy link")}
+                aria-label={t("organizations.settings.links.copy", "Copy link")}
+              >
+                <i className="fa-regular fa-copy" />
+              </button>
+              <a
+                href={wikiUrl(link.wikiSlug)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+                data-bs-title={t("organizations.settings.links.wikiInfo", "Wiki documentation")}
+              >
+                <i className="fa-solid fa-circle-info fa-fw" />
+              </a>
+            </div>
+          ))}
+        </div>
 
         {organization.editableBy(currentUser) && (
           <p>
@@ -483,6 +552,6 @@ export function OrganizationSettings({ organization }: Props) {
           <DeleteConfirm {...deleteConfirmAttr()} />
         </div>
       )}
-    </form>
+    </div>
   );
 }
