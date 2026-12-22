@@ -5,6 +5,8 @@
 - **Online venues**: Venues can now be online, with a URL instead of a physical address. See wiki.
 - **Organization settings views**: All frame and kiosk views are now listed in the organization settings as copyable links, each with a link to the wiki documentation.
 - **Menu item renamed**: The "Create" menu item is now called "Propose", with a light bulb icon.
+- **Sortable search**: The search page now supports sorting options for groups.
+- **Calendar internal events**: Internal events are now hidden by default on the calendar page.
 
 ## Fixes
 
@@ -12,6 +14,9 @@
 - **Timetable rendering**: Fixed a bug where timetable page could not be found.
 - **Link security**: Links in `plainToHtml` now have `rel="nofollow"`.
 - **Custom roles**: Removed the `id` from the role definition for custom roles.
+- **Embed frame content**: Fixed a bug where the embed frame would unexpectedly switch to a different content. See #2283.
+- **Link editing**: Fixed a problem with link editing in the medium editor.
+- **About regions**: Fixed missing about regions when there are too few regions to view.
 
 # v0.16.1 - 2026-12-21
 
