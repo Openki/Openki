@@ -139,6 +139,20 @@ export function Select({ className, size, autoFocus, append, onClose, onSelect }
     return getLocalizedValue(PublicSettings.regionSelection.aboutLink);
   }
 
+  const aboutLinkItem = !!aboutLink() && (
+    <>
+      <li>
+        <hr className="dropdown-divider" />
+      </li>
+      <li>
+        <a className="dropdown-item" href={aboutLink()}>
+          <i className="fa-solid fa-circle-info" />{" "}
+          {t("regionSelection.aboutLink", "About regions")}
+        </a>
+      </li>
+    </>
+  );
+
   useEffect(() => {
     const element = dropdownToggleElementRef.current;
     if (!element) {
@@ -311,19 +325,7 @@ export function Select({ className, size, autoFocus, append, onClose, onSelect }
                     onClick={() => handleItemClick(region)}
                   />
                 ))}
-                {!!aboutLink() && (
-                  <>
-                    <li>
-                      <hr className="dropdown-divider" />
-                    </li>
-                    <li>
-                      <a className="dropdown-item" href={aboutLink()}>
-                        <i className="fa-solid fa-circle-info" />{" "}
-                        {t("regionSelection.aboutLink", "About regions")}
-                      </a>
-                    </li>
-                  </>
-                )}
+                {aboutLinkItem}
               </>
             ) : (
               // here follows the "short" version, only some regions are shown
@@ -353,6 +355,7 @@ export function Select({ className, size, autoFocus, append, onClose, onSelect }
                     </li>
                   </>
                 )}
+                {!hasMore() && aboutLinkItem}
               </>
             )}
           </ul>
